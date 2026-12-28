@@ -4,7 +4,7 @@ export const page: PageContent = {
   path: "/infrastructure",
   name: "Infrastructure",
   meta: {
-    title: "AI-First Digital Infrastructure Company in Nagpur, India",
+    title: "AI-First Digital Infrastructure Company in Nagpur",
     description: "We build the systems a business runs on: AI agents, custom software, web apps, websites and stores. Fixed quote first, and you own everything we build.",
   },
   hero: {
