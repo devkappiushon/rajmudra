@@ -16,7 +16,14 @@ export function ScrollRefresh() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const refresh = () => ScrollTrigger.refresh();
+    // refresh() scrolls to 0 to measure, then goes back to the position it has
+    // on record. Right after a page change that record can still be the old
+    // page's position, so new pages opened partway down. Keep the real one.
+    const refresh = () => {
+      const y = window.scrollY;
+      ScrollTrigger.refresh();
+      if (window.scrollY !== y) window.scrollTo(0, y);
+    };
     // after the new layout has painted
     const raf = requestAnimationFrame(() => requestAnimationFrame(refresh));
     // after web fonts swap in (they change text height → section offsets)
