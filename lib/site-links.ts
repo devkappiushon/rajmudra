@@ -55,7 +55,7 @@ export const legalLinks: SiteLink[] = [
   { label: "Cookies", href: "/legal/cookies" },
   { label: "Refunds and service levels", href: "/legal/refund" },
   { label: "Disclaimer", href: "/legal/disclaimer" },
-  { label: "Company and GST details", href: "/legal/company" },
+  { label: "Company details", href: "/legal/company" },
   { label: "Sitemap", href: "/sitemap" },
 ];
 

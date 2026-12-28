@@ -201,7 +201,7 @@
   },
   "/legal/company": {
     "file": "cards/legal-company.png",
-    "alt": "GST & Company Details"
+    "alt": "Company Details"
   },
   "/legal/cookies": {
     "file": "cards/legal-cookies.png",
