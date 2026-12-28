@@ -7,14 +7,6 @@ export const MEMBER_HINT_COOKIE = "tw_member";
 
 export const MEMBERS_HOME = "/members";
 
-export const memberNav = [
-  { href: "/members", label: "Dashboard" },
-  { href: "/members/community", label: "Community" },
-  { href: "/members/free-downloads", label: "Free downloads" },
-  { href: "/members/premium-downloads", label: "Premium downloads" },
-  { href: "/members/account", label: "Account" },
-] as const;
-
 export const communityCategories = [
   { slug: "general", label: "General" },
   { slug: "introductions", label: "Introductions" },

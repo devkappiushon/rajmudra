@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { SceneArt } from "@/components/kit/label";
 import type { Metadata } from "next";
 import { social } from "@/lib/metadata";
 import { JsonLd } from "@/components/json-ld";
@@ -26,6 +28,14 @@ export async function generateMetadata(): Promise<Metadata> {
 // scheduled posts appear on time.
 export const revalidate = 300;
 
+// Shown until the first post is published.
+const START = [
+  { title: "Six checks before you pay a web developer", note: "Speed, forms, backups and who owns your domain", href: "/web-development-company-in-nagpur#checks" },
+  { title: "Which jobs to give an AI agent", note: "And which ones to keep with a person", href: "/ai-automation-agency-in-nagpur" },
+  { title: "How to brief a branding agency", note: "Five questions that fit on one page", href: "/branding-agency-in-nagpur" },
+  { title: "What moves a quote up or down", note: "Seven things that change the price of a website or software", href: "/pricing" },
+];
+
 export default async function BlogPage() {
   const posts = await getAllPosts();
 
@@ -37,18 +47,34 @@ export default async function BlogPage() {
           { name: "Blog", path: "/blog" },
         ])}
       />
-      <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-        <h1 className="k-h1 k-h1-sm">Notes from the workshop</h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Guides on AI for business, search, websites and marketing, from the people who build them.
-        </p>
-
+      <section className="overflow-hidden border-b-[3px] border-[#0f1111] bg-[#c90c69] text-[#fffdf7]">
+        <div className="mx-auto grid w-full max-w-6xl items-end gap-6 px-6 pt-12 md:pt-16 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="pb-4 lg:self-center lg:pb-16">
+            <h1 className="k-h1 k-h1-sm">Notes from the workshop</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">Guides on AI for business, search, websites and marketing, from the people who build them.</p>
+          </div>
+          <SceneArt scene="press" className="mx-auto w-full max-w-[340px] md:max-w-[440px]" />
+        </div>
+      </section>
+      <div className="bg-[#fffdf7]"><div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
         {posts.length === 0 ? (
-          <p className="mt-16 text-muted-foreground">We're writing the first guides now. Until then, the service pages answer the questions we hear most.</p>
+          <>
+            <h2 className="k-h2">Start with these</h2>
+            <ul className="mt-8 border-t-[3px] border-[#0f1111]">
+              {START.map((s) => (
+                <li key={s.href} className="border-b-2 border-[#0f1111]/20">
+                  <Link href={s.href} className="group grid gap-2 py-6 md:grid-cols-[1.1fr_0.9fr] md:gap-10">
+                    <span className="k-h3 group-hover:underline group-hover:decoration-[#fe5100] group-hover:underline-offset-4">{s.title}</span>
+                    <span className="text-foreground/75">{s.note}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
           <BlogListing posts={posts} />
         )}
-      </div>
+      </div></div>
     </>
   );
 }

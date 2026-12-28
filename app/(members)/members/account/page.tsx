@@ -34,7 +34,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       </header>
       {sp.updated === "password" && <Alert tone="good">Your password was updated.</Alert>}
 
-      <Panel id="profile" title="Your profile" intro="Shown to other signed-in members next to your posts.">
+      <Panel id="profile" title="Your profile" intro="Your name, headline and bio.">
         <ProfileForm values={{ name: m.name, ...m.profile }} />
       </Panel>
 
@@ -84,7 +84,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <Panel
         title="Delete account"
         tone="danger"
-        intro="This permanently deletes your account, your profile and everything you posted in the community. Payment records we're required to keep for tax stay with us. It can't be undone."
+        intro="This permanently deletes your account, your profile and anything you posted. Payment records we're required to keep for tax stay with us. It can't be undone."
       >
         <DeleteAccountForm />
       </Panel>

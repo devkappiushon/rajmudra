@@ -18,7 +18,7 @@ export function ProfileForm({ values }: { values: ProfileValues }) {
   return (
     <form action={action} className="space-y-4" noValidate>
       {state.error && <Alert tone="bad">{state.error}</Alert>}
-      {state.saved && !state.error && <Alert tone="good">Saved. Other members see this on your profile and posts.</Alert>}
+      {state.saved && !state.error && <Alert tone="good">Saved.</Alert>}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field id="acct-name" label="Display name">
           <input id="acct-name" name="name" required maxLength={120} defaultValue={values.name} autoComplete="name" className={inputClass(false)} />
@@ -58,13 +58,8 @@ export function EmailPrefsForm({ replies, announcements }: { replies: boolean; a
     <form action={action} className="space-y-3">
       {state.error && <Alert tone="bad">{state.error}</Alert>}
       {state.saved && !state.error && <Alert tone="good">Email preferences saved.</Alert>}
-      <label className={row}>
-        <input type="checkbox" name="replies" defaultChecked={replies} className="mt-0.5 size-4 accent-[var(--brand)]" />
-        <span>
-          <span className="block text-sm font-semibold">Replies to my posts</span>
-          <span className="block text-xs text-muted-foreground">An email when someone replies to your post or in a thread you joined.</span>
-        </span>
-      </label>
+      {/* Replies are closed with the community; the saved choice is kept as it was. */}
+      {replies && <input type="hidden" name="replies" value="on" />}
       <label className={row}>
         <input type="checkbox" name="announcements" defaultChecked={announcements} className="mt-0.5 size-4 accent-[var(--brand)]" />
         <span>

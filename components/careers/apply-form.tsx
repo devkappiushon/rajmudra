@@ -187,7 +187,7 @@ export function ApplyForm({ job }: { job: Job }) {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ type: "spring", stiffness: 200, damping: 20 }}
-        className="rounded-3xl border border-border bg-card px-8 py-16 text-center"
+        className="rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] px-8 py-16 text-center text-[#0f1111]"
       >
         <motion.span
           initial={{ scale: 0 }}
@@ -231,7 +231,7 @@ export function ApplyForm({ job }: { job: Job }) {
   return (
     <form
       onSubmit={submit} noValidate
-      className="rounded-3xl border border-border bg-card p-7 md:p-9"
+      className="k-forms rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] p-6 text-[#0f1111] md:p-9"
     >
       {/* Honeypot: hidden from humans; bots fill it and get silently dropped. */}
       <Honeypot {...hp.field} />

@@ -80,7 +80,7 @@ export const page: PageContent = {
       title: "Questions from creators",
       items: [
         { q: "How can I accept tips by UPI in India?", a: "You need a page with a payment gateway behind it, or a plain UPI QR code. A QR code is the simplest and costs nothing, but it can't run memberships or keep a supporter list. Coffee and Toffee does both of those and still lets the fan pay by UPI." },
-        { q: "Can I start using Coffee and Toffee today?", a: "Not by signing up on your own. The product is built and we show it by demo. Send the form below with a link to your work, and we'll tell you honestly whether it's ready for what you need." },
+        { q: "Can I start using Coffee and Toffee today?", a: "By demo for now. The product is built. Send the form below with a link to your work and we'll show you how your page would look, and what is ready." },
         { q: "Can fans outside India pay me?", a: "No. It charges in Indian rupees and doesn't accept international cards. If most of your supporters live abroad, a global service will suit you better." },
         { q: "Do I need a company or a GST number?", a: "No company is needed. An individual PAN, an Indian bank account, a mobile number and an address are enough to set up payouts. If you are registered for GST, the page can issue GST invoices." },
         { q: "Can I leave and take my supporters with me?", a: "Yes. You can export your supporter list and payment records as a spreadsheet at any time. Monthly payments can't be moved to another service by file, so those members would have to join again there." },

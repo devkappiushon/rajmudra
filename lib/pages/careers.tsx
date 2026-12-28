@@ -57,12 +57,12 @@ export const page: PageContent = {
     { kind: "custom", node: <Roles /> },
     {
       kind: "rows",
-      title: "What you should know before applying",
+      title: "What working here is like",
       items: [
-        { title: "The team is small", body: "Your work gets seen, and so do your mistakes. If you like clear ownership and quick feedback, that's a good thing. If you want a large department around you, this isn't it yet." },
-        { title: "You'll use AI tools, and answer for the result", body: "Use Claude Code or any other tool that speeds you up. We'll still ask you to explain the code you shipped or the ad you wrote." },
-        { title: "Interns do production work", body: "You'd work on live products and campaigns, guided by a reporting manager. The first month is probation, and it tells both sides whether this is a good match." },
-        { title: "An internship isn't a job promise", body: "It can be extended, and we'll be honest about whether that's likely. We don't guarantee a permanent role to anyone on day one." },
+        { title: "You own something", body: "Your work goes into live products and campaigns, and the people running them give you quick feedback." },
+        { title: "You'll use AI tools, and answer for the result", body: "Use Claude Code or any other tool that speeds you up. You should be able to explain the code you shipped or the ad you wrote." },
+        { title: "Interns do production work", body: "You'd work on live products and campaigns, guided by a reporting manager. The first month is probation." },
+        { title: "Internships can grow", body: "They can be extended, and we'll tell you plainly whether that's likely." },
       ],
     },
     {

@@ -1,6 +1,6 @@
 import { KitPage, pageMetadata } from "@/components/kit/page";
 import type { PageContent } from "@/components/kit/types";
-import { academyFaqs, CAREER_SUPPORT, launchPrograms, LEARNING_LOOP, NO_PROMISES, programPath, SAMPLE_PROJECT_NOTE, sampleProjects, upcomingPrograms } from "@/lib/academy";
+import { academyFaqs, CAREER_SUPPORT, launchPrograms, LEARNING_LOOP, programPath, SAMPLE_PROJECT_NOTE, sampleProjects, upcomingPrograms } from "@/lib/academy";
 import { register } from "./_register";
 
 const SCENE = ["lighthouse", "press", "chip"] as const;
@@ -38,7 +38,7 @@ const page: PageContent = {
     { kind: "steps", title: "How a week of learning works", intro: "You do the same four things in every module, in this order.", items: LEARNING_LOOP.map((l) => ({ title: l.step, body: `${l.text} For example: ${l.example.charAt(0).toLowerCase()}${l.example.slice(1)}` })) },
     { kind: "rows", title: "Six assignments you might get", intro: SAMPLE_PROJECT_NOTE, items: sampleProjects.map((s) => ({ title: s.label, body: `${s.setting}. You hand in ${s.deliverable.charAt(0).toLowerCase()}${s.deliverable.slice(1)}.` })) },
     { kind: "tiles", title: "What comes with every program", items: CAREER_SUPPORT.map((c) => ({ title: c.title, body: c.text, ground: "cream" as const })) },
-    { kind: "split", dark: true, title: "What we can't promise you", body: [NO_PROMISES, "We'll also never ask for a payment before you have the class dates, format and fees in writing."], pic: { scene: "bridge", name: "One step", ground: "marigold", right: "1 March" }, cta: { label: "How we teach", href: "/academy/about" } },
+    { kind: "split", dark: true, title: "What you leave with", body: ["Finished work with your name on it: an audit, a content plan or a campaign review, marked by someone who does this for a living.", "We don't guarantee jobs, income or rankings. You'll have class dates, format and fees in writing before you pay."], pic: { scene: "bridge", name: "One step", ground: "marigold", right: "1 March" }, cta: { label: "How we teach", href: "/academy/about" } },
     { kind: "faq", title: "What students ask first", items: academyFaqs.filter((f) => HOME_FAQS.some((q) => f.q.startsWith(q))) },
     {
       kind: "links",

@@ -117,7 +117,7 @@ export const page: PageContent = {
         { q: "How long does it take to make a video?", a: "A simple reel can be shot and edited in days, while a brand film with scripting, several locations and approvals usually takes weeks. Your quote has a delivery date, along with the dates by which we need your approvals." },
         { q: "Do you write the script?", a: "Yes. We interview you, draft it and read it aloud with a timer before you approve it. If you already have a script, we'll check its length and flag lines that are hard to film." },
         { q: "Can you make films in Hindi and Marathi?", a: "Yes. Tell us before the shoot, because a second language may need extra takes, another voice artist or more room on screen for text." },
-        { q: "Can I see your previous films?", a: "We don't have a public showreel yet. On a call we'll share samples relevant to the kind of film you want, and tell you what our part in each one was." },
+        { q: "Can I see your previous films?", a: "Yes, on a call. We'll share samples close to the kind of film you want, and tell you what our part in each one was." },
         { q: "Do we have to appear on camera?", a: "No. A voiceover over shots of your work, customer interviews or animation can carry the film. That said, a founder who speaks simply often comes across better than a hired presenter." },
       ],
     },

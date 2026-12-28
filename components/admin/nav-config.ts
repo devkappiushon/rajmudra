@@ -66,8 +66,8 @@ export const NAV: NavSection[] = [
     items: [{ label: "Downloads", href: "/admin/library", icon: "FileArrowDown" }],
   },
   {
-    key: "community",
-    label: "Community",
+    key: "members",
+    label: "Members",
     icon: "UsersThree",
     color: "#0ea5e9",
     items: [{ label: "Members", href: "/admin/members", icon: "Users", badge: "newMembers" }],

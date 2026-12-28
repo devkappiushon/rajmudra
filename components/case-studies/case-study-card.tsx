@@ -18,7 +18,7 @@ const drawing = (cs: CaseStudy) =>
 
 /** The picture for a study, for the kit's hero: the real site, or a label. */
 export function studyPicture(cs: CaseStudy): Pic {
-  if (cs.image) return { ...cs.image, alt: `The home page of the ${cs.name} website` };
+  if (cs.image) return { ...cs.image, alt: cs.slug === "the-parliament" ? "The home page of nnawca.org, which runs on The Parliament" : `The home page of the ${cs.name} website` };
   const { scene, ground } = drawing(cs);
   return { scene, ground, name: cs.name };
 }

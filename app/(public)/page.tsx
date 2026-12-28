@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { SceneArt, type Scene } from "@/components/kit/label";
+import { Hoarding } from "@/components/kit/sample-campaign";
 import { Heading, ProductLabels, Sections } from "@/components/kit/sections";
 import { Hero } from "@/components/home/hero";
 import { homeFaq } from "@/lib/home-faq";
@@ -74,7 +75,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section>
+      <section className="bg-[#fffdf7]">
         <div className={`${wrap} py-16 md:py-24`}>
           <Heading title="We run what we build." intro="These are our own products, designed and built by the same team that will work on yours. Running them taught us what breaks at 2 am and what it costs to keep going." />
           <ProductLabels items={catalog} className="mt-10" />
@@ -99,12 +100,25 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The media side gets its own moment. The brand is ours and invented, and says so. */}
+      <section className="border-b-[3px] border-[#0f1111] bg-[#231a5b] text-[#fffdf7]">
+        <div className={`${wrap} grid items-center gap-10 py-16 md:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14`}>
+          <div>
+            <h2 className="k-h2">Then we make the whole city look</h2>
+            <p className="mt-5 text-lg leading-relaxed text-[#fffdf7]/85">One idea on the hoarding, in the reel and on the shop shelf. Our media team writes, designs, films and animates it.</p>
+            <p className="mt-3 text-[#fffdf7]/70">Santra Soda is a brand we made up to show how.</p>
+            <Link href="/multimedia-agency" className="btn group mt-8 inline-flex items-center gap-2 rounded-lg bg-[#ffb703] px-6 py-3.5 font-semibold text-[#0f1111]">See the full campaign<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></Link>
+          </div>
+          <div className="aspect-[760/360] overflow-hidden rounded-xl border-[3px] border-[#0f1111]"><Hoarding /></div>
+        </div>
+      </section>
+
       <Sections items={[
         { kind: "work", title: "Work you can open and check", intro: "These sites are live. Visit them, use them on your phone and judge for yourself.", slugs: ["eureka-coworking", "rising-sun-electric", "alpha-adventures", "edulocus", "linestory-studio", "wecos"] },
-        { kind: "rows", title: "Who we build for", items: [
-          { title: "Startups and mid-size firms", href: "/custom-software-ai-apps", body: "You've outgrown spreadsheets and five disconnected tools. We build the product or the internal system, and stay to run it if you want." },
-          { title: "Institutions and associations", href: "/products/the-parliament", body: "Schools, alumni bodies and member organisations that need directories, fees, events and records in one place that they own." },
-          { title: "Local businesses in Nagpur", href: "/website-design-company-in-nagpur", body: "Clinics, shops, restaurants and studios that want to be found on Google, look trustworthy and answer every enquiry." },
+        { kind: "tiles", title: "Who we build for", items: [
+          { title: "Startups and mid-size firms", scene: "laptop", href: "/custom-software-ai-apps", body: "You've outgrown spreadsheets and five disconnected tools. We build the product or the internal system, and stay to run it if you want." },
+          { title: "Institutions and associations", scene: "school", href: "/products/the-parliament", body: "Schools, alumni bodies and member organisations that need directories, fees, events and records in one place that they own." },
+          { title: "Local businesses in Nagpur", scene: "shop", href: "/website-design-company-in-nagpur", body: "Clinics, shops, restaurants and studios that want to be found on Google, look trustworthy and answer every enquiry." },
         ] },
         { kind: "price", title: "Where prices start", intro: "A fixed written quote comes before any work.", items: [
           { name: "Websites and stores", from: "₹25,000", includes: ["Design, build and launch", "Easy editing", "Search basics done properly"] },

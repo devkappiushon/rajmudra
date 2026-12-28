@@ -94,7 +94,7 @@ export const page: PageContent = {
         { q: "Is AI video cheaper than animation?", a: "Sometimes. It can save a shoot or a complex background, but time goes into rejected attempts, checks and repairs. For exact products, text and processes, normal animation is often the quicker route." },
         { q: "Do I have to label AI video in India?", a: "Realistic AI-made video needs a label on platforms under the amended IT rules, and you may be asked to declare it when you upload. Rules and platform settings change, so check the current one before a big campaign, and ask a lawyer if the topic is sensitive." },
         { q: "Can you animate our existing logo?", a: "Yes, if you have it as a vector file such as SVG, PDF or AI. If all you have is a JPG, we can redraw it first." },
-        { q: "Can I see samples?", a: "Yes, on a call. We don't have a public showreel yet, so tell us the style you have in mind and we'll share what's relevant." },
+        { q: "Can I see samples?", a: "Yes, on a call. Tell us the style you have in mind and we'll share what's closest to it." },
       ],
     },
     {

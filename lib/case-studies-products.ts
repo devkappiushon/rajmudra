@@ -12,9 +12,15 @@ type Entry = {
   closing: [title: string, body: string];
 };
 
+// The two that are live show their real home page. The Parliament's is nnawca.org, which runs on it.
+const SCREENS: Record<string, CaseStudy["image"]> = {
+  meeticulous: { src: "/products/meeticulous-home.png", width: 1600, height: 900 },
+  "the-parliament": { src: "/products/parliament-nnawca.png", width: 1600, height: 860 },
+};
+
 const product = (e: Entry): CaseStudy => ({
   slug: e.slug, name: e.name, tagline: e.tagline, category: e.category, summary: e.summary,
-  metaDescription: e.description, accent: e.accent, image: null, tags: e.tags,
+  metaDescription: e.description, accent: e.accent, image: SCREENS[e.slug] ?? null, tags: e.tags,
   href: `/case-studies/${e.slug}`, liveUrl: e.liveUrl,
   meta: { services: ["Idea", "design", "code", "support"] },
   content: {

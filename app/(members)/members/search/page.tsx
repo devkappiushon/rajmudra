@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Search } from "lucide-react";
-import { Avatar } from "@/components/members/avatar";
 import { ResourceCard } from "@/components/members/library/resource-card";
 import { listBookmarkIds, searchAll } from "@/lib/members/data";
-import { categoryLabel, timeAgo } from "@/lib/members/config";
 import { requireMember } from "@/lib/members/session";
 
 export const metadata: Metadata = { title: "Search" };
@@ -13,7 +10,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const [m, sp] = await Promise.all([requireMember("/members/search"), searchParams]);
   const q = (sp.q ?? "").trim().slice(0, 60);
   const [results, bookmarkIds] = await Promise.all([searchAll(q), listBookmarkIds()]);
-  const count = results.posts.length + results.downloads.length;
+  const count = results.downloads.length;
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -25,7 +22,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             name="q"
             defaultValue={q}
             autoFocus
-            placeholder="Search resources and posts"
+            placeholder="Search resources"
             className="h-12 w-full rounded-lg border border-border bg-surface pl-12 pr-4 text-[15px] outline-none transition-colors hover:border-brand/40 focus:border-brand focus:ring-4 focus:ring-brand/15"
           />
         </form>
@@ -46,28 +43,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           </div>
         </section>
       )}
-
-      {results.posts.length > 0 && (
-        <section>
-          <p className="mb-3 font-heading text-lg font-bold">Community posts</p>
-          <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
-            {results.posts.map((p) => (
-              <li key={p.id}>
-                <Link href={`/members/community/${p.id}`} className="flex items-start gap-3 p-4 transition-colors hover:bg-secondary/40">
-                  <Avatar name={p.author?.full_name} src={p.author?.avatar_url} size={32} />
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold">{p.title}</span>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">
-                      {p.author?.full_name || "Member"} · {categoryLabel(p.category)} · {timeAgo(p.last_activity_at)}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
     </div>
   );
 }

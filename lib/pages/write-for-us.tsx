@@ -14,7 +14,7 @@ export const page: PageContent = {
     title: "You did the work. Write it down for us.",
     lead: "The Rajmudra blog takes guest posts from people who have run the campaign, built the site or fixed the problem themselves. Our readers are owners and marketers in India.",
     primary: { label: "Pitch by email", href: mail },
-    secondary: { label: "Read the blog first", href: "/blog" },
+    secondary: { label: "How to pitch", href: "#pitch" },
     pic: { scene: "radio", name: "Your voice", ground: "teal" },
   },
   sections: [
@@ -44,6 +44,7 @@ export const page: PageContent = {
     },
     {
       kind: "steps",
+      id: "pitch",
       title: "How to pitch",
       items: [
         { title: "Send the idea", body: "Email a working title and three to five lines on what the reader will learn. Use the subject \"Guest post pitch\"." },

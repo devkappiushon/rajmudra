@@ -9,7 +9,6 @@ import {
   GraduationCap,
   House,
   Library,
-  MessagesSquare,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
@@ -35,13 +34,12 @@ export const memberNav: NavGroup[] = [
     label: "Workspace",
     items: [
       { href: "/members", label: "Overview", icon: House, exact: true },
-      { href: "/members/community", label: "Community", icon: MessagesSquare },
     ],
   },
   {
     label: "Learn & grow",
     items: [
-      { href: "/members/learn", label: "Courses", icon: GraduationCap, soon: true },
+      { href: "/academy", label: "Academy", icon: GraduationCap, external: true },
       { href: "/members/library", label: "Resource library", icon: Library },
       { href: "/members/free-downloads", label: "Free downloads", icon: Download },
       { href: "/members/premium-downloads", label: "Premium downloads", icon: Crown },
@@ -62,7 +60,6 @@ export const memberNav: NavGroup[] = [
 export const tabBar: NavItem[] = [
   { href: "/members", label: "Home", icon: House, exact: true },
   { href: "/members/library", label: "Library", icon: BookOpen },
-  { href: "/members/community", label: "Community", icon: MessagesSquare },
   { href: "/members/notifications", label: "Alerts", icon: Bell, badge: "notifications" },
 ];
 

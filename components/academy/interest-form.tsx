@@ -131,7 +131,7 @@ export function InterestForm({
   if (status === "success" || status === "duplicate") {
     const done = status === "success";
     return (
-      <div role="status" aria-live="polite" className="rounded-lg border border-border bg-card px-6 py-10 text-center md:px-10">
+      <div role="status" aria-live="polite" className="rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] px-6 py-10 text-center text-[#0f1111] md:px-10">
         <span
           className={cn(
             "mx-auto grid size-12 place-items-center rounded-full",
@@ -199,7 +199,7 @@ export function InterestForm({
   });
 
   return (
-    <form onSubmit={submit} noValidate aria-busy={submitting} className="relative rounded-lg border border-border bg-card p-6 md:p-8">
+    <form onSubmit={submit} noValidate aria-busy={submitting} className="k-forms relative rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] p-6 text-[#0f1111] md:p-8">
       <Honeypot {...hp.field} />
 
       <fieldset disabled={submitting} className="grid gap-4 sm:grid-cols-2">

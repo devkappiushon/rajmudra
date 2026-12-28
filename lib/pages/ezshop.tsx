@@ -75,11 +75,11 @@ export const page: PageContent = {
     },
     {
       kind: "tiles",
-      title: "When you should choose something else",
-      intro: "We build Shopify stores too, so there's no reason to push you into the wrong one.",
+      title: "When another store suits you better",
+      intro: "We build on Shopify as well, so you get the one that fits.",
       items: [
         { title: "You sell abroad", body: "EZShop works in rupees and within India only.", ground: "cream" },
-        { title: "You need reviews or wishlists now", body: "Product reviews, wishlists and abandoned-cart reminders aren't built yet.", ground: "cream" },
+        { title: "You need reviews or wishlists now", body: "Shopify has product reviews, wishlists and abandoned-cart reminders ready to add.", ground: "cream" },
         { title: "You run many warehouses", body: "One EZShop store has one stock count per item, not one for each location.", ground: "cream" },
       ],
     },

@@ -68,7 +68,6 @@ const page: PageContent = {
         { q: "Can I apply if I already have a website?", a: "Yes. Send us the address and tell us what's wrong with it. Replacing an old site can matter more than making a first one." },
         { q: "Can you build an online store or an app this way?", a: "It isn't the right route for a large store or custom software, which need more time than this. Write to us through the contact page and we'll plan that separately." },
         { q: "What if I'm not selected?", a: "You can still work with us at any time of the year. Our pricing page shows where projects start." },
-        { q: "Wasn't this called 30 Days, 30 Websites?", a: "Yes. It moved to February, and February 2027 has 28 days." },
       ],
     },
     {

@@ -100,7 +100,7 @@ export const page: PageContent = {
         { q: "How much does a multimedia agency in Nagpur cost?", a: "At Rajmudra, monthly work such as social media, ads, content or SEO starts at ₹20,000 a month, with ad spend separate. Films, brand identities and animation are quoted after a call because the scope changes the cost so much. Websites start at ₹25,000." },
         { q: "Can I hire you for one thing only?", a: "Yes. A single film, logo or landing page is a normal project. We'll tell you if something else has to be fixed first, for example an ad campaign that would send people to a page that doesn't load on a phone." },
         { q: "Do you work with businesses outside Nagpur?", a: "Yes. Design, animation, ads and websites are handled over calls and shared files. For a shoot in another city, travel and local crew are listed in the quote." },
-        { q: "Can I see your film and design work?", a: "Ask on a call and tell us what you're planning. We don't have a public showreel yet, so we'd rather share samples that relate to your job than a link to a page with nothing on it." },
+        { q: "Can I see your film and design work?", a: "Yes. Tell us what you're planning and we'll walk you through samples close to it on a call, including which part of each one we did." },
         { q: "Who will I deal with?", a: "One person who runs your project and answers for all of it. Shubham Datarkar founded the company and Durga Laxne leads marketing and SEO. You can meet us at Eureka Coworking, Mate Square." },
         { q: "Do you use AI in the work?", a: "Yes, for drafts, storyboards and some video scenes. A person checks everything before you see it, and we tell you which parts of a finished piece were made with AI." },
       ],
