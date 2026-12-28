@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { turnAwayNewAccount } from "@/lib/members/closed";
 import { createClient, membersConfigured } from "@/lib/supabase/server";
 import { MEMBER_HINT_COOKIE, safeNext } from "@/lib/members/config";
 import { GOOGLE_STATE_COOKIE, GOOGLE_STATE_PATH, exchangeGoogleCode, googleConfigured } from "@/lib/members/google";
@@ -33,10 +34,15 @@ export async function GET(request: NextRequest) {
   if (!idToken) return fail("google");
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithIdToken({ provider: "google", token: idToken });
+  const { data, error } = await supabase.auth.signInWithIdToken({ provider: "google", token: idToken });
   if (error) {
     console.error("Supabase Google ID token sign-in failed:", error.code, error.message);
-    return fail("google");
+    // Supabase refuses new people itself once sign-ups are switched off there.
+    return fail(error.code === "signup_disabled" ? "closed" : "google");
+  }
+  if (await turnAwayNewAccount(data.user)) {
+    await supabase.auth.signOut({ scope: "local" });
+    return fail("closed");
   }
 
   const res = finish(next);

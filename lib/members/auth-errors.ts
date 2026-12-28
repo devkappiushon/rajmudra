@@ -1,6 +1,7 @@
 // ?error= codes that the auth routes send back to /login.
 export const AUTH_ERRORS: Record<string, string> = {
   google: "Google sign-in didn't go through. Please try again.",
+  closed: "There's no account for that Google address, and new accounts are closed. If you joined with another email, use that one.",
   link: "That link is invalid or has already been used. Log in below, or request a new one.",
   expired: "That link has expired. Log in below, or request a new one.",
   "other-browser":

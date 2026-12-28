@@ -67,7 +67,7 @@ export function ResourceCard({ row, locked, saved }: { row: DownloadRow; locked:
             href="/members/premium"
             className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand/10 text-sm font-semibold text-brand-text transition-colors hover:bg-brand/15"
           >
-            Unlock with Premium
+            Premium members only
           </Link>
         ) : (
           <a

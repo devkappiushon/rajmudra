@@ -57,7 +57,7 @@ export async function LibraryView({
           <p className="mt-2 max-w-2xl text-[15px] text-muted-foreground">{intro}</p>
         </header>
 
-        {!member.isPremium && tier !== "free" && <UpgradeBanner premiumCount={counts.premium} price={offer.price} period={offer.period} />}
+        {offer.price && !member.isPremium && tier !== "free" && <UpgradeBanner premiumCount={counts.premium} price={offer.price} period={offer.period} />}
 
         <FilterBar basePath={basePath} q={q} category={category} categories={categories} saved={savedOnly} />
 

@@ -15,7 +15,6 @@ const perks = [
   "Every Premium download: in-depth playbooks, templates and tools",
   "Everything in your free membership",
   "New Premium resources as they're added",
-  "A crown next to your name in the community",
 ];
 
 export default async function PremiumPage() {
@@ -69,7 +68,7 @@ export default async function PremiumPage() {
                   <span className="text-lg font-bold text-muted-foreground"> / {offer.period}</span>
                 </>
               ) : (
-                "Go Premium"
+                "Premium is closed"
               )}
             </p>
             {m.isAdmin && <p className="mt-1 text-sm text-muted-foreground">As an admin you can already open every resource.</p>}
@@ -84,17 +83,14 @@ export default async function PremiumPage() {
               {offer.price ? (
                 <PremiumCheckout price={offer.price} period={offer.period} name={m.name} email={m.email} />
               ) : (
-                <a
-                  href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Rajmudra Premium membership")}`}
-                  className="btn btn-primary inline-flex rounded-lg px-5 py-3 text-sm font-semibold text-brand-foreground"
-                >
-                  Ask us about Premium
-                </a>
+                <p className="text-sm font-semibold">Premium is closed to new members. Your free downloads still work.</p>
               )}
             </div>
-            <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
-              <ShieldCheck className="size-3.5" /> Secure payment by Zoho Payments. One payment, no automatic renewal.
-            </p>
+            {offer.price && (
+              <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground">
+                <ShieldCheck className="size-3.5" /> Secure payment by Zoho Payments. One payment, no automatic renewal.
+              </p>
+            )}
           </div>
           <WheelIllustration className="mx-auto hidden w-full max-w-[260px] md:block" />
         </section>
@@ -162,11 +158,11 @@ export default async function PremiumPage() {
         <dl className="mt-3 space-y-3 text-sm">
           <div>
             <dt className="font-semibold">Does Premium renew automatically?</dt>
-            <dd className="mt-0.5 text-muted-foreground">No. One payment covers {offer.period}. We&apos;ll never charge you again without you choosing to.</dd>
+            <dd className="mt-0.5 text-muted-foreground">No, and it&apos;s no longer on sale, so you won&apos;t be charged again.</dd>
           </div>
           <div>
             <dt className="font-semibold">What happens when it ends?</dt>
-            <dd className="mt-0.5 text-muted-foreground">You keep your account, free downloads and the community. Premium files lock again until you renew.</dd>
+            <dd className="mt-0.5 text-muted-foreground">You keep your account and free downloads. Save any Premium files you need before your end date.</dd>
           </div>
           <div>
             <dt className="font-semibold">Need an invoice or help with a payment?</dt>

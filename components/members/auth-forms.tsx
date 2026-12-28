@@ -9,12 +9,9 @@ import {
   resendConfirmation,
   signInWithGoogle,
   signInWithPassword,
-  signUp,
   updatePassword,
   type AuthState,
 } from "@/lib/members/auth-actions";
-import { Honeypot, useHoneypot } from "@/components/shared/honeypot";
-import { HP_FIELD, HP_TIME } from "@/lib/honeypot";
 import {
   Alert,
   Field,
@@ -240,121 +237,6 @@ export function LoginForm({ next }: { next: string }) {
         Log in
       </SubmitButton>
     </form>
-  );
-}
-
-export function RegisterForm({
-  next,
-  googleNext,
-}: {
-  next: string;
-  googleNext: string;
-}) {
-  const [state, action] = useActionState(signUp, initial);
-  const hp = useHoneypot();
-  const err = (f: AuthState["field"]) =>
-    state.field === f ? state.error : undefined;
-
-  if (state.sent === "confirm") {
-    return (
-      <CheckInbox email={state.email} title="Check your inbox to finish">
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          Click the link in that email to confirm your address and you&apos;re
-          in.
-        </p>
-        <ResendLink email={state.email} />
-      </CheckInbox>
-    );
-  }
-
-  return (
-    <>
-      <GoogleButton next={googleNext} label="Sign up with Google" />
-      <Divider />
-      <form
-        action={(fd) => {
-          const p = hp.payload();
-          fd.set(HP_FIELD, String(p[HP_FIELD] ?? ""));
-          if (p[HP_TIME] !== undefined) fd.set(HP_TIME, String(p[HP_TIME]));
-          return action(fd);
-        }}
-        className="relative space-y-4"
-        noValidate
-      >
-        <input type="hidden" name="next" value={next} />
-        <Honeypot {...hp.field} />
-        {state.error && !state.field && <Alert tone="bad">{state.error}</Alert>}
-        <Field id="reg-name" label="Your name" error={err("name")}>
-          <input
-            id="reg-name"
-            name="name"
-            autoComplete="name"
-            required
-            maxLength={120}
-            defaultValue={state.name}
-            placeholder="Full name"
-            aria-invalid={Boolean(err("name"))}
-            className={inputClass(Boolean(err("name")))}
-          />
-        </Field>
-        <Field id="reg-email" label="Email" error={err("email")}>
-          <input
-            id="reg-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            defaultValue={state.email}
-            placeholder="you@example.com"
-            aria-invalid={Boolean(err("email"))}
-            className={inputClass(Boolean(err("email")))}
-          />
-        </Field>
-        <Field
-          id="reg-password"
-          label="Password"
-          error={err("password")}
-          hint="At least 8 characters."
-        >
-          <PasswordInput
-            id="reg-password"
-            name="password"
-            autoComplete="new-password"
-            error={Boolean(err("password"))}
-          />
-        </Field>
-        <label className="flex cursor-pointer items-start gap-2.5 text-sm text-muted-foreground">
-          <input
-            type="checkbox"
-            name="newsletter"
-            className="mt-0.5 size-4 accent-[var(--brand)]"
-          />
-          <span>
-            Email me the occasional newsletter and member announcements. Unsubscribe any time.
-          </span>
-        </label>
-        <SubmitButton className="w-full" pendingText="Creating your account...">
-          Create account
-        </SubmitButton>
-        <p className="text-center text-xs leading-relaxed text-muted-foreground">
-          By creating an account you agree to our{" "}
-          <Link
-            href="/legal/terms"
-            className="underline underline-offset-2 hover:text-foreground"
-          >
-            Terms
-          </Link>{" "}
-          and{" "}
-          <Link
-            href="/legal/privacy"
-            className="underline underline-offset-2 hover:text-foreground"
-          >
-            Privacy Policy
-          </Link>
-          .
-        </p>
-      </form>
-    </>
   );
 }
 

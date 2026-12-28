@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, membersConfigured } from "@/lib/supabase/server";
+import { turnAwayNewAccount } from "@/lib/members/closed";
 import { MEMBER_HINT_COOKIE, safeNext } from "@/lib/members/config";
 
 // Where Google sign-in and the links in auth emails land. Supabase sends a
@@ -13,17 +14,23 @@ export async function GET(request: NextRequest) {
   if (!membersConfigured()) return fail("unavailable");
   if (searchParams.get("error")) {
     console.error("Auth callback error:", searchParams.get("error_code"), searchParams.get("error_description"));
-    return fail(searchParams.get("error_code") === "otp_expired" ? "expired" : "link");
+    const code = searchParams.get("error_code");
+    return fail(code === "signup_disabled" ? "closed" : code === "otp_expired" ? "expired" : "link");
   }
   if (!code) return fail("link");
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
   if (error) {
     // Usually an email link opened in a different browser from the one that
     // asked for it. The account is confirmed; they just need to log in.
     console.error("Code exchange failed:", error.code, error.message);
     return fail(error.code === "flow_state_not_found" || error.code === "bad_code_verifier" ? "other-browser" : "link");
+  }
+
+  if (await turnAwayNewAccount(data.user)) {
+    await supabase.auth.signOut({ scope: "local" });
+    return fail("closed");
   }
 
   const res = NextResponse.redirect(new URL(next, request.url));
