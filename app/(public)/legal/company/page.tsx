@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { social } from "@/lib/metadata";
 import { site } from "@/lib/site";
-import { SELLER } from "@/lib/admin/invoice-calc";
 
-const TITLE = "GST and Company Details | Rajmudra";
+const TITLE = "Company Details | Rajmudra";
 const DESC =
-  "Company details for Rajmudra Media: legal name, CIN, GSTIN, PAN, registered state and billing contact for invoices and vendor forms.";
+  "Company details for Rajmudra Media LLP: legal name, office address, billing email and phone for invoices, vendor registration and purchase orders.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -14,18 +13,12 @@ export const metadata: Metadata = {
   ...social({ path: "/legal/company", title: TITLE, description: DESC }),
 };
 
-// Registration numbers are public (MCA and GST records). The registered office
-// is a home address, so only its locality is shown here.
+// Registration numbers are left out on purpose. Ask the founder before adding them back.
 export default function CompanyPage() {
   const c = site.contact;
   const rows: [string, string][] = [
-    ["Legal name", "Rajmudra Media"],
+    ["Legal name", "Rajmudra Media LLP"],
     ["Brand name", "Rajmudra"],
-    ["CIN", process.env.COMPANY_CIN || SELLER.cin],
-    ["GSTIN", process.env.INVOICE_GSTIN || SELLER.gstin],
-    ["PAN", process.env.INVOICE_PAN || SELLER.pan],
-    ["Incorporated", "18 February 2026, Registrar of Companies, Cuttack"],
-    ["Registered in", `${SELLER.registeredOffice}, India (GST state code ${SELLER.stateCode})`],
     ["Office", `${c.streetAddress}, ${c.city}, ${c.addressRegion} ${c.postalCode}`],
     ["Billing email", c.email],
     ["Phone", c.phone],
@@ -37,14 +30,14 @@ export default function CompanyPage() {
         Legal
       </p>
       <h1 className="mb-2 text-4xl font-black tracking-tight md:text-5xl">
-        GST &amp; Company Details
+        Company Details
       </h1>
       <p className="mb-10 text-sm text-muted-foreground">
         For invoices, vendor registration and purchase orders.
       </p>
       <article className="space-y-8 text-sm leading-relaxed text-muted-foreground">
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold text-foreground">Registration</h2>
+          <h2 className="text-lg font-semibold text-foreground">Our details</h2>
           <div className="overflow-hidden rounded-2xl border border-border bg-card">
             <table className="w-full text-left text-sm">
               <tbody>
@@ -63,17 +56,10 @@ export default function CompanyPage() {
 
         <section className="space-y-4">
           <h2 className="text-lg font-semibold text-foreground">Invoices and GST</h2>
-          <ul className="ml-5 list-disc space-y-2">
-            <li>Invoices are GST invoices under our Odisha registration.</li>
-            <li>
-              Clients in Odisha are charged CGST and SGST. Clients in every other state,
-              including Maharashtra, are charged IGST.
-            </li>
-            <li>
-              To get input tax credit, share your GSTIN and billing address before the invoice
-              is raised.
-            </li>
-          </ul>
+          <p>
+            To get input tax credit, share your GSTIN and billing address before the invoice
+            is raised.
+          </p>
         </section>
 
         <section className="space-y-4">

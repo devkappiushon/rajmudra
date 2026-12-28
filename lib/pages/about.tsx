@@ -109,7 +109,7 @@ export const page: PageContent = {
       kind: "faq",
       title: "Questions about the company",
       items: [
-        { q: "Is Rajmudra a registered company?", a: "Yes. The company is Rajmudra Media LLP. The company page lists the registration details and GSTIN your accounts team will need for invoices and vendor forms." },
+        { q: "Is Rajmudra a registered company?", a: "Yes. The company is Rajmudra Media LLP. The company page has the legal name, office address and billing contact for invoices and vendor forms. For anything else your accounts team needs, email us." },
         { q: "Do you only work with businesses in Nagpur?", a: "No. The office is in Nagpur, and we have built sites for organisations in Mumbai and other cities. Local clients get the option of meeting in person." },
         { q: "Can we hire you only for media, or only for software?", a: "Yes. Each side takes work on its own. You get one quote for the part you asked for, and nobody will push the other half." },
         { q: "What size of client do you work with?", a: "Startups and mid-size firms, schools and associations, and local businesses. The projects differ a lot in size, so the pricing page shows where each kind of work begins." },
