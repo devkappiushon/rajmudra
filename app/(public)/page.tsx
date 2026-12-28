@@ -24,24 +24,24 @@ export const metadata: Metadata = {
 
 const wrap = "mx-auto w-full max-w-6xl px-6";
 
-function Door({ scene, name, line, body, links, href, cta, className, foot }: { scene: Scene; name: string; line: string; body: string; links: SiteLink[]; href: string; cta: string; className: string; foot: string }) {
+function Side({ scene, tint, name, line, body, links, href, cta }: { scene: Scene; tint: string; name: string; line: string; body: string; links: SiteLink[]; href: string; cta: string }) {
   return (
-    <div className={`k-square flex flex-col ${className}`}>
-      <div className="px-6 pt-10 md:px-12 md:pt-14">
-        <SceneArt scene={scene} className="h-44 w-auto md:h-60" />
+    <div className="flex flex-col overflow-hidden rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7]">
+      <div className={`k-square border-b-[3px] border-[#0f1111] px-6 pt-7 ${tint}`}>
+        <SceneArt scene={scene} className="mx-auto h-40 w-auto md:h-52" />
       </div>
-      <div className="k-square flex flex-1 flex-col border-t-[3px] border-[#0f1111] px-6 pb-10 pt-8 md:px-12 md:pb-14">
-        <h2 className="k-h1 k-h1-sm">{name}</h2>
-        <p className="mt-4 text-xl font-semibold">{line}</p>
-        <p className="mt-3 max-w-lg leading-relaxed opacity-85">{body}</p>
-        <ul className={`mt-8 border-t-2 ${foot}`}>
+      <div className="flex flex-1 flex-col p-6 md:p-9">
+        <h3 className="k-h2">{name}</h3>
+        <p className="mt-3 text-lg font-semibold">{line}</p>
+        <p className="mt-2 leading-relaxed text-foreground/75">{body}</p>
+        <ul className="mt-6 border-t-2 border-[#0f1111]">
           {links.map((l) => (
-            <li key={l.href} className={`border-b ${foot}`}>
-              <Link href={l.href} className="group flex items-center justify-between gap-4 py-3.5 font-semibold">{l.label}<ArrowUpRight className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></Link>
+            <li key={l.href} className="border-b border-[#0f1111]/20">
+              <Link href={l.href} className="group flex items-center justify-between gap-4 py-3 font-semibold hover:text-brand-text">{l.label}<ArrowUpRight className="size-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden /></Link>
             </li>
           ))}
         </ul>
-        <Link href={href} className="btn group mt-9 inline-flex items-center gap-2 self-start rounded-lg bg-[#fffdf7] px-6 py-3.5 font-semibold text-[#0f1111]">{cta}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></Link>
+        <Link href={href} className="btn group mt-8 inline-flex items-center gap-2 self-start rounded-lg bg-[#0f1111] px-6 py-3.5 font-semibold text-[#fffdf7]">{cta}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></Link>
       </div>
     </div>
   );
@@ -63,9 +63,15 @@ export default function Home() {
 
       <Hero />
 
-      <section id="sides" aria-label="Our two sides" className="grid border-y-[3px] border-[#0f1111] md:grid-cols-2">
-        <Door scene="computer" name="Infrastructure" line="The systems that do the work." body="We find the jobs your team repeats every day and build software and AI to carry them, along with the website or store customers meet first." links={infrastructureLinks} href="/infrastructure" cta="Go to Infrastructure" className="bg-[#231a5b] text-[#fffdf7] md:border-r-[3px] md:border-[#0f1111]" foot="border-white/25" />
-        <Door scene="projector" name="Media" line="The work that gets noticed." body="A multimedia agency for films, design, animation, social media and ads, planned with the people who build the page your campaign leads to." links={mediaLinks} href="/multimedia-agency" cta="Go to Media" className="border-t-[3px] border-[#0f1111] bg-[#fe5100] text-[#0f1111] md:border-t-0" foot="border-[#0f1111]/30" />
+      {/* Plain cream, with space around both cards, so nothing runs into the fort above. */}
+      <section id="sides" className="border-y-[3px] border-[#0f1111] bg-[#fbf4e6]">
+        <div className={`${wrap} py-16 md:py-24`}>
+          <Heading title="One company, two sides" intro="Hire either one on its own, or both together." />
+          <div className="mt-10 grid gap-6 md:grid-cols-2 md:gap-8">
+            <Side scene="computer" tint="bg-[#ffb703]" name="Infrastructure" line="The systems that do the work." body="We find the jobs your team repeats every day and build software and AI to carry them, along with the website or store customers meet first." links={infrastructureLinks} href="/infrastructure" cta="Go to Infrastructure" />
+            <Side scene="projector" tint="bg-[#0b7a6e]" name="Media" line="The work that gets noticed." body="A multimedia agency for films, design, animation, social media and ads, planned with the people who build the page your campaign leads to." links={mediaLinks} href="/multimedia-agency" cta="Go to Media" />
+          </div>
+        </div>
       </section>
 
       <section>
