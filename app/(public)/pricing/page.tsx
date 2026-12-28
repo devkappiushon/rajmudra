@@ -36,19 +36,6 @@ function readableOn(hex: string): string {
   return lum > 0.65 ? "#1f2937" : "#ffffff";
 }
 
-// Scarcity wording for the counter. Colour stays the service's own accent
-// (so the right counter always matches its left card); only the words change.
-function availabilityLabel(
-  slotsLeft: number,
-  slotsTotal: number,
-): string | null {
-  if (slotsLeft <= 0) return "Fully booked";
-  if (slotsLeft <= 2)
-    return slotsLeft === 1 ? "Last slot" : `Last ${slotsLeft} slots`;
-  if (slotsLeft / slotsTotal <= 0.5) return "Filling fast";
-  return null;
-}
-
 function ServiceRow({ service }: { service: ServicePrice }) {
   const {
     icon: Icon,
@@ -59,17 +46,13 @@ function ServiceRow({ service }: { service: ServicePrice }) {
     price,
     unit,
     points,
-    capacity,
+    slotsPerMonth,
     featured,
   } = service;
-  const { month, slotsLeft, slotsTotal } = capacity;
   const accentText = service.accentText ?? accent;
   const billing = unit.toLowerCase().includes("month") ? "Monthly" : "One-time";
 
-  const label = availabilityLabel(slotsLeft, slotsTotal);
   const onAccent = readableOn(accent);
-  const booked = Math.max(slotsTotal - Math.max(slotsLeft, 0), 0);
-  const bookedPct = Math.round((booked / slotsTotal) * 100);
 
   return (
     <div className="grid gap-5 md:grid-cols-3">
@@ -199,48 +182,25 @@ function ServiceRow({ service }: { service: ServicePrice }) {
         </div>
       </div>
 
-      {/* 33% — monthly availability counter */}
+      {/* 33% — how many projects we take each month */}
       <div
         className="flex flex-col items-center justify-center rounded-2xl border border-border p-6 text-center transition-all duration-200 hover:shadow-lg"
         style={{ backgroundColor: `${accent}0d` }}
       >
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
-          {month}
-        </p>
-        {label && (
-          <span
-            className="mx-auto mt-2 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide"
-            style={{ backgroundColor: `${accent}1f`, color: accentText }}
-          >
-            {label}
-          </span>
-        )}
         <p
-          className="mt-2 text-5xl font-extrabold leading-none"
+          className="text-5xl font-extrabold leading-none"
           style={{ color: accentText }}
         >
-          {Math.max(slotsLeft, 0)}
+          {slotsPerMonth}
         </p>
-        <p className="mt-1 text-sm font-semibold">
-          {slotsLeft === 1 ? "slot left" : "slots left"}
-        </p>
-
-        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-border">
-          <div
-            className="h-full rounded-full"
-            style={{ width: `${bookedPct}%`, backgroundColor: accent }}
-          />
-        </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          {booked} of {slotsTotal} booked
-        </p>
+        <p className="mt-2 text-sm font-semibold">project slots a month</p>
 
         <Link
           href={site.demoUrl}
           className="mt-5 text-sm font-semibold hover:underline"
           style={{ color: accentText }}
         >
-          {slotsLeft <= 0 ? "Join the waitlist" : "Reserve a slot"}
+          Check availability
         </Link>
       </div>
     </div>

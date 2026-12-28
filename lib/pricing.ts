@@ -3,8 +3,9 @@
 // and hrefs are kept in sync with components/nav/navbar.tsx).
 //
 // Prices are "Starting ₹X" floors, not fixed quotes. `points` are the
-// inclusions shown on each card, and `capacity` drives the per-service
-// availability counter. Edit everything here, one place.
+// inclusions shown on each card, and `slotsPerMonth` is how many projects
+// we take each month. It has no month or "slots left" count on purpose: those were
+// typed by hand and went out of date. Edit everything here, one place.
 
 import {
   Code,
@@ -15,15 +16,6 @@ import {
   Storefront,
 } from "@phosphor-icons/react/dist/ssr";
 import type { Icon } from "@phosphor-icons/react";
-
-export type ServiceCapacity = {
-  /** intake month shown on the counter, e.g. "November 2026" */
-  month: string;
-  /** how many project slots are still open */
-  slotsLeft: number;
-  /** total slots we take that month (drives the dots) */
-  slotsTotal: number;
-};
 
 export type ServicePrice = {
   name: string;
@@ -41,7 +33,8 @@ export type ServicePrice = {
   unit: string;
   /** what's included, shown as the card's bullet list */
   points: string[];
-  capacity: ServiceCapacity;
+  /** how many projects we take in a month */
+  slotsPerMonth: number;
   /** render as the filled flagship card with a "Most popular" tag */
   featured?: boolean;
 };
@@ -74,7 +67,7 @@ export const serviceGroups: ServiceGroup[] = [
           "Reusable design system + brand-consistent UI",
           "2 rounds of revisions",
         ],
-        capacity: { month: "November 2026", slotsLeft: 4, slotsTotal: 6 },
+        slotsPerMonth: 6,
       },
       {
         name: "Website Development",
@@ -90,7 +83,7 @@ export const serviceGroups: ServiceGroup[] = [
           "CMS or no-code handoff",
           "Forms, analytics & integrations",
         ],
-        capacity: { month: "November 2026", slotsLeft: 3, slotsTotal: 5 },
+        slotsPerMonth: 5,
         featured: true,
       },
       {
@@ -107,7 +100,7 @@ export const serviceGroups: ServiceGroup[] = [
           "Payment & shipping configuration",
           "Theme customization + launch support",
         ],
-        capacity: { month: "November 2026", slotsLeft: 2, slotsTotal: 4 },
+        slotsPerMonth: 4,
       },
     ],
   },
@@ -130,7 +123,7 @@ export const serviceGroups: ServiceGroup[] = [
           "2 platforms managed end-to-end",
           "Monthly performance report",
         ],
-        capacity: { month: "November 2026", slotsLeft: 5, slotsTotal: 8 },
+        slotsPerMonth: 8,
       },
       {
         name: "Search Engine Optimization",
@@ -146,7 +139,7 @@ export const serviceGroups: ServiceGroup[] = [
           "Monthly content optimization",
           "Rank & traffic reporting",
         ],
-        capacity: { month: "November 2026", slotsLeft: 4, slotsTotal: 6 },
+        slotsPerMonth: 6,
       },
       {
         name: "Digital Marketing",
@@ -163,7 +156,7 @@ export const serviceGroups: ServiceGroup[] = [
           "Conversion tracking",
           "Weekly optimization & reports",
         ],
-        capacity: { month: "November 2026", slotsLeft: 3, slotsTotal: 6 },
+        slotsPerMonth: 6,
       },
     ],
   },
