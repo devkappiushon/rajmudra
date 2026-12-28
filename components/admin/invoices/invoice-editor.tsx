@@ -166,6 +166,11 @@ export function InvoiceEditor({ id, initial, extras }: { id: string | null; init
 
       <div className="min-w-0">
         <p className={field.label}>Live preview</p>
+        {!extras.gstin && (
+          <p role="status" className="mb-3 rounded-[5px] border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            Our GSTIN is missing, so don&apos;t send this as a GST invoice yet.
+          </p>
+        )}
         <div className="overflow-x-auto rounded-[5px] border border-gray-200 bg-gray-200/60 p-3 sm:p-5">
           <div className="min-w-[640px] shadow-sm">
             <InvoiceDocument inv={inv} extras={extras} />

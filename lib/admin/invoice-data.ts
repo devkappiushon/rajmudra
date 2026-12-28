@@ -34,11 +34,11 @@ export async function getInvoice(id: string): Promise<Invoice | null> {
   return data ? shape(data) : null;
 }
 
-/** Seller registration and bank details, from env (blank ones are hidden). */
+/** Seller registration details, and bank details from env. Blank ones are hidden. */
 export function sellerExtras() {
   return {
-    gstin: process.env.INVOICE_GSTIN || SELLER.gstin,
-    pan: process.env.INVOICE_PAN || SELLER.pan,
+    gstin: SELLER.gstin,
+    pan: SELLER.pan,
     bank: (process.env.INVOICE_BANK_DETAILS ?? "").split("|").map((s) => s.trim()).filter(Boolean),
     upi: process.env.INVOICE_UPI_ID ?? "",
   };
