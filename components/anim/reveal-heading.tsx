@@ -17,8 +17,8 @@ export function RevealHeading({
   children,
   as = "h2",
   className,
-  stagger = 0.1,
-  start = "top 85%",
+  stagger = 0.07,
+  start = "top 95%",
 }: {
   children: ReactNode;
   as?: keyof HTMLElementTagNameMap;
@@ -56,7 +56,7 @@ export function RevealHeading({
           onSplit: (self) =>
             gsap.from(self.lines, {
               yPercent: 110,
-              duration: 0.9,
+              duration: 0.6,
               ease: "power3.out",
               stagger,
               scrollTrigger: { trigger: el, start, once: true },

@@ -7,7 +7,7 @@ type Node = { scene: Scene; title: string; line: string; href?: string; tint: st
 const columns: { head: string; nodes: Node[] }[] = [
   { head: "Work comes in", nodes: [
     { scene: "laptop", title: "Website", line: "A visitor fills in a form", href: "/website-design-company-in-nagpur", tint: "bg-[#bfe0dc]" },
-    { scene: "phone", title: "WhatsApp", line: "A customer sends a message", tint: "bg-[#ffb703]" },
+    { scene: "chat", title: "WhatsApp", line: "A customer sends a message", tint: "bg-[#ffb703]" },
     { scene: "shop", title: "Online store", line: "Someone places an order", href: "/shopify-development-company-in-nagpur", tint: "bg-[#fffdf7]" },
   ] },
   { head: "It gets handled", nodes: [

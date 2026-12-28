@@ -1,7 +1,7 @@
 import { KitPage } from "@/components/kit/page";
 import type { PageContent, Section } from "@/components/kit/types";
 import { CaseStudyBeforeAfter } from "@/components/case-studies/before-after";
-import { studyPicture } from "@/components/case-studies/case-study-card";
+import { studyGround, studyPicture } from "@/components/case-studies/case-study-card";
 import type { CaseStudy, CaseStudySection } from "@/lib/case-studies";
 import { productCaseStudies } from "@/lib/case-studies-products";
 import { publicAssetsExist } from "@/lib/public-assets";
@@ -42,6 +42,9 @@ export function studyPage(cs: CaseStudy): PageContent {
   const at = realCaseStudies.filter((c) => isProduct(c) === own).findIndex((c) => c.slug === cs.slug);
   const next = [...related.slice(at), ...related.slice(0, at)].slice(0, 3);
 
+  const phone = `/work/phone/${cs.slug}.jpg`;
+  const pic = studyPicture(cs);
+
   return {
     path: cs.href,
     name: cs.name,
@@ -54,7 +57,8 @@ export function studyPage(cs: CaseStudy): PageContent {
       lead: cs.summary,
       primary: cs.liveUrl ? { label: external ? "Open the live site" : "See the product", href: cs.liveUrl } : cta,
       secondary: cs.liveUrl ? { label: own ? "Book a demo" : "Start a project", href: cta.href } : { label: "All our work", href: "/case-studies" },
-      pic: studyPicture(cs),
+      pic: "src" in pic && publicAssetsExist([phone]) ? { ...pic, phone } : pic,
+      ground: studyGround(cs),
       facts: [
         { k: own ? "Status" : "Type", v: hero.badge ?? cs.category },
         ...(cs.meta?.services?.length ? [{ k: own ? "Our part" : "What we did", v: cs.meta.services.join(", ") }] : []),

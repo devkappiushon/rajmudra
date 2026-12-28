@@ -17,7 +17,7 @@ const page: PageContent = {
     lead: "Three programs are ready for opening day, 1 March 2027. Two more follow later. Each has its own assignments and its own portfolio piece.",
     primary: { label: "Register interest", href: "#register" },
     secondary: { label: "Read the FAQ", href: "/academy/faq" },
-    pic: { scene: "ledger", name: "Programs", ground: "teal", right: "1 March" },
+    pic: { scene: "books", name: "Programs", ground: "teal", right: "1 March" },
   },
   sections: [
     {

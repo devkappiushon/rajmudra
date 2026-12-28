@@ -39,7 +39,7 @@ export const page: PageContent = {
         "The first is the last seat. Two people press Pay together, both payments go through, and one of them has no chair. Ticket Dino holds the seat for ten minutes when a buyer starts checkout, so nobody else can pay for it.",
         "The second is the door. A printed list and a pen are slow, and a forwarded screenshot looks like a real ticket. Here every ticket has its own code, and a second scan of the same code is refused.",
       ],
-      pic: { scene: "phone", name: "Gate entry", ground: "marigold" },
+      pic: { scene: "scan", name: "Gate entry", ground: "sky" },
     },
     {
       kind: "rows",

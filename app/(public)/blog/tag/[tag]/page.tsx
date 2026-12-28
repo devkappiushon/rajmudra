@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { social } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { PostCard } from "@/components/blog/post-card";
+import { SceneArt } from "@/components/kit/label";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd } from "@/lib/jsonld";
-import { getAllTags, getPostsByTag, slugify, formatDate } from "@/lib/blog";
+import { getAllTags, getPostsByTag, slugify } from "@/lib/blog";
 
 export const revalidate = 300;
 
@@ -43,37 +44,22 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
           { name: label, path: `/blog/tag/${tag}` },
         ])}
       />
-      <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-            <li><Link href="/" className="hover:text-foreground">Home</Link></li>
-            <ChevronRight className="size-3" aria-hidden />
-            <li><Link href="/blog" className="hover:text-foreground">Blog</Link></li>
-          </ol>
-        </nav>
-        <p className="mt-8 text-sm font-semibold uppercase tracking-wide text-brand-text">Tag</p>
-        <h1 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">{label}</h1>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {posts.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/blog/${p.slug}`}
-              className="group flex flex-col rounded-2xl border border-border bg-card p-7 transition-colors hover:border-brand/50"
-            >
-              <span className="inline-flex w-fit items-center rounded-full bg-brand/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-text">
-                {p.category}
-              </span>
-              <h2 className="mt-4 text-xl font-bold leading-snug text-foreground">{p.title}</h2>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{p.excerpt}</p>
-              <span className="mt-5 flex items-center justify-between text-xs text-muted-foreground">
-                <span>{formatDate(p.date)} · {p.readingTime} min read</span>
-                <span className="inline-flex items-center gap-1 font-semibold text-brand-text">
-                  Read <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </span>
-            </Link>
-          ))}
+      <section className="overflow-hidden border-b-[3px] border-[#0f1111] bg-[#ffb703] text-[#0f1111]">
+        <div className="mx-auto grid w-full max-w-6xl items-end gap-6 px-6 pt-10 md:pt-14 lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="pb-4 lg:self-center lg:pb-14">
+            <nav aria-label="Breadcrumb" className="mb-5 text-sm opacity-80">
+              <Link href="/blog" className="hover:underline">Blog</Link>
+              <span aria-hidden className="px-2">/</span><span aria-current="page">{label}</span>
+            </nav>
+            <h1 className="k-h1 k-h1-sm">{label}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">Everything we&apos;ve written on this, newest first.</p>
+          </div>
+          <SceneArt scene="typewriter" className="mx-auto w-full max-w-[300px] md:max-w-[380px]" />
+        </div>
+      </section>
+      <div className="bg-[#fffdf7]">
+        <div className="mx-auto grid max-w-6xl gap-6 px-6 py-14 sm:grid-cols-2 md:py-20 lg:grid-cols-3">
+          {posts.map((p) => <PostCard key={p.slug} post={p} />)}
         </div>
       </div>
     </>

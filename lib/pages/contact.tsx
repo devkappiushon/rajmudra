@@ -1,9 +1,9 @@
 import { JsonLd } from "@/components/json-ld";
+import { Label } from "@/components/kit/label";
 import type { PageContent } from "@/components/kit/types";
 import { localBusinessLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 
-const MAP_SRC = `https://www.google.com/maps?q=${encodeURIComponent("Eureka Coworking Pratap Nagar Metro Square Nagpur")}&output=embed`;
 const DIRECTIONS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Eureka Coworking Mate Square Nagpur")}`;
 const WHATSAPP = `https://wa.me/${site.contact.whatsappDigits}`;
 
@@ -35,7 +35,7 @@ function Ways() {
 function Visit() {
   return (
     <section id="visit" className="scroll-mt-20">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-[0.8fr_1.2fr] md:gap-14 md:py-24">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:gap-14 md:py-24">
         <div>
           <h2 className="k-h2">Or come and sit with us</h2>
           <address className="mt-5 text-lg not-italic leading-relaxed">
@@ -44,7 +44,9 @@ function Visit() {
           <p className="mt-4 leading-relaxed text-foreground/75">Monday to Saturday, 10:00 to 19:00. Message before you leave so the right person is in.</p>
           <p className="mt-6"><a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="k-link font-semibold">Open in Google Maps</a></p>
         </div>
-        <iframe src={MAP_SRC} title="Map to the Rajmudra office at Eureka Coworking, Nagpur" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[360px] w-full rounded-xl border-[3px] border-[#0f1111] md:h-[420px]" />
+        <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="mx-auto block w-full max-w-[420px] transition-transform hover:-translate-y-1">
+          <Label scene="map" name="Mate Square" ground="teal" left="Rajmudra" right="Nagpur" title="Open the Rajmudra office at Mate Square, Nagpur, in Google Maps" className="h-auto w-full" />
+        </a>
       </div>
     </section>
   );

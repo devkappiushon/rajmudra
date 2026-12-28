@@ -136,9 +136,16 @@ export function Hero({ page }: { page: PageContent }) {
         <section className={cn("overflow-hidden border-b-[3px] border-[#0f1111]", TILE[ground])}>
           <div className={cn(wrap, "pt-12 md:pt-16")}>
             <HeroWords page={page} center />
-            <div className="k-square mt-12 max-h-[230px] overflow-hidden rounded-t-xl border-[3px] border-b-0 border-[#0f1111] bg-[#0f1111] sm:max-h-[360px] md:max-h-[500px]">
-              <div aria-hidden className="flex gap-1.5 px-3 py-2.5">{["#fe5100", "#ffb703", "#0e9384"].map((c) => <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />)}</div>
-              {"src" in h.pic && <Image src={h.pic.src} alt={h.pic.alt} width={h.pic.width} height={h.pic.height} priority sizes="(max-width: 1152px) 100vw, 1104px" className="h-auto w-full" />}
+            <div className="relative mt-12">
+              <div className="k-square max-h-[230px] overflow-hidden rounded-t-xl border-[3px] border-b-0 border-[#0f1111] bg-[#0f1111] sm:max-h-[360px] md:max-h-[500px]">
+                <div aria-hidden className="flex gap-1.5 px-3 py-2.5">{["#fe5100", "#ffb703", "#0e9384"].map((c) => <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />)}</div>
+                {"src" in h.pic && <Image src={h.pic.src} alt={h.pic.alt} width={h.pic.width} height={h.pic.height} priority sizes="(max-width: 1152px) 100vw, 1104px" className="h-auto w-full" />}
+              </div>
+              {"src" in h.pic && h.pic.phone && (
+                <div className="k-square absolute bottom-0 right-3 w-[27%] max-w-[230px] rounded-t-2xl border-[3px] border-b-0 border-[#0f1111] bg-[#0f1111] p-1 pb-0 outline-2 outline-[#fffdf7] md:right-10 md:rounded-t-[1.75rem] md:p-2 md:pb-0">
+                  <Image src={h.pic.phone} alt="The same page on a phone" width={560} height={896} sizes="(max-width: 768px) 27vw, 230px" className="h-auto w-full rounded-t-xl md:rounded-t-[1.25rem]" />
+                </div>
+              )}
             </div>
           </div>
         </section>

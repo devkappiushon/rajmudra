@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Check } from "lucide-react";
 import { SceneArt, type Ground } from "@/components/kit/label";
+import { cardFor } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { organizationLd, websiteLd, breadcrumbLd } from "@/lib/jsonld";
 import {
@@ -44,8 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
   const { meta, seo } = post;
   const url = `${site.url}/blog/${slug}`;
-  // Without its own image, a post uses opengraph-image.tsx. Next adds a hash to that address, so let Next write the tag.
-  const image = seo.ogImage ? { url: seo.ogImage, alt: seo.ogImageAlt || meta.title } : null;
+  const image = seo.ogImage ? { url: seo.ogImage, alt: seo.ogImageAlt || meta.title } : cardFor(`/blog/${slug}`);
   const [index, follow] = seo.robots.split(",");
   return {
     title: seo.metaTitle ? { absolute: seo.metaTitle } : meta.title,
@@ -63,13 +63,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       modifiedTime: meta.updated,
       authors: [meta.author],
       tags: meta.tags,
-      ...(image ? { images: [image] } : {}),
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: meta.ogTitle ?? seo.metaTitle ?? meta.title,
       description: meta.ogDescription ?? meta.description,
-      ...(image ? { images: [image.url] } : {}),
+      images: [image.url],
     },
   };
 }
@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     keywords: [...new Set([...seo.keywords, ...meta.tags])].join(", "),
     inLanguage: "en",
     wordCount: post.wordCount,
-    ...(seo.ogImage || meta.cover ? { image: new URL(seo.ogImage || meta.cover!, site.url).toString() } : {}),
+    image: new URL(seo.ogImage || meta.cover || cardFor(`/blog/${slug}`).url, site.url).toString(),
     mainEntityOfPage: url,
     isPartOf: { "@id": `${site.url}/#website` },
     author: author.name === "Rajmudra" ? { "@id": `${site.url}/#organization` } : {
@@ -181,8 +181,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             )}
 
             {meta.takeaways && meta.takeaways.length > 0 && (
-              <aside className="mb-8 rounded-2xl border border-brand/20 bg-brand/5 p-6">
-                <p className="text-xs font-bold uppercase tracking-wide text-brand-text">Key takeaways</p>
+              <aside className="mb-8 rounded-xl border-[3px] border-[#0f1111] bg-[#bfe0dc] p-6">
+                <p className="font-bold">Key takeaways</p>
                 <ul className="mt-3 space-y-2">
                   {meta.takeaways.map((t) => (
                     <li key={t} className="flex gap-2.5 text-sm text-foreground/80">

@@ -17,7 +17,7 @@ export const page: PageContent = {
     pic: { scene: "loudspeaker", name: "Social", ground: "magenta" },
     look: "reel",
     ground: "magenta",
-    frames: [{ scene: "phone", ground: "marigold" }, { scene: "loudspeaker", ground: "teal" }, { scene: "cup", ground: "sky" }, { scene: "chart", ground: "indigo" }],
+    frames: [{ scene: "phone", ground: "marigold" }, { scene: "loudspeaker", ground: "teal" }, { scene: "calendar", ground: "sky" }, { scene: "chart", ground: "indigo" }],
     facts: [
       { k: "Price", v: "from ₹20,000 a month" },
       { k: "Ad spend", v: "separate, paid from your account" },

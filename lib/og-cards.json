@@ -1,0 +1,322 @@
+{
+  "/": {
+    "file": "cards/home.png",
+    "alt": "Rajmudra: we build the digital infrastructure your business runs on"
+  },
+  "/28-days-28-websites": {
+    "file": "cards/28-days-28-websites.png",
+    "alt": "28 days. 28 websites. Is one of them yours?"
+  },
+  "/about": {
+    "file": "cards/about.png",
+    "alt": "We build the systems. We run some of our own too."
+  },
+  "/academy": {
+    "file": "cards/academy.png",
+    "alt": "Learn marketing by handing in real work"
+  },
+  "/academy/about": {
+    "file": "cards/academy-about.png",
+    "alt": "Knowing the word isn't knowing the work"
+  },
+  "/academy/faq": {
+    "file": "cards/academy-faq.png",
+    "alt": "Fees, dates, certificates and the job question"
+  },
+  "/academy/programs": {
+    "file": "cards/academy-programs.png",
+    "alt": "Pick one skill and learn it properly"
+  },
+  "/academy/programs/ai-for-digital-marketing": {
+    "file": "cards/academy-programs-ai-for-digital-marketing.png",
+    "alt": "Use AI for marketing, and catch its mistakes"
+  },
+  "/academy/programs/analytics-growth-marketing": {
+    "file": "cards/academy-programs-analytics-growth-marketing.png",
+    "alt": "Find out what marketing really did"
+  },
+  "/academy/programs/content-social-media-marketing": {
+    "file": "cards/academy-programs-content-social-media-marketing.png",
+    "alt": "Learn to plan content people finish reading"
+  },
+  "/academy/programs/performance-marketing": {
+    "file": "cards/academy-programs-performance-marketing.png",
+    "alt": "Learn paid ads before you spend real money"
+  },
+  "/academy/programs/seo": {
+    "file": "cards/academy-programs-seo.png",
+    "alt": "Learn SEO on websites that need it"
+  },
+  "/academy/projects": {
+    "file": "cards/academy-projects.png",
+    "alt": "Six briefs. Try one this weekend."
+  },
+  "/ai-automation-agency-in-nagpur": {
+    "file": "cards/ai-automation-agency-in-nagpur.png",
+    "alt": "AI agents for the work that repeats every day"
+  },
+  "/animation-company-in-nagpur": {
+    "file": "cards/animation-company-in-nagpur.png",
+    "alt": "Show what a camera can't."
+  },
+  "/blog": {
+    "file": "cards/blog.png",
+    "alt": "Notes from the workshop"
+  },
+  "/blog/film-a-month-of-reels-in-one-day": {
+    "file": "cards/blog-film-a-month-of-reels-in-one-day.png",
+    "alt": "How to film a month of reels in one day"
+  },
+  "/blog/get-found-in-chatgpt-and-google-ai": {
+    "file": "cards/blog-get-found-in-chatgpt-and-google-ai.png",
+    "alt": "How to get your business named in ChatGPT and Google's AI answers"
+  },
+  "/blog/website-cost-nagpur": {
+    "file": "cards/blog-website-cost-nagpur.png",
+    "alt": "How much does a website cost in Nagpur?"
+  },
+  "/blog/whatsapp-automation-cost-india": {
+    "file": "cards/blog-whatsapp-automation-cost-india.png",
+    "alt": "What WhatsApp automation costs a business in India"
+  },
+  "/book-a-demo": {
+    "file": "cards/book-a-demo.png",
+    "alt": "See it working before you decide"
+  },
+  "/branding-agency-in-nagpur": {
+    "file": "cards/branding-agency-in-nagpur.png",
+    "alt": "A brand your painter, printer and web team can all get right."
+  },
+  "/careers": {
+    "file": "cards/careers.png",
+    "alt": "Learn on work that real people use"
+  },
+  "/careers/digital-marketing-intern": {
+    "file": "cards/careers-digital-marketing-intern.png",
+    "alt": "Digital Marketing Intern"
+  },
+  "/careers/full-stack-developer-intern": {
+    "file": "cards/careers-full-stack-developer-intern.png",
+    "alt": "Full Stack Developer Intern"
+  },
+  "/careers/sales-executive": {
+    "file": "cards/careers-sales-executive.png",
+    "alt": "Sales Executive"
+  },
+  "/case-studies": {
+    "file": "cards/case-studies.png",
+    "alt": "Don't take our word for it. Open the sites."
+  },
+  "/case-studies/adetc-studios": {
+    "file": "cards/case-studies-adetc-studios.png",
+    "alt": "Nobody hires a film studio for its paragraphs"
+  },
+  "/case-studies/alluminaty": {
+    "file": "cards/case-studies-alluminaty.png",
+    "alt": "Anyone can type a batch year into a form"
+  },
+  "/case-studies/alpha-adventures": {
+    "file": "cards/case-studies-alpha-adventures.jpg",
+    "alt": "From a trek poster to a trip you can plan"
+  },
+  "/case-studies/ashlar-studio": {
+    "file": "cards/case-studies-ashlar-studio.jpg",
+    "alt": "A website for a practice that does more than plans"
+  },
+  "/case-studies/coffee-for-me": {
+    "file": "cards/case-studies-coffee-for-me.png",
+    "alt": "What does it take to send someone ₹50?"
+  },
+  "/case-studies/dru-foundation": {
+    "file": "cards/case-studies-dru-foundation.jpg",
+    "alt": "An NGO website where giving takes one click"
+  },
+  "/case-studies/edulocus": {
+    "file": "cards/case-studies-edulocus.jpg",
+    "alt": "One decision, and a whole family reading"
+  },
+  "/case-studies/eureka-coworking": {
+    "file": "cards/case-studies-eureka-coworking.jpg",
+    "alt": "A coworking website that asks for a visit"
+  },
+  "/case-studies/everything-powerlifting": {
+    "file": "cards/case-studies-everything-powerlifting.jpg",
+    "alt": "Answer the lifter first, then show the shoe"
+  },
+  "/case-studies/leo-coffee": {
+    "file": "cards/case-studies-leo-coffee.jpg",
+    "alt": "A 1910 coffee brand with a store open all night"
+  },
+  "/case-studies/linestory-studio": {
+    "file": "cards/case-studies-linestory-studio.jpg",
+    "alt": "An architect's website with no welcome speech"
+  },
+  "/case-studies/meeticulous": {
+    "file": "cards/case-studies-meeticulous.jpg",
+    "alt": "The booking isn't real until it's paid"
+  },
+  "/case-studies/power-consilium": {
+    "file": "cards/case-studies-power-consilium.png",
+    "alt": "A power backup website for planned and urgent calls"
+  },
+  "/case-studies/rising-sun-electric": {
+    "file": "cards/case-studies-rising-sun-electric.jpg",
+    "alt": "Selling solar without the engineering lecture"
+  },
+  "/case-studies/shubham-datarkar": {
+    "file": "cards/case-studies-shubham-datarkar.jpg",
+    "alt": "A personal site with more than a biography"
+  },
+  "/case-studies/the-parliament": {
+    "file": "cards/case-studies-the-parliament.jpg",
+    "alt": "What happens when the secretary changes?"
+  },
+  "/case-studies/ticket-dino": {
+    "file": "cards/case-studies-ticket-dino.png",
+    "alt": "Two people, one seat, both have paid"
+  },
+  "/case-studies/wecos": {
+    "file": "cards/case-studies-wecos.jpg",
+    "alt": "Nine services, for a founder who needs one"
+  },
+  "/coffee-and-toffee": {
+    "file": "cards/coffee-and-toffee.png",
+    "alt": "A Buy Me a Coffee alternative that takes UPI"
+  },
+  "/contact": {
+    "file": "cards/contact.png",
+    "alt": "Tell us what you need"
+  },
+  "/custom-software-ai-apps": {
+    "file": "cards/custom-software-ai-apps.png",
+    "alt": "Software shaped around how your firm works"
+  },
+  "/digital-marketing-company-in-nagpur": {
+    "file": "cards/digital-marketing-company-in-nagpur.png",
+    "alt": "Know what each enquiry cost you."
+  },
+  "/infrastructure": {
+    "file": "cards/infrastructure.png",
+    "alt": "The servers, software and data your business runs on"
+  },
+  "/legal/company": {
+    "file": "cards/legal-company.png",
+    "alt": "GST & Company Details"
+  },
+  "/legal/cookies": {
+    "file": "cards/legal-cookies.png",
+    "alt": "Cookie Policy"
+  },
+  "/legal/disclaimer": {
+    "file": "cards/legal-disclaimer.png",
+    "alt": "Disclaimer"
+  },
+  "/legal/privacy": {
+    "file": "cards/legal-privacy.png",
+    "alt": "Privacy Policy"
+  },
+  "/legal/refund": {
+    "file": "cards/legal-refund.png",
+    "alt": "Refund & SLA"
+  },
+  "/legal/terms": {
+    "file": "cards/legal-terms.png",
+    "alt": "Terms of Service"
+  },
+  "/multimedia-agency": {
+    "file": "cards/multimedia-agency.png",
+    "alt": "A multimedia agency for brands that want to be noticed."
+  },
+  "/newsletter": {
+    "file": "cards/newsletter.png",
+    "alt": "One useful email, every second week"
+  },
+  "/partners": {
+    "file": "cards/partners.png",
+    "alt": "Your client needs something you don't make. We might."
+  },
+  "/pricing": {
+    "file": "cards/pricing.png",
+    "alt": "Know the price before the work starts"
+  },
+  "/products/alluminaty": {
+    "file": "cards/products-alluminaty.png",
+    "alt": "Know where your old students are, batch by batch"
+  },
+  "/products/archflow": {
+    "file": "cards/products-archflow.png",
+    "alt": "Project software that starts with the drawing"
+  },
+  "/products/ezshop": {
+    "file": "cards/products-ezshop.png",
+    "alt": "An online store that already knows UPI, COD and GST"
+  },
+  "/products/indian-sports-club": {
+    "file": "cards/products-indian-sports-club.jpg",
+    "alt": "Team India's players, fixtures and your playing XI"
+  },
+  "/products/leader": {
+    "file": "cards/products-leader.jpg",
+    "alt": "Build a local lead list from Google Maps"
+  },
+  "/products/marketing-bug": {
+    "file": "cards/products-marketing-bug.png",
+    "alt": "AI in marketing, explained in one short email"
+  },
+  "/products/meeticulous": {
+    "file": "cards/products-meeticulous.jpg",
+    "alt": "Clients book a time and pay before you meet them"
+  },
+  "/products/the-parliament": {
+    "file": "cards/products-the-parliament.jpg",
+    "alt": "Run your association from one place, under its own name"
+  },
+  "/products/ticket-dino": {
+    "file": "cards/products-ticket-dino.png",
+    "alt": "Sell the last seat once, and scan it at the gate"
+  },
+  "/restaurant-marketing": {
+    "file": "cards/restaurant-marketing.png",
+    "alt": "Restaurant marketing that starts with “where should we eat?”"
+  },
+  "/seo-company-in-nagpur": {
+    "file": "cards/seo-company-in-nagpur.png",
+    "alt": "Get found on Google, and in the answers AI gives"
+  },
+  "/shopify-development-company-in-nagpur": {
+    "file": "cards/shopify-development-company-in-nagpur.png",
+    "alt": "Pick the right store first. Then we'll build it."
+  },
+  "/sitemap": {
+    "file": "cards/sitemap.png",
+    "alt": "Every page, in one list"
+  },
+  "/social-media-marketing-company-in-nagpur": {
+    "file": "cards/social-media-marketing-company-in-nagpur.png",
+    "alt": "Social media that sounds like you, every week of the month."
+  },
+  "/solutions": {
+    "file": "cards/solutions.png",
+    "alt": "Ten products of our own. Start with the one that fits."
+  },
+  "/video-production-company-in-nagpur": {
+    "file": "cards/video-production-company-in-nagpur.png",
+    "alt": "Films people finish watching, made in Nagpur."
+  },
+  "/web-app-development-company-in-nagpur": {
+    "file": "cards/web-app-development-company-in-nagpur.png",
+    "alt": "Web apps built in Nagpur, planned across a table"
+  },
+  "/web-development-company-in-nagpur": {
+    "file": "cards/web-development-company-in-nagpur.png",
+    "alt": "Web development you can check before you pay"
+  },
+  "/website-design-company-in-nagpur": {
+    "file": "cards/website-design-company-in-nagpur.jpg",
+    "alt": "A website design company in Nagpur that starts with your words"
+  },
+  "/write-for-us": {
+    "file": "cards/write-for-us.png",
+    "alt": "You did the work. Write it down for us."
+  }
+}

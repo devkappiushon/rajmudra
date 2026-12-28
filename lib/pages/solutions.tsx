@@ -13,7 +13,7 @@ export const page: PageContent = {
     lead: "Business software for bookings, members, alumni, online orders, events and projects. We built all of it, so if a product does most of the job, you only pay us to change the rest.",
     primary: { label: "Find your fit", href: "#contact" },
     secondary: { label: "Book a demo", href: "/book-a-demo" },
-    pic: { scene: "bridge", name: "Ten products", ground: "teal" },
+    pic: { scene: "shelf", name: "Ten products", ground: "teal" },
     facts: [
       { k: "Open to use today", v: "Meeticulous, The Parliament" },
       { k: "Launching soon", v: "Ticket Dino" },

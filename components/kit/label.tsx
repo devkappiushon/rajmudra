@@ -326,6 +326,114 @@ export const scenes = {
       <g transform="rotate(-14 214 196)"><rect x={156} y={184} width={96} height={34} rx={5} fill="none" stroke={C.tealDark} strokeWidth={6} /><text x={204} y={209} textAnchor="middle" fontSize={22} fontWeight={800} fill={C.tealDark} style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>PAID</text></g>
     </>
   ),
+  chat: (
+    <>
+      <B x={104} y={14} w={152} h={256} f={C.ink} r={20} /><rect x={114} y={30} width={132} height={240} fill={C.cream} />
+      <rect x={114} y={30} width={132} height={38} fill={C.tealDark} /><circle cx={134} cy={49} r={11} fill={C.marigold} /><path d="M154 45H204M154 55H186" stroke={C.paper} strokeWidth={5} strokeLinecap="round" />
+      <P d="M36 88H176a10 10 0 0 1 10 10V136a10 10 0 0 1-10 10H70L46 168V146H36a10 10 0 0 1-10-10V98A10 10 0 0 1 36 88Z" f={C.paper} /><path d="M46 108H164M46 126H128" stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
+      <P d="M184 172H324a10 10 0 0 1 10 10V226a10 10 0 0 1-10 10H314V258L290 236H184a10 10 0 0 1-10-10V182A10 10 0 0 1 184 172Z" f={C.marigold} /><path d="M194 192H312M194 212H256" stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
+      <path d="M272 216l7 7 13-15M288 220l3 3 13-15" fill="none" stroke={C.tealDark} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  scan: (
+    <>
+      <B x={110} y={12} w={140} h={258} f={C.ink} r={20} /><B x={121} y={30} w={118} h={216} f={C.paper} r={6} />
+      <path d="M137 48H164V75H137ZM196 48H223V75H196ZM137 107H164V134H137Z" fill="none" stroke={C.ink} strokeWidth={8} />
+      <path d="M145 56h11v11h-11zM204 56h11v11h-11zM145 115h11v11h-11zM176 46h9v18h-9zM174 74h18v9h-18zM196 88h27v9h-27zM137 88h18v9h-18zM174 98h9v27h-9zM194 108h10v10h-10zM212 108h13v28h-13zM192 126h10v12h-10z" fill={C.ink} />
+      <rect x={80} y={148} width={200} height={9} fill={C.orange} /><path d="M80 152.5H280" stroke={C.orange} strokeWidth={9} strokeLinecap="round" />
+      <B x={133} y={176} w={94} h={48} f={C.teal} r={8} /><path d="M162 200l12 12 24-26" fill="none" stroke={C.paper} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M52 96V60H88M308 96V60H272M52 210V246H88M308 210V246H272" fill="none" stroke={C.marigold} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  envelope: (
+    <>
+      <P d="M54 122L180 30L306 122V262H54Z" f={C.rust} />
+      <P d="M84 20H276V200H84Z" f={C.paper} /><rect x={104} y={40} width={152} height={26} fill={C.marigold} stroke={C.ink} strokeWidth={4} /><path d="M106 86H254M106 104H254M106 122H210" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+      <P d="M54 122L164 204H196L306 122V262H54Z" f={C.orange} /><path d="M54 262L152 194M306 262L208 194" {...S} /><circle cx={180} cy={204} r={21} fill={C.magenta} {...S} /><path d="M171 204l7 7 12-14" fill="none" stroke={C.paper} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 264H340" stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
+    </>
+  ),
+  typewriter: (
+    <>
+      <P d="M104 12H256V120H104Z" f={C.paper} /><path d="M124 34H236M124 52H236M124 70H190" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+      <B x={62} y={92} w={236} h={28} f={C.ink} r={10} /><circle cx={52} cy={106} r={14} fill={C.marigold} {...S} /><circle cx={308} cy={106} r={14} fill={C.marigold} {...S} /><path d="M308 92L330 66" {...S} strokeWidth={6} />
+      <P d="M82 120H278L294 176H66Z" f={C.orange} /><B x={132} y={132} w={96} h={28} f={C.cream} r={4} /><path d="M146 146H214" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+      <P d="M66 176H294L334 256H26Z" f={C.teal} />
+      {[0, 1, 2].map((r) => Array.from({ length: 8 }, (_, i) => <circle key={`${r}${i}`} cx={92 - r * 9 + i * (25 + r * 2.6)} cy={193 + r * 19} r={7.5} fill={C.paper} stroke={C.ink} strokeWidth={3.5} />))}
+      <P d="M26 256H334V268H26Z" f={C.ink} />
+    </>
+  ),
+  calendar: (
+    <>
+      <B x={52} y={36} w={256} h={226} f={C.paper} r={10} /><P d="M62 36H298a10 10 0 0 1 10 10V88H52V46A10 10 0 0 1 62 36Z" f={C.orange} />
+      {[104, 180, 256].map((x) => <g key={x}><B x={x - 8} y={16} w={16} h={42} f={C.ink} r={7} /></g>)}
+      {windows(74, 106, 5, 4, 32, 26, 45, 37, C.sky)}
+      <rect x={119} y={106} width={32} height={26} fill={C.marigold} /><rect x={209} y={143} width={32} height={26} fill={C.magenta} /><rect x={74} y={180} width={32} height={26} fill={C.teal} /><rect x={254} y={180} width={32} height={26} fill={C.marigold} /><rect x={164} y={217} width={32} height={26} fill={C.orange} />
+      <path d="M126 119l6 6 12-13M81 193l6 6 12-13" fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="rotate(32 300 214)"><P d="M288 140H312V238L300 262L288 238Z" f={C.marigold} /><path d="M288 152H312M288 238H312" stroke={C.ink} strokeWidth={4} /><rect x={290} y={141} width={20} height={10} fill={C.magenta} /></g>
+    </>
+  ),
+  search: (
+    <>
+      <B x={30} y={34} w={252} h={196} f={C.paper} r={10} /><B x={50} y={54} w={212} h={34} f={C.cream} r={17} /><path d="M68 71H156" stroke={C.ink} strokeWidth={6} strokeLinecap="round" /><circle cx={242} cy={71} r={9} fill={C.orange} />
+      <rect x={50} y={106} width={26} height={26} fill={C.teal} /><path d="M90 112H196M90 126H168" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+      <rect x={50} y={146} width={26} height={26} fill={C.marigold} /><path d="M90 152H150M90 166H140" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+      <rect x={50} y={186} width={26} height={26} fill={C.sky} /><path d="M90 192H150M90 206H136" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+      <path d="M268 206L322 258" stroke={C.ink} strokeWidth={26} strokeLinecap="round" /><path d="M280 217L320 256" stroke={C.orange} strokeWidth={15} strokeLinecap="round" />
+      <circle cx={222} cy={162} r={60} fill={C.marigold} {...S} strokeWidth={9} /><P d="M222 122l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3Z" f={C.paper} />
+    </>
+  ),
+  clapper: (
+    <>
+      <B x={48} y={116} w={264} h={146} f={C.ink} r={8} />
+      <path d="M70 158H290M70 204H290M148 158V240M222 158V240" stroke={C.paper} strokeWidth={4} /><text x={70} y={147} fontSize={22} fontWeight={800} fill={C.marigold} style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>12 reels, 1 day</text>
+      <path d="M72 181H128M170 181H200M244 181H282M72 224H118M170 224H206" stroke={C.sky} strokeWidth={6} strokeLinecap="round" /><circle cx={262} cy={224} r={11} fill={C.orange} />
+      <B x={48} y={86} w={264} h={32} f={C.paper} /><path d="M70 88H102L84 116H52V116ZM134 88H166L148 116H116ZM198 88H230L212 116H180ZM262 88H294L276 116H244Z" fill={C.ink} />
+      <g transform="rotate(-17 56 88)"><B x={48} y={50} w={264} h={32} f={C.paper} /><path d="M52 52H84L102 80H70ZM116 52H148L166 80H134ZM180 52H212L230 80H198ZM244 52H276L294 80H262Z" fill={C.orange} /></g>
+      <circle cx={62} cy={88} r={8} fill={C.marigold} {...S} />
+    </>
+  ),
+  blackboard: (
+    <>
+      <path d="M96 200L66 270M264 200L294 270M180 210V270" stroke={C.ink} strokeWidth={9} strokeLinecap="round" />
+      <B x={34} y={18} w={292} h={194} f={C.orange} r={6} /><B x={48} y={32} w={264} h={158} f={C.tealDark} />
+      <text x={70} y={82} fontSize={42} fontWeight={800} fill={C.paper} style={{ fontFamily: "'Anek Devanagari', sans-serif" }}>अभ्यास</text>
+      <path d="M70 106H188M70 128H166M70 150H178" stroke={C.sky} strokeWidth={6} strokeLinecap="round" />
+      <path d="M212 160V66M212 160H296" stroke={C.paper} strokeWidth={5} strokeLinecap="round" /><path d="M216 150L240 122L258 132L290 82" fill="none" stroke={C.marigold} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      <B x={70} y={196} w={52} h={16} f={C.magenta} r={3} /><rect x={226} y={202} width={34} height={8} rx={3} fill={C.paper} />
+    </>
+  ),
+  checklist: (
+    <>
+      <B x={84} y={30} w={192} h={232} f={C.orange} r={10} /><B x={100} y={54} w={160} h={194} f={C.paper} />
+      <P d="M142 40H218V66H142Z" f={C.ink} /><circle cx={180} cy={34} r={15} fill={C.marigold} {...S} />
+      {[84, 124, 164, 204].map((y, i) => <g key={y}><B x={116} y={y} w={24} h={24} f={i === 3 ? C.paper : [C.teal, C.marigold, C.sky][i]} />{i < 3 && <path d={`M121 ${y + 12}l6 6 11-14`} fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />}<path d={`M154 ${y + 7}H242M154 ${y + 19}H${[222, 206, 230, 196][i]}`} stroke={C.ink} strokeWidth={5} strokeLinecap="round" /></g>)}
+      <g transform="rotate(28 296 170)"><P d="M284 82H310V214L297 242L284 214Z" f={C.magenta} /><path d="M284 98H310M284 214H310" stroke={C.ink} strokeWidth={4} /></g>
+      <path d="M40 264H330" stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
+    </>
+  ),
+  shelf: (
+    <>
+      {[128, 252].map((y) => <g key={y}><B x={20} y={y} w={320} h={14} f={C.rust} /></g>)}
+      <path d="M42 142V160M318 142V160" stroke={C.ink} strokeWidth={8} />
+      {[
+        [34, 40, 56, C.marigold], [100, 24, 60, C.magenta], [170, 48, 54, C.paper], [234, 30, 58, C.indigo], [300, 60, 32, C.orange],
+        [30, 176, 60, C.teal], [100, 164, 54, C.paper], [164, 180, 60, C.orange], [234, 160, 56, C.marigold], [298, 178, 34, C.magenta],
+      ].map(([x, y, w, f], i) => {
+        const base = i < 5 ? 128 : 252, X = x as number, Y = y as number, W = w as number;
+        return <g key={i}><B x={X} y={Y} w={W} h={base - Y} f={f as string} r={3} /><rect x={X + 2} y={base - 26} width={W - 4} height={15} fill={C.ink} /><circle cx={X + W / 2} cy={Y + (base - 26 - Y) / 2} r={Math.min(13, W / 3.4)} fill={[C.orange, C.marigold, C.teal, C.sky, C.paper, C.marigold, C.magenta, C.sky, C.teal, C.marigold][i]} stroke={C.ink} strokeWidth={3.5} /></g>;
+      })}
+    </>
+  ),
+  books: (
+    <>
+      <B x={44} y={222} w={272} h={42} f={C.orange} r={6} /><path d="M70 223V263M290 223V263" stroke={C.ink} strokeWidth={4} /><path d="M112 243H246" stroke={C.paper} strokeWidth={8} strokeLinecap="round" />
+      <B x={66} y={180} w={232} h={42} f={C.indigo} r={6} /><path d="M92 181V221M272 181V221" stroke={C.ink} strokeWidth={4} /><path d="M126 201H236" stroke={C.marigold} strokeWidth={8} strokeLinecap="round" />
+      <B x={52} y={138} w={250} h={42} f={C.marigold} r={6} /><path d="M78 139V179M276 139V179" stroke={C.ink} strokeWidth={4} /><path d="M122 159H232" stroke={C.ink} strokeWidth={8} strokeLinecap="round" />
+      <P d="M180 118Q132 82 66 98V24Q132 10 180 46Q228 10 294 24V98Q228 82 180 118Z" f={C.paper} /><path d="M180 46V118" stroke={C.ink} strokeWidth={4} /><path d="M88 46Q126 42 158 60M88 66Q126 62 158 80M202 60Q234 42 272 46M202 80Q234 62 272 66" fill="none" stroke={C.magenta} strokeWidth={5} strokeLinecap="round" />
+      <path d="M180 118V138" stroke={C.ink} strokeWidth={4} /><P d="M240 96V132L250 122L260 132V90" f={C.orange} />
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type Scene = keyof typeof scenes;

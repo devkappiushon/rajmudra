@@ -16,7 +16,7 @@ const page: PageContent = {
     lead: "Many students can define a keyword. Far fewer have opened a slow website and worked out why nobody finds it. The Academy exists to close that gap.",
     primary: { label: "Register interest", href: "/academy#register" },
     secondary: { label: "See the programs", href: "/academy/programs" },
-    pic: { scene: "school", name: "How we teach", ground: "marigold", right: "1 March" },
+    pic: { scene: "blackboard", name: "How we teach", ground: "marigold", right: "1 March" },
     facts: [{ k: "Opens", v: "1 March 2027" }, { k: "Run by", v: "Rajmudra Media LLP, Nagpur" }],
   },
   sections: [
