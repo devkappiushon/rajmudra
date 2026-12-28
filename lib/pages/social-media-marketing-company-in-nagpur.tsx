@@ -99,6 +99,7 @@ export const page: PageContent = {
       kind: "links",
       title: "Useful alongside",
       items: [
+        { label: "Film a month of reels in one day", href: "/blog/film-a-month-of-reels-in-one-day", note: "A shoot plan you can copy" },
         { label: "Video production", href: "/video-production-company-in-nagpur", note: "Batch shoots for reels and ad films" },
         { label: "Branding and design", href: "/branding-agency-in-nagpur", note: "Fix the look before you post more of it" },
         { label: "SEO in Nagpur", href: "/seo-company-in-nagpur", note: "Reach people who are already searching" },

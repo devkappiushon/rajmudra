@@ -58,7 +58,7 @@ export const page: PageContent = {
     title: "One useful email, every second week",
     lead: "Notes from a team that builds websites, runs campaigns and looks after its own products. Written for owners who do their own marketing between everything else.",
     primary: { label: "Subscribe", href: "#subscribe" },
-    secondary: { label: "Check your website", href: "/seo-report" },
+    secondary: { label: "Read the blog", href: "/blog" },
     pic: { scene: "press", name: "Fortnightly", ground: "magenta" },
   },
   sections: [

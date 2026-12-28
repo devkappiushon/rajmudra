@@ -111,6 +111,7 @@ export const page: PageContent = {
       kind: "links",
       title: "Useful next steps",
       items: [
+        { label: "Get named in ChatGPT and Google AI", href: "/blog/get-found-in-chatgpt-and-google-ai", note: "What the official pages ask for" },
         { label: "Free SEO report", href: "/seo-report", note: "The same check laid out on one page you can send to a colleague" },
         { label: "Website development", href: "/web-development-company-in-nagpur", note: "When the site itself is the obstacle" },
         { label: "Google and Meta ads", href: "/digital-marketing-company-in-nagpur", note: "For enquiries while SEO is still building" },

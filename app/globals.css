@@ -896,12 +896,9 @@ h2 {
   }
 }
 
-/* Smooth in-page scrolling with an offset for the sticky nav */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+/* No scroll-behavior: smooth on html. It turned every page change into a slow
+   scroll that ScrollTrigger then cancelled, so new pages opened halfway down.
+   components/smooth-anchor.tsx does the smooth scroll for #links instead. */
 
 /* Anchored sections land below the sticky header */
 [id] {
@@ -1223,10 +1220,10 @@ h2 {
 .blog-body h2 { margin-top: 3rem; scroll-margin-top: 7rem; font-size: 1.5rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.025em; color: var(--foreground); }
 .blog-body h3 { margin-top: 2rem; scroll-margin-top: 7rem; font-size: 1.125rem; line-height: 1.4; font-weight: 700; color: var(--foreground); }
 .blog-body h4 { margin-top: 1.5rem; font-weight: 700; color: var(--foreground); }
-.blog-body p { margin-top: 1.25rem; line-height: 1.625; color: var(--muted-foreground); }
+.blog-body p { margin-top: 1.25rem; font-size: 1.0625rem; line-height: 1.75; color: color-mix(in srgb, var(--foreground) 85%, transparent); }
 .blog-body a { font-weight: 500; color: var(--brand); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--brand) 40%, transparent); text-underline-offset: 2px; }
 .blog-body a:hover { text-decoration-color: var(--brand); }
-.blog-body ul, .blog-body ol { margin-top: 1.25rem; color: var(--muted-foreground); }
+.blog-body ul, .blog-body ol { margin-top: 1.25rem; font-size: 1.0625rem; color: color-mix(in srgb, var(--foreground) 85%, transparent); }
 .blog-body ul { list-style: none; padding-left: 0.25rem; }
 .blog-body ol { list-style: decimal; padding-left: 1.5rem; }
 .blog-body li { margin-top: 0.625rem; line-height: 1.625; }
@@ -1297,3 +1294,11 @@ main p { text-wrap: pretty; }
 .k-forms :is(input, select, textarea):focus { border-color: var(--desi-ink); }
 .k-forms form.k-card, .k-forms form[class*="rounded-2xl"] { border: 3px solid var(--desi-ink); border-radius: 12px; background: #fffdf7; align-self: start; }
 .k-forms .btn-primary { background: var(--desi-orange); color: var(--desi-ink); min-height: 52px; font-size: 16px; }
+/* Blog posts in the site's own look: ink-ruled tables, display headings. */
+.blog-body h2 { font-family: var(--font-display); letter-spacing: -0.03em; line-height: 1.1; }
+.blog-body .blog-table { border: 3px solid var(--desi-ink); border-radius: 12px; background: #fffdf7; }
+.blog-body table { font-size: 1rem; }
+.blog-body th { border: 0; background: var(--desi-ink); color: #fffdf7; padding: 0.85rem 1rem; }
+.blog-body td { border: 0; border-top: 1px solid color-mix(in srgb, var(--desi-ink) 20%, transparent); padding: 0.85rem 1rem; color: var(--desi-ink); }
+.blog-body blockquote { border-left-width: 5px; background: var(--desi-cream); padding: 0.9rem 1.25rem; }
+.blog-body blockquote > p:first-child { margin-top: 0; }

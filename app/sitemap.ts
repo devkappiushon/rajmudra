@@ -71,7 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...caseStudies.map((cs) => entry(cs.href, CASE_STUDIES_UPDATED, 0.7, "monthly")),
     ...(posts.length ? [entry("/blog", latestPost, 0.8, "weekly")] : []),
     ...posts.map((p) => entry(`/blog/${p.slug}`, p.updated || p.date || latestPost, 0.7, "monthly")),
-    ...tags.map((tag) => entry(`/blog/tag/${slugify(tag)}`, latestPost, 0.3, "weekly")),
+    ...tags.filter((tag) => posts.filter((p) => p.tags.includes(tag)).length > 2).map((tag) => entry(`/blog/tag/${slugify(tag)}`, latestPost, 0.3, "weekly")),
     entry("/products/meeticulous", PRODUCTS_UPDATED, 0.8, "monthly"),
     entry("/products/alluminaty", PRODUCTS_UPDATED, 0.7, "monthly"),
     entry("/products/ticket-dino", PRODUCTS_UPDATED, 0.5, "monthly"),

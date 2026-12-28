@@ -16,6 +16,11 @@ export function SmoothAnchor() {
       const link = (e.target as HTMLElement | null)?.closest?.("a");
       if (!link) return;
       const rawHref = link.getAttribute("href");
+      // A link to the page you're already on: Next sees no change and stays put.
+      if (rawHref && !link.hash && link.target !== "_blank" && link.origin === location.origin && link.pathname === location.pathname && link.search === location.search) {
+        window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        return;
+      }
       if (!rawHref || !rawHref.startsWith("#") || rawHref === "#") return;
       const id = decodeURIComponent(rawHref.slice(1));
       const target = document.getElementById(id);

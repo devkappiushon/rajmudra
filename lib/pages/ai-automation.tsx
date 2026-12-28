@@ -162,6 +162,7 @@ export const page: PageContent = {
       kind: "links",
       title: "Related services",
       items: [
+        { label: "What WhatsApp automation costs", href: "/blog/whatsapp-automation-cost-india", note: "Meta's rupee rates, with a worked bill" },
         { label: "Custom software with AI inside", href: "/custom-software-ai-apps", note: "When you need screens and records as well as an agent" },
         { label: "Web app development in Nagpur", href: "/web-app-development-company-in-nagpur", note: "Portals and dashboards with logins" },
         { label: "Meeticulous", href: "/products/meeticulous", note: "Our own booking product, with reminders and payments" },

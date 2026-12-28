@@ -5,7 +5,9 @@ import { JsonLd } from "@/components/json-ld";
 import { SceneArt, type Scene } from "@/components/kit/label";
 import { Hoarding } from "@/components/kit/sample-campaign";
 import { Heading, ProductLabels, Sections } from "@/components/kit/sections";
+import { PostCard } from "@/components/blog/post-card";
 import { Hero } from "@/components/home/hero";
+import { getAllPosts } from "@/lib/blog";
 import { homeFaq } from "@/lib/home-faq";
 import { faqLd, homeLd, localBusinessLd } from "@/lib/jsonld";
 import { social } from "@/lib/metadata";
@@ -55,7 +57,10 @@ const night = [
   { t: "9:00 am", h: "Your team takes over", b: "Sales opens a complete lead with a visit slot already picked." },
 ];
 
-export default function Home() {
+export const revalidate = 300;
+
+export default async function Home() {
+  const posts = (await getAllPosts()).slice(0, 3);
   return (
     <div className="overflow-x-clip">
       <JsonLd data={homeLd()} />
@@ -125,6 +130,13 @@ export default function Home() {
           { name: "Software and AI", from: "₹1.5 lakh", includes: ["Scope and working prototype", "Build, testing and launch", "Code and data in your name"] },
           { name: "Monthly work", from: "₹20,000", unit: "a month", includes: ["SEO, social, content or ads", "A plain monthly report", "Ad spend is separate"] },
         ], note: "Films, brand identity and animation are quoted after a short call." },
+        { kind: "custom", node: (
+          <section className={`${wrap} py-16 md:py-24`}>
+            <Heading title="Notes from the workshop" intro="Guides you can use without hiring us." />
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{posts.map((p) => <PostCard key={p.slug} post={p} />)}</div>
+            <p className="mt-8"><Link href="/blog" className="k-link font-semibold">Read the blog</Link></p>
+          </section>
+        ) },
         { kind: "faq", title: homeFaq.title, items: homeFaq.items },
         { kind: "cta", title: "Tell us what your team does by hand.", body: "Send one paragraph. We'll reply within one business day with what we'd build first and roughly what it costs.", primary: { label: "Start a project", href: "/contact" }, secondary: { label: "WhatsApp us", href: `https://wa.me/${site.contact.whatsappDigits}` } },
       ]} />

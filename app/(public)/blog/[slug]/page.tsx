@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { Calendar, Check, ChevronRight, Clock, User } from "lucide-react";
+import { Check } from "lucide-react";
+import { SceneArt, type Ground } from "@/components/kit/label";
 import { site } from "@/lib/site";
 import { organizationLd, websiteLd, breadcrumbLd } from "@/lib/jsonld";
 import {
@@ -31,6 +32,10 @@ export async function generateStaticParams() {
   return (await getAllSlugs()).map((slug) => ({ slug }));
 }
 
+const GROUND: Record<Ground, string> = {
+  orange: "bg-[#fe5100] text-[#0f1111]", marigold: "bg-[#ffb703] text-[#0f1111]", teal: "bg-[#0b7a6e] text-[#fffdf7]",
+  magenta: "bg-[#c90c69] text-[#fffdf7]", indigo: "bg-[#231a5b] text-[#fffdf7]", cream: "bg-[#fbf4e6] text-[#0f1111]", sky: "bg-[#bfe0dc] text-[#0f1111]",
+};
 const FAQ_ID = "frequently-asked-questions";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -39,7 +44,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
   const { meta, seo } = post;
   const url = `${site.url}/blog/${slug}`;
-  const image = seo.ogImage ? { url: seo.ogImage, alt: seo.ogImageAlt || meta.title } : { url: `${url}/opengraph-image`, alt: meta.title };
+  // Without its own image, a post uses opengraph-image.tsx. Next adds a hash to that address, so let Next write the tag.
+  const image = seo.ogImage ? { url: seo.ogImage, alt: seo.ogImageAlt || meta.title } : null;
   const [index, follow] = seo.robots.split(",");
   return {
     title: seo.metaTitle ? { absolute: seo.metaTitle } : meta.title,
@@ -57,13 +63,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       modifiedTime: meta.updated,
       authors: [meta.author],
       tags: meta.tags,
-      images: [image],
+      ...(image ? { images: [image] } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: meta.ogTitle ?? seo.metaTitle ?? meta.title,
       description: meta.ogDescription ?? meta.description,
-      images: [image.url],
+      ...(image ? { images: [image.url] } : {}),
     },
   };
 }
@@ -78,22 +84,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   }
   const { meta, html, comments, faq, tldr, author, seo } = post;
   const url = `${site.url}/blog/${slug}`;
-  const heroDate = (() => {
-    const d = new Date(meta.date);
-    return Number.isNaN(+d)
-      ? formatDate(meta.date)
-      : `${d.getDate()} ${d.toLocaleString("en-US", { month: "short" })} '${String(d.getFullYear()).slice(-2)}`;
-  })();
-  const readLabel = `${meta.readingTime} Minute${meta.readingTime === 1 ? "" : "s"}`;
-
-  // Torn-paper hero treatment (matches the collage image style):
-  // crumpled fold shading + fibre grain, clipped to a rough deckled edge.
-  const paperFolds =
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='white' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='235' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E\")";
-  const paperFibre =
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E\")";
-  const tornEdge =
-    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' preserveAspectRatio='none'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.016 0.03' numOctaves='2' seed='4' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='22'/%3E%3C/filter%3E%3Crect x='11' y='11' width='1178' height='678' rx='30' fill='%23fff' filter='url(%23r)'/%3E%3C/svg%3E\")";
   const headings = [...extractHeadings(html), ...(faq.length ? [{ text: "Frequently asked questions", id: FAQ_ID }] : [])];
   const [related, { prev, next }] = await Promise.all([getRelatedPosts(slug, meta.category), getAdjacentPosts(slug)]);
 
@@ -108,10 +98,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     keywords: [...new Set([...seo.keywords, ...meta.tags])].join(", "),
     inLanguage: "en",
     wordCount: post.wordCount,
-    image: seo.ogImage || meta.cover ? new URL(seo.ogImage || meta.cover!, site.url).toString() : `${url}/opengraph-image`,
+    ...(seo.ogImage || meta.cover ? { image: new URL(seo.ogImage || meta.cover!, site.url).toString() } : {}),
     mainEntityOfPage: url,
     isPartOf: { "@id": `${site.url}/#website` },
-    author: {
+    author: author.name === "Rajmudra" ? { "@id": `${site.url}/#organization` } : {
       "@type": "Person",
       name: author.name,
       jobTitle: author.role,
@@ -152,80 +142,29 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd(crumbs)) }} />
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
 
-      <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
-        {/* breadcrumb */}
-        <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-            <li><Link href="/" className="hover:text-foreground">Home</Link></li>
-            <ChevronRight className="size-3" aria-hidden />
-            <li><Link href="/blog" className="hover:text-foreground">Blog</Link></li>
-            <ChevronRight className="size-3" aria-hidden />
-            <li className="max-w-[60vw] truncate text-foreground/70" aria-current="page">{meta.title}</li>
-          </ol>
-        </nav>
-
-        {/* cover hero: coloured text panel on the left, standalone image on the right */}
-        <div className="relative left-1/2 mt-6 grid w-[min(1400px,94vw)] -translate-x-1/2 items-stretch gap-6 md:grid-cols-[3fr_2fr]">
-          <header
-            className="relative bg-brand p-8 text-[#141110] md:p-12"
-            style={{ maskImage: tornEdge, WebkitMaskImage: tornEdge, maskSize: "100% 100%", WebkitMaskSize: "100% 100%", maskRepeat: "no-repeat", WebkitMaskRepeat: "no-repeat" }}
-          >
-            {/* crumpled paper folds (light/shadow) */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-60 mix-blend-soft-light"
-              style={{ backgroundImage: paperFolds, backgroundSize: "340px 340px" }}
-            />
-            {/* fibre tooth */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-multiply"
-              style={{ backgroundImage: paperFibre, backgroundSize: "180px 180px" }}
-            />
-            {/* warm paper wash + edge shading */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 mix-blend-soft-light"
-              style={{ backgroundImage: "radial-gradient(120% 120% at 12% 0%, rgba(255,246,230,0.5), rgba(90,30,0,0.22) 75%)" }}
-            />
-            <div className="relative z-10">
-              <span className="inline-flex items-center rounded-full bg-[#141110] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
-                {meta.category}
-              </span>
-              <h1 className="mt-5 text-2xl font-black leading-tight tracking-tight md:text-4xl">
-                {meta.title}
-              </h1>
-              {meta.excerpt && <p className="mt-4 text-black/70 md:text-lg">{meta.excerpt}</p>}
-
-              <p className="mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-semibold text-[#141110]">
-                <span className="inline-flex items-center gap-1.5"><User className="size-4" strokeWidth={2} /> {author.name}</span>
-                <span className="text-black/30" aria-hidden>|</span>
-                <span className="inline-flex items-center gap-1.5"><Clock className="size-4" strokeWidth={2} /> {readLabel}</span>
-                <span className="text-black/30" aria-hidden>|</span>
-                <span className="inline-flex items-center gap-1.5"><Calendar className="size-4" strokeWidth={2} /> {heroDate}</span>
-              </p>
-            </div>
-          </header>
-
-          {/* standalone image; branded panel when no cover is set */}
+      <header className={`overflow-hidden border-b-[3px] border-[#0f1111] ${GROUND[meta.ground ?? "marigold"]}`}>
+        <div className="mx-auto grid w-full max-w-6xl items-end gap-6 px-6 pt-10 md:pt-14 lg:grid-cols-[1.3fr_0.7fr] lg:gap-10">
+          <div className="pb-6 lg:self-center lg:pb-14">
+            <nav aria-label="Breadcrumb" className="mb-5 text-sm opacity-80">
+              <Link href="/blog" className="hover:underline">Blog</Link>
+              <span aria-hidden className="px-2">/</span><span>{meta.category}</span>
+            </nav>
+            <h1 className="k-h1 k-h1-sm">{meta.title}</h1>
+            {meta.excerpt && <p className="mt-6 max-w-2xl text-lg leading-relaxed opacity-90 md:text-xl">{meta.excerpt}</p>}
+            <p className="mt-6 font-semibold">{author.name}, {formatDate(meta.date)}. {meta.readingTime} min read.</p>
+          </div>
           {meta.cover ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={meta.cover}
-              alt={meta.coverAlt || meta.title}
-              className="h-full min-h-[240px] w-full rounded-3xl border border-border object-cover shadow-sm"
-            />
+            <img src={meta.cover} alt={meta.coverAlt || meta.title} className="mb-10 w-full rounded-xl border-[3px] border-[#0f1111] object-cover" />
           ) : (
-            <div className="flex min-h-[240px] items-center justify-center rounded-3xl border border-brand/25 bg-gradient-to-br from-brand/25 to-brand/5">
-              <span className="text-2xl font-black tracking-tight text-brand/80 md:text-3xl">
-                RAJ<span className="text-foreground/50">MUDRA</span>
-              </span>
-            </div>
+            <SceneArt scene={meta.scene ?? "press"} className="mx-auto w-full max-w-[300px] md:max-w-[380px]" />
           )}
         </div>
+      </header>
 
+      <div className="bg-[#fffdf7]"><div className="mx-auto max-w-6xl px-6 pb-16 md:pb-24">
         {/* body layout: share rail · article · toc */}
-        <div className="mt-10 lg:grid lg:grid-cols-[3rem_minmax(0,1fr)_15rem] lg:gap-10">
+        <div className="pt-10 md:pt-14 lg:grid lg:grid-cols-[3rem_minmax(0,1fr)_15rem] lg:gap-10">
           <div className="hidden lg:block">
             <div className="sticky top-28"><ShareRail url={url} title={meta.title} /></div>
           </div>
@@ -235,9 +174,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="mb-6 lg:hidden"><ShareRail url={url} title={meta.title} /></div>
 
             {tldr && (
-              <aside className="mb-6 rounded-2xl border border-border bg-secondary/40 p-6">
-                <p className="text-xs font-bold uppercase tracking-wide text-brand-text">TL;DR</p>
-                <p className="mt-2 leading-relaxed text-foreground/85">{tldr}</p>
+              <aside className="mb-8 rounded-xl border-[3px] border-[#0f1111] bg-[#fbf4e6] p-6">
+                <p className="font-bold">In short</p>
+                <p className="mt-2 text-lg leading-relaxed">{tldr}</p>
               </aside>
             )}
 
@@ -258,7 +197,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="blog-body" dangerouslySetInnerHTML={{ __html: html }} />
 
             {faq.length > 0 && (
-              <section className="blog-body" aria-labelledby={FAQ_ID}>
+              <section className="blog-body mt-12" aria-labelledby={FAQ_ID}>
                 <h2 id={FAQ_ID}>Frequently asked questions</h2>
                 {faq.map((f) => (
                   <div key={f.q}>
@@ -285,7 +224,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             )}
 
             <AuthorCard author={author} />
-            <Comments postSlug={slug} postTitle={meta.title} comments={comments} />
+            {/* Posts from the code have no comments: those live in the database. */}
+            {!meta.scene && <Comments postSlug={slug} postTitle={meta.title} comments={comments} />}
           </article>
 
           <div className="hidden lg:block">
@@ -296,7 +236,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <PostCta />
         <RelatedPosts posts={related} />
         <PostNav prev={prev} next={next} />
-      </div>
+      </div></div>
     </div>
   );
 }
