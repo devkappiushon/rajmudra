@@ -1,18 +1,15 @@
 "use server";
 
 import { randomBytes } from "node:crypto";
-import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { createAdminClient, createClient, membersConfigured } from "@/lib/supabase/server";
+import { createClient, membersConfigured } from "@/lib/supabase/server";
 import { requestIp, requestOrigin } from "@/lib/members/session";
 import { MEMBER_HINT_COOKIE, safeNext } from "@/lib/members/config";
 import { isRateLimited } from "@/lib/rate-limit";
-import { checkHoneypot } from "@/lib/honeypot";
-import { syncNewsletterContact } from "@/lib/resend-contacts";
 import { GOOGLE_STATE_COOKIE, GOOGLE_STATE_PATH, googleAuthUrl, googleConfigured } from "@/lib/members/google";
 
-// Sign-up, login, Google, password reset. Each one runs on the server with the
+// Login, Google, password reset. New accounts are closed (lib/members/closed.ts). Each one runs on the server with the
 // member's cookies, so session tokens never touch page JavaScript.
 
 export type AuthState = {
@@ -66,64 +63,6 @@ export async function signInWithPassword(_: AuthState, fd: FormData): Promise<Au
   }
   await markSignedIn();
   redirect(next);
-}
-
-export async function signUp(_: AuthState, fd: FormData): Promise<AuthState> {
-  if (!membersConfigured()) return { error: UNAVAILABLE };
-  const name = str(fd, "name", 120);
-  const email = str(fd, "email").toLowerCase();
-  const password = String(fd.get("password") ?? "");
-  const newsletter = fd.get("newsletter") === "on";
-  const next = safeNext(fd.get("next"));
-  const fail = (error: string, field?: AuthState["field"]): AuthState => ({ error, field, email, name });
-
-  if (!name) return fail("Enter your name.", "name");
-  if (!EMAIL.test(email)) return fail("Enter a valid email address.", "email");
-  if (password.length < 8) return fail("Use at least 8 characters for your password.", "password");
-  if (password.length > 72) return fail("Keep your password under 72 characters.", "password");
-
-  // Bots that fill the hidden field get the same "check your inbox" screen as
-  // everyone else, so they learn nothing.
-  const hp = checkHoneypot({ hp_x: fd.get("hp_x"), hp_t: fd.get("hp_t") });
-  if (hp.verdict === "bot") return { sent: "confirm", email };
-  if (await isRateLimited(`signup:${await requestIp()}`, { windowSeconds: 3600, max: 8 })) return fail(SLOW_DOWN);
-
-  const origin = await requestOrigin();
-  const welcome = `${next}${next.includes("?") ? "&" : "?"}welcome=1`;
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: { emailRedirectTo: callback(origin, welcome), data: { full_name: name } },
-  });
-  if (error) {
-    if (error.code === "user_already_exists") return fail("There's already an account with this email. Log in instead.", "email");
-    if (error.code === "weak_password") return fail(error.message || "Choose a stronger password.", "password");
-    if (error.code === "over_email_send_rate_limit") return fail("We've sent a lot of emails just now. Try again in a few minutes.");
-    console.error("Sign-up failed:", error.code, error.message);
-    return fail("We couldn't create your account just now. Please try again.");
-  }
-
-  if (newsletter) {
-    after(async () => {
-      await syncNewsletterContact(email);
-      // The same tick opts them in to member announcements by email.
-      if (data.user?.id) {
-        await createAdminClient()
-          .from("memberships")
-          .update({ email_prefs: { replies: true, announcements: true } })
-          .eq("user_id", data.user.id)
-          .then(({ error: e }) => e && console.error("signup prefs:", e.message));
-      }
-    });
-  }
-
-  // Confirmations off (or already confirmed): straight in.
-  if (data.session) {
-    await markSignedIn();
-    redirect(welcome);
-  }
-  return { sent: "confirm", email };
 }
 
 export async function resendConfirmation(_: AuthState, fd: FormData): Promise<AuthState> {

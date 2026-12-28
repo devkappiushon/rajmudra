@@ -70,7 +70,7 @@ export function MembershipCard({ member, premiumCount, price, period }: { member
           </div>
         </div>
         <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-[13px]">
-          {["Every free and Premium download", "Full community access", "New Premium resources as they're added"].map((t) => (
+          {["Every free and Premium download", "New Premium resources as they're added"].map((t) => (
             <li key={t} className="flex gap-2">
               <Check className="mt-0.5 size-4 shrink-0 text-brand" /> {t}
             </li>
@@ -84,7 +84,6 @@ export function MembershipCard({ member, premiumCount, price, period }: { member
   }
   const perks: [boolean, string][] = [
     [true, "Free downloads"],
-    [true, "Community access"],
     [false, premiumCount ? `Premium downloads (${premiumCount} now)` : "Premium downloads"],
     [false, "In-depth playbooks and guides"],
     [false, "New Premium resources as they're added"],
@@ -107,12 +106,14 @@ export function MembershipCard({ member, premiumCount, price, period }: { member
           </li>
         ))}
       </ul>
-      <Link
-        href="/members/premium"
-        className="btn btn-primary mt-4 flex h-11 w-full items-center justify-center rounded-lg text-sm font-semibold text-brand-foreground"
-      >
-        Upgrade to Premium{price ? ` · ₹${price.toLocaleString("en-IN")}/${period === "1 year" ? "yr" : period}` : ""}
-      </Link>
+      {price && (
+        <Link
+          href="/members/premium"
+          className="btn btn-primary mt-4 flex h-11 w-full items-center justify-center rounded-lg text-sm font-semibold text-brand-foreground"
+        >
+          Upgrade to Premium{price ? ` · ₹${price.toLocaleString("en-IN")}/${period === "1 year" ? "yr" : period}` : ""}
+        </Link>
+      )}
     </section>
   );
 }

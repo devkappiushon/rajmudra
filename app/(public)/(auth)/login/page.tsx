@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AuthCard } from "@/components/members/auth-card";
 import { Divider, GoogleButton, LoginForm } from "@/components/members/auth-forms";
 import { Alert } from "@/components/members/ui";
@@ -17,20 +16,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const next = safeNext(sp.next);
   const error = sp.error ? AUTH_ERRORS[sp.error] ?? AUTH_ERRORS.link : null;
-  const registerHref = next === "/members" ? "/register" : `/register?next=${encodeURIComponent(next)}`;
 
   return (
     <AuthCard
       title="Log in"
-      intro="Welcome back. Pick up where you left off."
-      footer={
-        <>
-          New to Rajmudra?{" "}
-          <Link href={registerHref} className="font-semibold text-brand-text hover:underline">
-            Create a free account
-          </Link>
-        </>
-      }
+      intro="For existing members."
+      footer="New accounts are closed. If you already have one, log in as usual."
     >
       <div className="space-y-4">
         {!membersConfigured() && <Alert tone="bad">{AUTH_ERRORS.unavailable}</Alert>}
