@@ -260,7 +260,7 @@ export const clientSiteCaseStudies: CaseStudy[] = [
     slug: "shubham-datarkar", name: "Shubham Datarkar", category: "Our founder's own site", accent: "#fe5100",
     tagline: "Our founder's own site, tools and games",
     description: "The personal website of Shubham Datarkar, founder of Rajmudra: services with stated starting prices, a blog, free tools and word games, all in one place.",
-    summary: "This isn't a client. It is the personal site of Shubham Datarkar, who founded Rajmudra. We made it, so we show it, but we don't count it as client work.",
+    summary: "The personal site of Shubham Datarkar, who founded Rajmudra. We designed and built it to hold the consulting, writing, free tools and games in one place.",
     title: "A personal site with more than a biography",
     tags: ["Personal Brand", "SEO", "Web Design"], services: ["Design", "Development", "SEO"], liveUrl: "https://shubhamdatarkar.com/",
     problem: {

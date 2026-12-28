@@ -197,15 +197,11 @@ export async function listNotifications(limit = 100): Promise<NotificationRow[]>
 
 export async function searchAll(q: string) {
   const needle = q.replace(/[%,()*]/g, " ").trim().slice(0, 60);
-  if (needle.length < 2) return { posts: [], downloads: [] };
+  if (needle.length < 2) return { downloads: [] };
   const supabase = await createClient();
   const like = `%${needle}%`;
-  const [posts, downloads] = await Promise.all([
-    supabase.from("community_posts").select(POST_COLS).or(`title.ilike.${like},body.ilike.${like}`).order("last_activity_at", { ascending: false }).limit(10),
-    supabase.from("downloads").select(DOWNLOAD_COLS).or(`title.ilike.${like},description.ilike.${like},category.ilike.${like}`).limit(10),
-  ]);
+  const downloads = await supabase.from("downloads").select(DOWNLOAD_COLS).or(`title.ilike.${like},description.ilike.${like},category.ilike.${like}`).limit(10);
   return {
-    posts: (posts.data as unknown as PostRow[] | null) ?? [],
     downloads: await withCovers((downloads.data as DownloadRow[] | null) ?? []),
   };
 }
@@ -213,22 +209,14 @@ export async function searchAll(q: string) {
 // --------------------------------------------------------------- onboarding
 
 export async function getOnboarding(memberId: string, profile: { headline: string; bio: string; business_name: string }) {
-  const supabase = await createClient();
-  const [intro, anyPost, anyReply, downloads] = await Promise.all([
-    supabase.from("community_posts").select("id", { count: "exact", head: true }).eq("author_id", memberId).eq("category", "introductions"),
-    supabase.from("community_posts").select("id", { count: "exact", head: true }).eq("author_id", memberId),
-    supabase.from("community_replies").select("id", { count: "exact", head: true }).eq("author_id", memberId),
-    createAdminClient()
-      .from("download_events")
-      .select("id", { count: "exact", head: true })
-      .eq("user_id", memberId)
-      .then((r) => r, () => ({ count: 0 })),
-  ]);
+  const downloads = await createAdminClient()
+    .from("download_events")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", memberId)
+    .then((r) => r, () => ({ count: 0 }));
   return [
-    { key: "profile", label: "Complete your profile", hint: "Add a headline or a short bio so members know who you are.", href: "/members/account#profile", done: Boolean(profile.headline || profile.bio || profile.business_name) },
-    { key: "intro", label: "Introduce yourself", hint: "Say hello in Introductions: who you are and what you're working on.", href: "/members/community/new?topic=introductions", done: (intro.count ?? 0) > 0 },
+    { key: "profile", label: "Complete your profile", hint: "Add a headline or a short bio so we know who we're helping.", href: "/members/account#profile", done: Boolean(profile.headline || profile.bio || profile.business_name) },
     { key: "download", label: "Get your first download", hint: "Grab the free Local SEO Checklist or anything else in the library.", href: "/members/free-downloads", done: (downloads.count ?? 0) > 0 },
-    { key: "engage", label: "Join a conversation", hint: "Reply to a post or ask a question in the community.", href: "/members/community", done: (anyReply.count ?? 0) > 0 || (anyPost.count ?? 0) > (intro.count ?? 0) },
   ];
 }
 

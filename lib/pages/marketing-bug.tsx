@@ -15,7 +15,7 @@ export const page: PageContent = {
     title: "AI in marketing, explained in one short email",
     lead: "A new AI tool arrives every week and most of them won't change your work. Marketing Bug picks one thing that might, explains it plainly and gives you something to try.",
     primary: { label: "Get the newsletter", href: "#mb-subscribe" },
-    secondary: { label: "Read our blog", href: "/blog" },
+    secondary: { label: "Check your website", href: "/seo-report" },
     pic: { scene: "press", name: "Marketing Bug", ground: "cream" },
     look: "band",
     ground: "cream",
@@ -90,7 +90,7 @@ export const page: PageContent = {
       kind: "links",
       title: "Read more",
       items: [
-        { label: "Blog", href: "/blog", note: "Longer articles on search, websites and ads" },
+        { label: "Newsletter", href: "/newsletter", note: "Notes on websites, search and ads" },
         { label: "Ads and digital marketing", href: "/digital-marketing-company-in-nagpur", note: "When you'd rather hand the work over" },
         { label: "AI agents and automation", href: "/ai-automation-agency-in-nagpur", note: "AI for the repeat work in your office" },
         { label: "Free SEO report", href: "/seo-report", note: "See how your own site is doing" },

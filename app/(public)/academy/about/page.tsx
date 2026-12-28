@@ -39,7 +39,7 @@ const page: PageContent = {
     {
       kind: "split",
       dark: true,
-      title: "What we won't do",
+      title: "How we keep it fair",
       body: [NO_PROMISES],
       list: ["We won't publish placement rates or student counts we can't prove", "We won't pass off practice exercises as client work", "We won't ask for payment before you have dates, format and fees in writing"],
       pic: { scene: "postbox", name: "In writing", ground: "orange", right: "1 March" },

@@ -29,6 +29,18 @@ function Piece({ title, note, className, children }: { title: string; note: stri
 }
 const art = "block h-full w-full";
 
+export const Hoarding = () => (
+  <svg viewBox="0 0 760 360" className={art} preserveAspectRatio="xMidYMid slice" role="img" aria-label="Roadside hoarding in Marathi: Nagpur's summer will cool down"><rect width="760" height="360" fill={C.sky} /><rect y="318" width="760" height="42" fill={C.ink} /><path d="M0 338H760" stroke={C.marigold} strokeWidth="5" strokeDasharray="34 24" />
+              <path d="M150 262V322M610 262V322" stroke={C.ink} strokeWidth="14" /><rect x="60" y="34" width="640" height="232" rx="6" fill={C.magenta} {...S} strokeWidth={6} />
+              <text x="96" y="130" fontSize="66" fill={C.paper} style={D}>नागपूरचा उन्हाळा.</text><text x="96" y="216" fontSize="66" fill={C.marigold} style={D}>थंड पडेल.</text><g transform="translate(626 176) rotate(12) scale(.9)"><Bottle /></g></svg>
+);
+const Reel = () => (
+  <svg viewBox="0 0 360 520" className={art} preserveAspectRatio="xMidYMid slice" role="img" aria-label="A vertical reel of the bottle shaking and its cap flying off"><rect width="360" height="520" fill={C.indigo} /><rect x="66" y="30" width="228" height="460" rx="30" fill={C.ink} /><rect x="80" y="54" width="200" height="404" rx="10" fill={C.orange} />
+              <clipPath id="reel-screen"><rect x="80" y="54" width="200" height="404" /></clipPath><g clipPath="url(#reel-screen)">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <path key={a} d="M180 280L140 -20H220Z" fill={C.marigold} transform={`rotate(${a} 180 280)`} />)}</g><rect x="80" y="30" width="200" height="24" fill={C.ink} /><rect x="80" y="458" width="200" height="24" fill={C.ink} />
+              <g className="k-shake" style={{ transformOrigin: "180px 420px" }}><g transform="translate(180 290) scale(.9)"><Bottle /></g></g>
+              {[[130, 120], [226, 104], [178, 82], [246, 160], [112, 168]].map(([x, y], i) => <circle key={i} className="k-fizz" style={{ animationDelay: `${i * 0.3}s` }} cx={x} cy={y} r={7 + (i % 3) * 3} fill={C.paper} />)}<circle cx="180" cy="474" r="7" fill={C.paper} /></svg>
+);
+
 export function SampleCampaign() {
   return (
     <section className="bg-[var(--desi-cream)]">
@@ -40,15 +52,10 @@ export function SampleCampaign() {
             <svg viewBox="0 0 360 360" className={art} preserveAspectRatio="xMidYMid slice" role="img" aria-label="Santra Soda logo: an orange with a leaf above the name in Marathi"><rect width="360" height="360" fill={C.marigold} /><g transform="translate(180 116)"><Orange r={52} /></g><text x="180" y="270" textAnchor="middle" fontSize="104" fill={C.magenta} style={D}>संत्रा</text><text x="180" y="318" textAnchor="middle" fontSize="42" fill={C.ink} style={E}>SODA</text></svg>
           </Piece>
           <Piece title="The hoarding" note="Four words, because nobody reads a hoarding twice" className="md:col-span-4">
-            <svg viewBox="0 0 760 360" className={art} preserveAspectRatio="xMidYMid slice" role="img" aria-label="Roadside hoarding in Marathi: Nagpur's summer will cool down"><rect width="760" height="360" fill={C.sky} /><rect y="318" width="760" height="42" fill={C.ink} /><path d="M0 338H760" stroke={C.marigold} strokeWidth="5" strokeDasharray="34 24" />
-              <path d="M150 262V322M610 262V322" stroke={C.ink} strokeWidth="14" /><rect x="60" y="34" width="640" height="232" rx="6" fill={C.magenta} {...S} strokeWidth={6} />
-              <text x="96" y="130" fontSize="66" fill={C.paper} style={D}>नागपूरचा उन्हाळा.</text><text x="96" y="216" fontSize="66" fill={C.marigold} style={D}>थंड पडेल.</text><g transform="translate(626 176) rotate(12) scale(.9)"><Bottle /></g></svg>
+            <Hoarding />
           </Piece>
           <Piece title="The reel" note="Six seconds: shake, pop, pour" className="md:col-span-2">
-            <svg viewBox="0 0 360 520" className={art} preserveAspectRatio="xMidYMid slice" role="img" aria-label="A vertical reel of the bottle shaking and its cap flying off"><rect width="360" height="520" fill={C.indigo} /><rect x="66" y="30" width="228" height="460" rx="30" fill={C.ink} /><rect x="80" y="54" width="200" height="404" rx="10" fill={C.orange} />
-              <clipPath id="reel-screen"><rect x="80" y="54" width="200" height="404" /></clipPath><g clipPath="url(#reel-screen)">{[0, 45, 90, 135, 180, 225, 270, 315].map((a) => <path key={a} d="M180 280L140 -20H220Z" fill={C.marigold} transform={`rotate(${a} 180 280)`} />)}</g><rect x="80" y="30" width="200" height="24" fill={C.ink} /><rect x="80" y="458" width="200" height="24" fill={C.ink} />
-              <g className="k-shake" style={{ transformOrigin: "180px 420px" }}><g transform="translate(180 290) scale(.9)"><Bottle /></g></g>
-              {[[130, 120], [226, 104], [178, 82], [246, 160], [112, 168]].map(([x, y], i) => <circle key={i} className="k-fizz" style={{ animationDelay: `${i * 0.3}s` }} cx={x} cy={y} r={7 + (i % 3) * 3} fill={C.paper} />)}<circle cx="180" cy="474" r="7" fill={C.paper} /></svg>
+            <Reel />
           </Piece>
           <Piece title="The post" note="Same colours, one joke, no clutter" className="md:col-span-2">
             <svg viewBox="0 0 360 520" className={art} preserveAspectRatio="xMidYMid slice" role="img" aria-label="A social post with four oranges, one wearing sunglasses"><rect width="360" height="520" fill={C.teal} /><text x="180" y="96" textAnchor="middle" fontSize="42" fill={C.paper} style={E}>45 degrees.</text><text x="180" y="142" textAnchor="middle" fontSize="42" fill={C.marigold} style={E}>Still chilled.</text>

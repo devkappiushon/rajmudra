@@ -10,6 +10,6 @@ export const homeFaq: { title: string; items: HomeFaqItem[] } = {
     { q: "Who owns the code, the domain and the accounts?", a: "You do. The code, domain, content, data, ad accounts and analytics are in your name. If you stop working with us, everything stays with you and keeps running." },
     { q: "Do we need both the infrastructure and the media side?", a: "No. Most projects begin with one: a website, an automation, a film or a campaign. The advantage of having both is that the people making the ad can talk to the people building the page it leads to." },
     { q: "Do you work with businesses outside Nagpur?", a: "Yes. We meet clients in Nagpur in person and work with companies across India over calls, shared documents and WhatsApp." },
-    { q: "How soon will we hear back?", a: "Within one business day. A person reads every enquiry and replies with questions, a rough range or an honest no." },
+    { q: "How soon will we hear back?", a: "Within one business day. A person reads every enquiry and replies with questions, a rough range and a next step." },
   ],
 };

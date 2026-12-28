@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Crown, Download, MessagesSquare, UserRound } from "lucide-react";
-import { Avatar } from "@/components/members/avatar";
-import { CrownMark } from "@/components/members/crown-mark";
+import { ArrowRight, Check, Crown, Download, UserRound } from "lucide-react";
 import { ResourceCard } from "@/components/members/library/resource-card";
 import { RightRail } from "@/components/members/library/right-rail";
 import { WelcomeTracker } from "@/components/members/welcome-tracker";
 import {
   countDownloads,
-  getBadges,
   getOnboarding,
   latestDownloads,
   listBookmarkIds,
   listBookmarks,
-  listPosts,
 } from "@/lib/members/data";
-import { categoryLabel, timeAgo } from "@/lib/members/config";
 import { premiumOffer } from "@/lib/members/premium";
 import { requireMember } from "@/lib/members/session";
 import { cn } from "@/lib/utils";
@@ -29,22 +24,19 @@ function greeting() {
 
 export default async function MembersDashboard({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const [m, sp] = await Promise.all([requireMember(), searchParams]);
-  const [counts, latest, recent, { posts, total }, bookmarkIds, saved, steps] = await Promise.all([
+  const [counts, latest, recent, bookmarkIds, saved, steps] = await Promise.all([
     countDownloads(),
     latestDownloads(3),
     latestDownloads(3),
-    listPosts({ limit: 5 }),
     listBookmarkIds(),
     listBookmarks(4),
     getOnboarding(m.id, m.profile),
   ]);
-  const badges = await getBadges(posts.map((p) => p.author_id));
   const offer = premiumOffer();
   const done = steps.filter((s) => s.done).length;
 
   const tiles = [
     { href: "/members/library", icon: Download, label: "Resource library", stat: `${counts.free + counts.premium} resources` },
-    { href: "/members/community", icon: MessagesSquare, label: "Community", stat: `${total} ${total === 1 ? "conversation" : "conversations"}` },
     { href: "/members/account", icon: UserRound, label: "Your profile", stat: "Profile & email settings" },
     { href: "/members/premium", icon: Crown, label: m.hasPaidPremium ? "Your Premium" : "Premium", stat: m.hasPaidPremium ? "Membership & billing" : `${counts.premium} Premium resources` },
   ];
@@ -63,7 +55,7 @@ export default async function MembersDashboard({ searchParams }: { searchParams:
           </p>
         </header>
 
-        <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <section className="grid gap-3 sm:grid-cols-3">
           {tiles.map(({ href, icon: Icon, label, stat }) => (
             <Link key={href} href={href} className="group rounded-lg border border-border bg-surface p-4 transition-colors hover:border-brand/50">
               <span className="grid size-10 place-items-center rounded-lg bg-brand/10 text-brand-text">
@@ -135,44 +127,6 @@ export default async function MembersDashboard({ searchParams }: { searchParams:
             </div>
           ) : (
             <p className="rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">The first resources are on their way.</p>
-          )}
-        </section>
-
-        <section>
-          <div className="mb-3 flex items-baseline justify-between">
-            <p className="font-heading text-lg font-bold">Latest in the community</p>
-            <Link href="/members/community" className="text-sm font-semibold text-brand-text hover:underline">
-              Open community
-            </Link>
-          </div>
-          {posts.length ? (
-            <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
-              {posts.map((p) => (
-                <li key={p.id}>
-                  <Link href={`/members/community/${p.id}`} className="flex items-start gap-3 p-4 transition-colors hover:bg-secondary/40">
-                    <Avatar name={p.author?.full_name} src={p.author?.avatar_url} size={34} />
-                    <span className="min-w-0 flex-1">
-                      <span className="line-clamp-1 text-sm font-semibold">{p.title}</span>
-                      <span className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
-                        <span className="inline-flex items-center gap-1">
-                          {p.author?.full_name || "Member"}
-                          <CrownMark badge={badges[p.author_id]} />
-                        </span>
-                        · {categoryLabel(p.category)} · {p.reply_count} {p.reply_count === 1 ? "reply" : "replies"} · {timeAgo(p.last_activity_at)}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="rounded-lg border border-dashed border-border p-6 text-sm text-muted-foreground">
-              No conversations yet.{" "}
-              <Link href="/members/community/new?topic=introductions" className="font-semibold text-brand-text hover:underline">
-                Introduce yourself
-              </Link>
-              .
-            </div>
           )}
         </section>
       </div>

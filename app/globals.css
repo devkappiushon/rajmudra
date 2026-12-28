@@ -1293,7 +1293,7 @@ main p { text-wrap: pretty; }
 .k-legal article h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.55rem !important; line-height: 1.2 !important; letter-spacing: -0.02em; }
 /* Payment and login forms: ink outline, larger fields. */
 .k-forms form { color: var(--desi-ink); }
-.k-forms input:not([type="checkbox"]):not([type="hidden"]) { border-width: 2px; background: #fff; min-height: 48px; font-size: 16px; }
-.k-forms input:focus { border-color: var(--desi-ink); }
+.k-forms :is(input:not([type="checkbox"]):not([type="hidden"]), select, textarea) { border-width: 2px; background: #fff; min-height: 48px; font-size: 16px; }
+.k-forms :is(input, select, textarea):focus { border-color: var(--desi-ink); }
 .k-forms form.k-card, .k-forms form[class*="rounded-2xl"] { border: 3px solid var(--desi-ink); border-radius: 12px; background: #fffdf7; align-self: start; }
 .k-forms .btn-primary { background: var(--desi-orange); color: var(--desi-ink); min-height: 52px; font-size: 16px; }

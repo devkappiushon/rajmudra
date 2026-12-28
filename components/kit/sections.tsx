@@ -60,10 +60,14 @@ export function familyOf(p: PageContent): Family {
   return "company";
 }
 
+/** Every page opens in colour: its drawing stands on the drawing's own colour, a screenshot sits in a window. */
+function lookOf({ hero: h }: PageContent) {
+  return h.look ?? ("scene" in h.pic ? "band" : "screen");
+}
+
 function HeroWords({ page, big, center }: { page: PageContent; big?: boolean; center?: boolean }) {
   const h = page.hero;
-  const look = h.look ?? "split";
-  const onColour = look !== "split";
+  const onColour = lookOf(page) !== "split";
   return (
     <div className={cn(center && "mx-auto max-w-4xl text-center")}>
       {page.parent && (
@@ -100,10 +104,12 @@ function Frame({ scene, ground }: { scene: Scene; ground: Ground }) {
 export function Hero({ page }: { page: PageContent }) {
   const h = page.hero;
   const scene = "scene" in h.pic ? h.pic.scene : undefined;
-  if (h.look === "band" && scene) {
+  const look = lookOf(page);
+  const ground = h.ground ?? ("ground" in h.pic ? h.pic.ground : undefined) ?? ORDER[page.path.length % ORDER.length];
+  if (look === "band" && scene) {
     return (
       <>
-        <section className={cn("overflow-hidden border-b-[3px] border-[#0f1111]", TILE[h.ground ?? "marigold"])}>
+        <section className={cn("overflow-hidden border-b-[3px] border-[#0f1111]", TILE[ground])}>
           <div className={cn(wrap, "grid items-end gap-6 pt-12 md:pt-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10")}>
             <div className="pb-4 lg:self-center lg:pb-16"><HeroWords page={page} /></div>
             <SceneArt scene={scene} className="mx-auto w-full max-w-[340px] md:max-w-[440px] lg:max-w-none lg:scale-110 lg:origin-bottom" />
@@ -124,10 +130,10 @@ export function Hero({ page }: { page: PageContent }) {
       </>
     );
   }
-  if (h.look === "screen" && !scene) {
+  if (look === "screen" && !scene) {
     return (
       <>
-        <section className={cn("overflow-hidden border-b-[3px] border-[#0f1111]", h.ground ? TILE[h.ground] : "bg-[var(--desi-cream)]")}>
+        <section className={cn("overflow-hidden border-b-[3px] border-[#0f1111]", TILE[ground])}>
           <div className={cn(wrap, "pt-12 md:pt-16")}>
             <HeroWords page={page} center />
             <div className="k-square mt-12 max-h-[230px] overflow-hidden rounded-t-xl border-[3px] border-b-0 border-[#0f1111] bg-[#0f1111] sm:max-h-[360px] md:max-h-[500px]">
@@ -464,5 +470,5 @@ export function ProductLabels({ items, className }: { items: typeof catalog; cla
 }
 
 export function Sections({ items, family = "company" }: { items: Section[]; family?: Family }) {
-  return <>{items.map((s, i) => s.id ? <div key={i} id={s.id}><Block s={s} alt={i % 2 === 1} fam={family} /></div> : <Block key={i} s={s} alt={i % 2 === 1} fam={family} />)}</>;
+  return <>{items.map((s, i) => <div key={i} id={s.id} className={i % 2 ? "bg-[var(--desi-cream)]" : "bg-[#fffdf7]"}><Block s={s} alt={i % 2 === 1} fam={family} /></div>)}</>;
 }

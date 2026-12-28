@@ -59,7 +59,7 @@ export default async function NotificationsPage() {
           <Bell className="mx-auto size-8 text-muted-foreground" strokeWidth={1.5} />
           <p className="mt-3 font-heading text-lg font-bold">No notifications yet</p>
           <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
-            You&apos;ll hear here when someone replies to you or the team adds something new.
+            You&apos;ll hear here when the team adds something new.
           </p>
         </div>
       )}
