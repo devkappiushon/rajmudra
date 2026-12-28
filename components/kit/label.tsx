@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
 // The Rajmudra picture style: a matchbox label. Mid-century Indian match labels
-// put pylons, dams, factories and lighthouses inside a bold printed frame with
-// the maker's name in big letters. We build infrastructure, so we use the same
-// pictures. Flat colour, ink outlines, no gradients, no ornament.
+// put the machines and buildings of their day inside a bold printed frame with the
+// maker's name in big letters. Ours are servers, chips and computers beside the
+// projector, the shop and the post box. Flat colour, ink outlines, no gradients, no ornament.
 
 export const C = {
   ink: "#0f1111", cream: "#fbf4e6", paper: "#fffdf7", orange: "#fe5100", marigold: "#ffb703",
@@ -33,27 +33,26 @@ const windows = (x: number, y: number, cols: number, rows: number, w: number, h:
     <rect key={i} x={x + (i % cols) * gx} y={y + Math.floor(i / cols) * gy} width={w} height={h} fill={f} />
   ));
 const sun = (x: number, y: number, r: number, f: string = C.marigold) => <circle cx={x} cy={y} r={r} fill={f} />;
-const pylon = (x: number, k = 1) => (
-  <g transform={`translate(${x} 270) scale(${k})`} fill="none" {...S} strokeWidth={5}>
-    <path d="M-38 0L-12-150V-210L0-236L12-210V-150L38 0M-62-150H62M-50-190H50M-12-150H12M-30-46L22-92M30-46L-22-92M-20-104L14-140M20-104L-14-140M-30-46H30M-22-92H22" />
-    <path d="M-62-150V-138M62-150V-138M-50-190V-178M50-190V-178" strokeWidth={7} />
-  </g>
-);
 
 export const scenes = {
-  pylon: (
+  server: (
     <>
-      {sun(262, 92, 52)}
-      <path d="M0 150Q60 176 110 132M0 104Q70 128 122 92M234 132Q300 176 360 146M222 92Q300 128 360 100" fill="none" {...S} strokeWidth={3} />
-      <P d="M0 270V236Q90 214 180 236T360 230V270Z" f={C.teal} />
-      {pylon(172, 1)}
+      <P d="M0 270V246H360V270Z" f={C.ink} />
+      {[34, 136, 238].map((x, r) => (
+        <g key={x}>
+          <B x={x} y={r === 1 ? 18 : 44} w={88} h={r === 1 ? 230 : 204} f={C.indigo} r={6} />
+          {Array.from({ length: r === 1 ? 7 : 6 }, (_, i) => {
+            const y = (r === 1 ? 32 : 58) + i * 30;
+            return <g key={i}><rect x={x + 11} y={y} width={66} height={20} rx={2} fill={C.paper} /><circle cx={x + 21} cy={y + 10} r={4.5} fill={(i + r) % 3 ? C.teal : C.orange} /><circle cx={x + 34} cy={y + 10} r={4.5} fill={(i + r) % 4 ? C.marigold : C.magenta} /><path d={`M${x + 47} ${y + 7}H${x + 70}M${x + 47} ${y + 13}H${x + 70}`} stroke={C.ink} strokeWidth={2.5} /></g>;
+          })}
+        </g>
+      ))}
     </>
   ),
   lighthouse: (
     <>
-      <path d="M182 70L0 24V112Z" fill={C.marigold} />
-      <path d="M198 70L360 34V104Z" fill={C.marigold} />
-      <P d="M0 270V222Q45 206 90 222T180 222T270 222T360 222V270Z" f={C.teal} />
+      <g><path d="M182 70L0 24V112Z" fill={C.marigold} /><path d="M198 70L360 34V104Z" fill={C.marigold} />
+      <P d="M0 270V222Q45 206 90 222T180 222T270 222T360 222V270Z" f={C.teal} /></g>
       <P d="M110 270Q128 226 190 222T276 270Z" f={C.ink} />
       <P d="M160 232L172 96H208L220 232Z" f={C.paper} />
       <path d="M169 132H211L214 166H166ZM163 200H217L219 230H161Z" fill={C.orange} />
@@ -61,44 +60,42 @@ export const scenes = {
       <P d="M168 54L190 32L212 54Z" f={C.orange} />
     </>
   ),
-  exchange: (
+  chip: (
     <>
-      <B x={44} y={34} w={272} h={176} f={C.indigo} r={6} />
-      {Array.from({ length: 24 }, (_, i) => <circle key={i} cx={76 + (i % 8) * 30} cy={66 + Math.floor(i / 8) * 32} r={8} fill={[4, 9, 18, 14].includes(i) ? C.marigold : C.paper} />)}
-      <path d="M196 66C196 150 106 160 106 98M136 130C150 210 256 190 256 98" fill="none" stroke={C.orange} strokeWidth={6} strokeLinecap="round" />
-      <B x={24} y={186} w={312} h={36} f={C.orange} /><B x={44} y={222} w={26} h={48} f={C.ink} /><B x={290} y={222} w={26} h={48} f={C.ink} />
-      {[90, 126, 162, 198, 234, 270].map((x) => <circle key={x} cx={x} cy={204} r={7} fill={C.ink} />)}
+      <path d="M180 20V250M140 20V250M220 20V250M60 95H300M60 135H300M60 175H300" fill="none" {...S} strokeWidth={9} />
+      <path d="M140 20H84V0M220 20H284V0M60 95H18V40M300 175H342V232M140 250H96V270M220 250H268V270" fill="none" {...S} strokeWidth={4} />
+      {[[84, 6], [284, 6], [18, 40], [342, 232]].map(([x, y]) => <O key={`${x}${y}`} x={x} y={y} r={8} f={C.orange} />)}
+      <B x={88} y={43} w={184} h={184} f={C.teal} r={12} /><B x={118} y={73} w={124} h={124} f={C.paper} r={6} />
+      <circle cx={106} cy={61} r={6} fill={C.marigold} />
+      <text x={180} y={158} textAnchor="middle" fontSize={66} fontWeight={800} fill={C.ink} style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>AI</text>
     </>
   ),
-  factory: (
+  computer: (
     <>
-      {sun(70, 74, 40)}
-      <path d="M262 40q20-26 44-10q30-6 34 18q-10 22-40 12q-30 10-38-20Z" fill={C.paper} />
-      <B x={244} y={60} w={34} h={150} f={C.orange} /><B x={292} y={92} w={30} h={120} f={C.orange} />
-      <path d="M246 84H276V100H246ZM294 114H320V128H294Z" fill={C.paper} />
-      <P d="M26 270V166L84 128V166L142 128V166L200 128V166H334V270Z" f={C.paper} />
-      {windows(46, 190, 7, 1, 24, 26, 38, 0, C.teal)}
-      <B x={150} y={228} w={48} h={42} f={C.ink} />
+      <B x={26} y={24} w={222} h={158} f={C.paper} r={10} /><B x={42} y={40} w={190} h={118} f={C.indigo} r={4} />
+      <path d="M58 62H112M72 80H150M72 98H132M72 116H166M58 134H96" stroke={C.marigold} strokeWidth={7} strokeLinecap="round" /><path d="M124 62H176M162 80H200M144 98H214M178 116H198" stroke={C.sky} strokeWidth={7} strokeLinecap="round" />
+      <P d="M114 182H160L170 216H104Z" f={C.orange} /><B x={78} y={214} w={118} h={12} f={C.ink} />
+      <B x={262} y={40} w={76} h={196} f={C.orange} r={6} /><B x={274} y={54} w={52} h={16} f={C.paper} /><B x={274} y={78} w={52} h={10} f={C.ink} />
+      <O x={300} y={122} r={11} f={C.marigold} /><path d="M276 160H324M276 174H324M276 188H324M276 202H324" stroke={C.ink} strokeWidth={4} />
+      <P d="M36 238H232L246 264H22Z" f={C.teal} /><path d="M50 246H218M46 255H224" stroke={C.ink} strokeWidth={3} strokeDasharray="10 5" /><path d="M0 268H360" stroke={C.ink} strokeWidth={5} />
     </>
   ),
-  dam: (
+  database: (
     <>
-      {sun(292, 60, 34)}
-      <P d="M0 270V120L64 78L120 128L174 92L226 130L300 96L360 132V270Z" f={C.teal} />
-      <P d="M36 150H324L346 270H14Z" f={C.paper} />
-      {[74, 142, 210, 278].map((x) => (
-        <g key={x}><path d={`M${x - 20} 270L${x - 14} 178H${x + 14}L${x + 20} 270Z`} fill={C.indigo} /><path d={`M${x - 6} 186V262M${x + 6} 186V262`} stroke={C.sky} strokeWidth={4} /></g>
-      ))}
-      <B x={28} y={138} w={304} h={16} f={C.orange} />
+      <path d="M118 150H180V74H232M180 150V222H232" fill="none" {...S} strokeWidth={6} />
+      {[0, 1, 2].map((i) => <P key={i} d={`M26 ${188 - i * 56}V${226 - i * 56}A48 16 0 0 0 122 ${226 - i * 56}V${188 - i * 56}Z`} f={[C.teal, C.orange, C.marigold][i]} />)}
+      {[0, 1, 2].map((i) => <ellipse key={i} cx={74} cy={188 - i * 56} rx={48} ry={16} fill={[C.teal, C.orange, C.marigold][i]} {...S} />)}
+      <B x={230} y={32} w={104} h={84} f={C.paper} r={6} /><path d="M246 98V80M264 98V62M282 98V72M300 98V50M318 98V66" stroke={C.magenta} strokeWidth={9} />
+      <B x={230} y={174} w={104} h={84} f={C.paper} r={6} /><path d="M230 198H334M264 174V258M298 174V258M230 228H334" stroke={C.ink} strokeWidth={4} /><rect x={266} y={200} width={30} height={26} fill={C.marigold} />
     </>
   ),
-  tank: (
+  laptop: (
     <>
-      {sun(74, 70, 36)}
-      <path d="M136 270L156 132M224 270L204 132M180 270V132M144 214H216M150 172H210M144 214L210 172M216 214L150 172" fill="none" {...S} strokeWidth={7} />
-      <P d="M104 62H256L240 132H120Z" f={C.orange} /><P d="M104 62Q180 14 256 62Z" f={C.paper} />
-      <path d="M112 88H248" stroke={C.ink} strokeWidth={4} />
-      <P d="M0 270V256H360V270Z" f={C.teal} />
+      <B x={56} y={28} w={248} h={176} f={C.ink} r={12} /><B x={70} y={42} w={220} h={148} f={C.paper} r={3} />
+      <path d="M70 62H290" stroke={C.ink} strokeWidth={4} />{[82, 95, 108].map((x, i) => <circle key={x} cx={x} cy={52} r={4} fill={[C.orange, C.marigold, C.teal][i]} />)}
+      <rect x={82} y={74} width={112} height={56} fill={C.orange} /><path d="M206 80H276M206 95H262M206 110H270" stroke={C.ink} strokeWidth={6} /><rect x={206} y={120} width={40} height={12} fill={C.teal} />
+      {[C.marigold, C.magenta, C.teal].map((f, i) => <rect key={f} x={82 + i * 67} y={142} width={58} height={36} fill={f} />)}
+      <P d="M24 204H336L352 236Q352 244 342 244H18Q8 244 8 236Z" f={C.sky} /><path d="M146 206H214L210 218H150Z" fill={C.ink} /><path d="M0 256H360" stroke={C.ink} strokeWidth={5} />
     </>
   ),
   projector: (

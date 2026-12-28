@@ -12,7 +12,7 @@ import { Fort } from "@/components/desi";
 // sandstone hill-fort along the base. Headline with a rotating typewriter word
 // and one big CTA, sized to sit fully above the fold over the fort.
 
-const TYPED = ["website.", "web app.", "online store.", "brand.", "traffic.", "revenue.", "audience.", "community.", "leads."];
+const TYPED = ["business", "startup", "school", "clinic", "store", "team"];
 
 function Typewriter() {
   const [text, setText] = useState("");
@@ -69,7 +69,7 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      className="relative -mt-16 flex min-h-[calc(100svh+4rem)] items-center overflow-hidden text-foreground"
+      className="relative -mt-[71px] flex min-h-[calc(100svh+71px)] items-center overflow-hidden text-foreground"
     >
       {/* warm cream festive ground */}
       <div aria-hidden className="absolute inset-0 desi-ground" />
@@ -112,17 +112,16 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex max-w-5xl -translate-y-[50px] flex-col items-center px-6 pb-40 pt-24 text-center md:pt-28">
         <h1 className="hero-up hm-hero-h1 font-display font-extrabold tracking-tight">
-          We turn ambitious ideas into <br />things that grow your <Typewriter />
+          We build the digital infrastructure <br className="hidden md:block" />your <Typewriter /> runs on.
         </h1>
         <p className="hero-up mt-5 max-w-3xl text-base text-muted-foreground md:text-lg">
-          One team to design, build and grow your business online — websites and apps,
-          then the SEO, ads and social to fill them. Built on systems you own, not rent.
+          AI agents, software and websites that do the daily work. And a multimedia agency, under the same roof, to make sure people notice.
         </p>
         <InPageAnchor
-          href="#ecosystem"
+          href="#sides"
           className="hero-up group btn btn-primary mt-9 inline-flex items-center gap-2 rounded-lg px-8 py-4 text-base font-semibold text-brand-foreground shadow-[0_18px_50px_-18px_rgba(254,81,0,0.7)]"
         >
-          Explore the Ecosystem
+          See what we build
           <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" />
         </InPageAnchor>
       </div>

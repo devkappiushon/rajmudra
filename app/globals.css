@@ -1276,8 +1276,5 @@ h2 {
 .k-faq summary { list-style: none; cursor: pointer; }
 .k-faq summary::-webkit-details-marker { display: none; }
 .k-faq[open] .k-plus { transform: rotate(45deg); }
-@keyframes k-pulse { to { stroke-dashoffset: -640; } }
-.k-pulse { stroke-dasharray: 26 614; animation: k-pulse 5s linear infinite; }
-@keyframes k-train { from { transform: translateX(-420px); } to { transform: translateX(1720px); } }
-.k-train { animation: k-train 26s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .k-pulse, .k-train { animation: none; } }
+@layer base { section, header, footer, main, ol, ul, li, dl, table, thead, tbody, tr, th, td, details, .k-square { border-radius: 0; } }
+main p { text-wrap: pretty; }

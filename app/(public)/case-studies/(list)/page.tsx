@@ -1,168 +1,68 @@
-import type { Metadata } from "next";
-import { social } from "@/lib/metadata";
-import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { caseStudies } from "@/lib/case-studies";
+import type { ReactNode } from "react";
 import { CaseStudyCard } from "@/components/case-studies/case-study-card";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbLd, itemListLd, webPageLd } from "@/lib/jsonld";
-import { Reveal } from "@/components/reveal";
+import { KitPage, pageMetadata } from "@/components/kit/page";
+import { Heading } from "@/components/kit/sections";
+import type { PageContent } from "@/components/kit/types";
+import { caseStudies, type CaseStudy } from "@/lib/case-studies";
+import { clientSiteCaseStudies } from "@/lib/case-studies-clients";
+import { productCaseStudies } from "@/lib/case-studies-products";
+import { itemListLd } from "@/lib/jsonld";
 
-const TITLE = "Case Studies: Websites, Apps and Growth Work";
-const DESC =
-  "How Rajmudra designs, builds and ships digital products, booking platforms, dashboards, automation and more, with the challenges and decisions behind each one.";
+const grid = (id: string, title: string, intro: string, list: CaseStudy[], ground = ""): { kind: "custom"; node: ReactNode } => ({
+  kind: "custom",
+  node: (
+    <section id={id} className={`scroll-mt-20 ${ground}`}>
+      <div className="mx-auto w-full max-w-6xl px-6 py-16 md:py-24">
+        <Heading title={title} intro={intro} />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{list.map((cs) => <CaseStudyCard key={cs.slug} cs={cs} />)}</div>
+      </div>
+    </section>
+  ),
+});
 
-const baseMetadata: Metadata = {
-  title: TITLE,
-  description: DESC,
-  ...social({ path: "/case-studies", title: TITLE, description: DESC }),
+const founder = clientSiteCaseStudies.filter((c) => c.slug === "shubham-datarkar");
+const clients = clientSiteCaseStudies.filter((c) => !founder.includes(c));
+
+const page: PageContent = {
+  path: "/case-studies",
+  name: "Work",
+  updated: "2026-12-28",
+  meta: {
+    title: "Case Studies: Websites, Stores and Software We Built",
+    description: "Case studies from Rajmudra in Nagpur: client websites, online stores and our own software. Most link to the live site, so you can check the work yourself.",
+  },
+  hero: {
+    title: "Don't take our word for it. Open the sites.",
+    lead: "Websites and stores for clients in Nagpur, Mumbai and beyond, and software we built for ourselves. Each case study tells you what to look for once you're there.",
+    primary: { label: "See client work", href: "#clients" },
+    secondary: { label: "See our own products", href: "#own" },
+    pic: { scene: "signboard", name: "Our work", ground: "marigold" },
+  },
+  sections: [
+    grid("clients", "Client work", "An NGO, a coffee brand founded in 1910, two architects and a trekking company, among others.", clients),
+    grid("own", "What we built for ourselves", "Our own products teach us what breaks after launch. These studies are about the decisions behind them.", [...productCaseStudies, ...founder], "bg-[var(--desi-cream)]"),
+    {
+      kind: "faq",
+      title: "About these case studies",
+      items: [
+        { q: "Why don't you publish results like \"200% more traffic\"?", a: "Because you couldn't check them. Those figures sit in our clients' private accounts. On this page we stick to what anyone can open and see. On a call, we'll explain how we would measure results for you." },
+        { q: "Can I speak to one of your clients?", a: "Ask us, and we'll check with a client whose project is close to yours. We don't hand out anyone's number without their permission." },
+        { q: "Do your clients own their websites?", a: "Yes. The code, the domain, the content and the accounts belong to the client. If they want to move to another team, they can." },
+        { q: "What does a website like these cost?", a: "Websites and stores start from ₹25,000, and custom software from ₹1.5 lakh. You get a fixed quote before work starts." },
+      ],
+    },
+    { kind: "cta", title: "Yours could be the next one here", body: "Tell us what you do and send your current site if you have one. We reply within one business day.", primary: { label: "Start a project", href: "/contact" }, secondary: { label: "See pricing", href: "/pricing" } },
+  ],
 };
 
-const PER_PAGE = 12;
+export const metadata = pageMetadata(page);
 
-type Props = { searchParams: Promise<{ page?: string }> };
-
-export async function generateMetadata({
-  searchParams,
-}: Props): Promise<Metadata> {
-  const { page } = await searchParams;
-  // Clamp like the page does, so ?page=99 (which shows the last page) points
-  // at the real last page instead of minting a duplicate URL.
-  const totalPages = Math.max(1, Math.ceil(caseStudies.length / PER_PAGE));
-  const n = Math.min(Number(page), totalPages);
-  if (Number.isInteger(n) && n > 1) {
-    return {
-      ...baseMetadata,
-      alternates: { canonical: `/case-studies?page=${n}` },
-    };
-  }
-  return { ...baseMetadata, alternates: { canonical: "/case-studies" } };
-}
-
-export default async function CaseStudiesPage({ searchParams }: Props) {
-  const { page } = await searchParams;
-  const totalPages = Math.max(1, Math.ceil(caseStudies.length / PER_PAGE));
-  const rawPage = Number(page);
-  const currentPage = Number.isInteger(rawPage)
-    ? Math.min(Math.max(rawPage, 1), totalPages)
-    : 1;
-  const start = (currentPage - 1) * PER_PAGE;
-  const visible = caseStudies.slice(start, start + PER_PAGE);
-
-  const pageHref = (n: number) => (n === 1 ? "/case-studies" : `/case-studies?page=${n}`);
-
+export default function CaseStudiesPage() {
   return (
     <>
-      <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Case Studies", path: "/case-studies" },
-        ])}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          ...webPageLd({
-            type: "CollectionPage",
-            name: "Rajmudra Case Studies",
-            path: "/case-studies",
-            mainEntity: itemListLd(
-              caseStudies.map((c) => ({ name: c.name, path: `/case-studies/${c.slug}` })),
-            ),
-          }),
-        }}
-      />
-      <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-        <Reveal>
-          <p className="text-sm font-semibold uppercase tracking-wide text-brand-text">
-            Case Studies
-          </p>
-          <h1 className="mt-3 max-w-2xl text-4xl font-black tracking-tight md:text-5xl">
-            Work we designed, built and shipped
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-            The challenges, decisions and results behind real builds by
-            Rajmudra.
-          </p>
-        </Reveal>
-
-        {visible.length > 0 ? (
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((cs) => (
-              <Reveal key={cs.slug} className="h-full">
-                <CaseStudyCard cs={cs} />
-              </Reveal>
-            ))}
-          </div>
-        ) : null}
-
-        {caseStudies.length === 0 && (
-          <div className="mt-14 flex flex-col items-center rounded-2xl border border-dashed border-border bg-secondary/40 px-6 py-20 text-center">
-            <span className="grid size-14 place-items-center rounded-2xl bg-brand/10 text-2xl font-black text-brand">
-              ?
-            </span>
-            <h2 className="mt-6 text-2xl font-extrabold tracking-tight">
-              Case studies coming soon
-            </h2>
-            <p className="mt-3 max-w-md text-muted-foreground">
-              Real client builds are being documented. Drop the first one and
-              it will appear here in the same style.
-            </p>
-          </div>
-        )}
-
-        {totalPages > 1 ? (
-          <nav
-            aria-label="Case studies pagination"
-            className="mt-16 flex flex-wrap items-center justify-center gap-2"
-          >
-            {currentPage > 1 ? (
-              <Link
-                href={pageHref(currentPage - 1)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground/90 transition-colors hover:border-black/20"
-              >
-                <ChevronLeft className="size-4" />
-                Prev
-              </Link>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-muted-foreground/50">
-                <ChevronLeft className="size-4" />
-                Prev
-              </span>
-            )}
-
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-              <Link
-                key={n}
-                href={pageHref(n)}
-                aria-current={n === currentPage ? "page" : undefined}
-                className={
-                  n === currentPage
-                    ? "inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-sm font-bold text-brand-foreground"
-                    : "inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-card text-sm font-semibold text-foreground/90 transition-colors hover:border-black/20"
-                }
-              >
-                {n}
-              </Link>
-            ))}
-
-            {currentPage < totalPages ? (
-              <Link
-                href={pageHref(currentPage + 1)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-4 py-2 text-sm font-semibold text-foreground/90 transition-colors hover:border-black/20"
-              >
-                Next
-                <ChevronRight className="size-4" />
-              </Link>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-border px-4 py-2 text-sm font-semibold text-muted-foreground/50">
-                Next
-                <ChevronRight className="size-4" />
-              </span>
-            )}
-          </nav>
-        ) : null}
-      </div>
+      <JsonLd data={{ "@context": "https://schema.org", ...itemListLd(caseStudies.map((c) => ({ name: c.name, path: c.href }))) }} />
+      <KitPage page={page} />
     </>
   );
 }

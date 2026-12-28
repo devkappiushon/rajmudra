@@ -1,191 +1,65 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { JsonLd } from "@/components/json-ld";
-import { Reveal } from "@/components/reveal";
-import { RevealHeading } from "@/components/anim/reveal-heading";
-import { AcademyPageHeader } from "@/components/academy/page-header";
-import { LearningLoop } from "@/components/academy/learning-loop";
-import { CareerSupport } from "@/components/academy/career-support";
-import { RegisterSection } from "@/components/academy/register-section";
+import { KitPage, pageMetadata } from "@/components/kit/page";
+import type { PageContent } from "@/components/kit/types";
 import { NO_PROMISES } from "@/lib/academy";
-import { breadcrumbLd, organizationLd, webPageLd } from "@/lib/jsonld";
-import { social } from "@/lib/metadata";
 
-const TITLE = "About the Academy: Mission and Teaching Approach | Rajmudra Academy";
-const DESC =
-  "Why Rajmudra started a digital marketing academy for students, how it teaches (Learn, Execute, Measure, Prove), its certificates and internships, and what it won't promise.";
-
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESC,
-  alternates: { canonical: "/academy/about" },
-  ...social({ path: "/academy/about", title: TITLE, description: DESC }),
-};
-
-const TRAIL = [
-  { name: "Academy", path: "/academy" },
-  { name: "About", path: "/academy/about" },
-];
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    organizationLd(),
-    webPageLd({ type: "AboutPage", name: "About Rajmudra Digital Marketing Academy", path: "/academy/about", description: DESC }),
-    breadcrumbLd([{ name: "Home", path: "/" }, ...TRAIL]),
+const page: PageContent = {
+  path: "/academy/about",
+  name: "How we teach",
+  parent: { name: "Academy", path: "/academy" },
+  updated: "2026-12-28",
+  meta: {
+    title: "How Rajmudra Academy Teaches Digital Marketing",
+    description: "Why a working company in Nagpur is opening a digital marketing academy, how it teaches through assignments and feedback, and what it won't promise you.",
+  },
+  hero: {
+    title: "Knowing the word isn't knowing the work",
+    lead: "Many students can define a keyword. Far fewer have opened a slow website and worked out why nobody finds it. The Academy exists to close that gap.",
+    primary: { label: "Register interest", href: "/academy#register" },
+    secondary: { label: "See the programs", href: "/academy/programs" },
+    pic: { scene: "school", name: "How we teach", ground: "marigold", right: "1 March" },
+    facts: [{ k: "Opens", v: "1 March 2027" }, { k: "Run by", v: "Rajmudra Media LLP, Nagpur" }],
+  },
+  sections: [
+    {
+      kind: "answer",
+      q: "Who runs the Academy?",
+      a: "Rajmudra Media LLP runs it from Nagpur. The company builds software and websites, makes films and brand identities, and handles SEO, content and ads for businesses. The Academy teaches the marketing part of that work, through assignments shaped like the ones a junior marketer is given.",
+    },
+    {
+      kind: "rows",
+      title: "Five rules for our lessons",
+      items: [
+        { title: "Work comes first", body: "We teach an idea when an assignment needs it. If a lesson wouldn't change what you do on a brief, we leave it out." },
+        { title: "Keep briefs small", body: "One audit, one calendar, one landing page. A small job done properly teaches more than a grand plan left half finished." },
+        { title: "Check against something", body: "Every assignment ends with data or a clear standard. Saying \"this didn't work, and here is why\" counts as a good answer." },
+        { title: "Write down your thinking", body: "Your case study records the brief, your choices and the outcome. An interviewer will ask how you got there." },
+        { title: "You answer for the AI", body: "Use AI tools as much as you like. You still check the facts, because your name goes on the page." },
+      ],
+    },
+    {
+      kind: "split",
+      dark: true,
+      title: "What we won't do",
+      body: [NO_PROMISES],
+      list: ["We won't publish placement rates or student counts we can't prove", "We won't pass off practice exercises as client work", "We won't ask for payment before you have dates, format and fees in writing"],
+      pic: { scene: "postbox", name: "In writing", ground: "orange", right: "1 March" },
+    },
+    {
+      kind: "links",
+      title: "Check us first",
+      items: [
+        { label: "Our work", href: "/case-studies", note: "Client sites and products you can open" },
+        { label: "About Rajmudra", href: "/about", note: "The people behind the Academy" },
+        { label: "Sample projects", href: "/academy/projects", note: "Six full briefs" },
+        { label: "Academy questions", href: "/academy/faq", note: "Fees, certificates and internships" },
+      ],
+    },
+    { kind: "cta", title: "We open on 1 March 2027", body: "Register interest and we'll email you the class dates, format and fees. You decide after that.", primary: { label: "Register interest", href: "/academy#register" }, secondary: { label: "See the programs", href: "/academy/programs" } },
   ],
 };
 
-const PRINCIPLES = [
-  {
-    title: "Work over theory",
-    text: "Concepts are taught when the work needs them. If a lesson doesn't change what you'd do on a real brief, it doesn't make the cut.",
-  },
-  {
-    title: "Measure honestly",
-    text: "Every assignment ends with a check against data or a clear standard. Learning to say \"this didn't work, here's why\" is part of the job.",
-  },
-  {
-    title: "Show the process",
-    text: "Employers and clients want to see how you think. Case studies document the brief, the decisions and the result, not just the final file.",
-  },
-  {
-    title: "Right-sized briefs",
-    text: "Assignments are scoped like the work a junior marketer is actually handed: one audit, one calendar, one landing page, done properly.",
-  },
-  {
-    title: "AI as a tool, people in charge",
-    text: "AI tools are taught and encouraged, with fact-checking built in. You stay responsible for what goes out under your name.",
-  },
-];
+export const metadata = pageMetadata(page);
 
-const WONT = [
-  "Guarantee jobs, income or rankings.",
-  "Publish placement rates, student counts or reviews we can't back up.",
-  "Present practice exercises as client work.",
-  "Ask for payment before you have the cohort's dates, format and fees in writing.",
-];
-
-export default function AcademyAboutPage() {
-  return (
-    <>
-      <JsonLd data={jsonLd} />
-      <AcademyPageHeader
-        trail={TRAIL}
-        eyebrow="About the Academy"
-        title="Built by people who do the work."
-        intro={
-          <p>
-            Rajmudra Digital Marketing Academy is a learning initiative by Rajmudra Media, a
-            digital marketing and web studio in Nagpur. Our mission: help students learn marketing by doing it, and
-            leave with work that proves it.
-          </p>
-        }
-      />
-
-      {/* Why */}
-      <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">Why we started it</p>
-            <RevealHeading as="h2" className="mt-5 font-black tracking-tight">
-              Knowing the terms isn&apos;t the same as doing the work.
-            </RevealHeading>
-          </Reveal>
-          <Reveal className="space-y-5 leading-relaxed text-muted-foreground">
-            <p>
-              We run SEO, content, social and paid campaigns for businesses every week. When we talk to students
-              and freshers, the gap is rarely knowledge. Most can define a keyword or a funnel. Far fewer have
-              audited a website, planned a month of content, or explained a drop in traffic from the data.
-            </p>
-            <p>
-              That gap is what the Academy is for. Each program takes the skills entry-level marketing work asks
-              for and teaches them through assignments shaped like that work, with feedback, revision and a written
-              case study at the end.
-            </p>
-            <p>
-              We are starting small and honestly: three programs first, details shared with everyone who registers
-              interest before anything is asked of them.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <LearningLoop
-        title="Learn, Execute, Measure, Prove"
-        intro="The learning philosophy behind every program. Doing the work once teaches you something; measuring it and improving it teaches you far more."
-      />
-
-      {/* Principles: a plain numbered list */}
-      <section className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <Reveal className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">Teaching approach</p>
-          <RevealHeading as="h2" className="mt-5 font-black tracking-tight">
-            Five principles we teach by
-          </RevealHeading>
-        </Reveal>
-        <ol className="mt-12 border-b border-border">
-          {PRINCIPLES.map((p, i) => (
-            <li key={p.title} className="grid gap-2 border-t border-border py-7 md:grid-cols-[4rem_16rem_1fr] md:gap-8">
-              <span className="font-heading text-sm font-bold tabular-nums text-brand-text">0{i + 1}</span>
-              <h3 className="text-lg font-extrabold tracking-tight">{p.title}</h3>
-              <p className="leading-relaxed text-muted-foreground">{p.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <CareerSupport />
-
-      {/* Commitments */}
-      <section className="border-t border-border/60 bg-secondary/40">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:py-24 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">Our commitments</p>
-            <RevealHeading as="h2" className="mt-5 font-black tracking-tight">
-              What we won&apos;t do
-            </RevealHeading>
-            <p className="mt-4 leading-relaxed text-muted-foreground">{NO_PROMISES}</p>
-          </Reveal>
-          <Reveal>
-            <ul className="space-y-4">
-              {WONT.map((w) => (
-                <li key={w} className="flex gap-3 rounded-lg border border-border bg-card px-5 py-4 text-sm leading-relaxed">
-                  <span aria-hidden className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-brand" />
-                  <span>We won&apos;t {w.charAt(0).toLowerCase() + w.slice(1)}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Who runs it */}
-      <section className="mx-auto max-w-6xl px-6 py-16 md:py-20">
-        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">Who runs it</p>
-            <h2 className="mt-5 font-black tracking-tight">Rajmudra Media</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              A Nagpur studio building websites and running SEO, social media and digital marketing for
-              businesses. The Academy is taught from that day-to-day practice.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold">
-            <Link href="/about" className="inline-flex items-center gap-1.5 hover:text-brand-text">
-              About Rajmudra
-              <ArrowUpRight aria-hidden className="size-4" />
-            </Link>
-            <Link href="/case-studies" className="inline-flex items-center gap-1.5 hover:text-brand-text">
-              Our client work
-              <ArrowUpRight aria-hidden className="size-4" />
-            </Link>
-          </div>
-        </Reveal>
-      </section>
-
-      <RegisterSection />
-    </>
-  );
+export default function Page() {
+  return <KitPage page={page} />;
 }

@@ -180,8 +180,9 @@ function Block({ s, alt }: { s: Section; alt: boolean }) {
         <section className={ground}>
           <div className={cn(wrap, pad)}>
             <Heading title={s.title} intro={s.intro} />
-            <div className="mt-10 overflow-x-auto rounded-xl border-[3px] border-[#0f1111] bg-card" tabIndex={0} role="region" aria-label={s.title}>
-              <table className="w-full min-w-[620px] border-collapse text-left text-[15px]">
+            <p className="mt-8 text-sm text-muted-foreground md:hidden">Swipe the table sideways to see every column.</p>
+            <div className="mt-3 overflow-x-auto rounded-xl border-[3px] md:mt-10  border-[#0f1111] bg-card" tabIndex={0} role="region" aria-label={s.title}>
+              <table className="w-full min-w-[560px] border-collapse text-left text-[15px]">
                 <thead className="bg-[#0f1111] text-[#fffdf7]"><tr>{s.head.map((h) => <th key={h} scope="col" className="px-5 py-4 font-semibold">{h}</th>)}</tr></thead>
                 <tbody>{s.rows.map((r) => (
                   <tr key={r[0]} className="border-t border-border align-top">{r.map((c, i) => i === 0 ? <th key={i} scope="row" className="px-5 py-4 font-semibold">{c}</th> : <td key={i} className="px-5 py-4 text-foreground/80">{c}</td>)}</tr>
@@ -307,5 +308,5 @@ export function ProductLabels({ items, className }: { items: typeof catalog; cla
 }
 
 export function Sections({ items }: { items: Section[] }) {
-  return <>{items.map((s, i) => <Block key={i} s={s} alt={i % 2 === 1} />)}</>;
+  return <>{items.map((s, i) => s.id ? <div key={i} id={s.id}><Block s={s} alt={i % 2 === 1} /></div> : <Block key={i} s={s} alt={i % 2 === 1} />)}</>;
 }

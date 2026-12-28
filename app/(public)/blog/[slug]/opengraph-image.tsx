@@ -26,7 +26,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
         }}
       >
         <div style={{ display: "flex", fontSize: 34, fontWeight: 800, letterSpacing: 1, color: "#141110" }}>
-          RAJ<span style={{ color: "#ffffff" }}>MUDRA</span>
+          Rajmudra
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div
@@ -37,10 +37,8 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
               color: "#fff",
               fontSize: 22,
               fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: 2,
-              padding: "8px 18px",
-              borderRadius: 999,
+                            padding: "8px 18px",
+              borderRadius: 8,
               marginBottom: 28,
             }}
           >

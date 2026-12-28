@@ -1,16 +1,1 @@
-import type { ReactNode } from "react";
-import { Navbar } from "@/components/nav/navbar";
-import { Footer } from "@/components/footer";
-import "./archflow.css";
-
-export default function ArchflowLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <Navbar />
-      <div className="af flex-1">
-        <main>{children}</main>
-      </div>
-      <Footer />
-    </>
-  );
-}
+export { default } from "@/app/(public)/layout";

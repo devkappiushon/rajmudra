@@ -1,395 +1,112 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
-import {
-  Code,
-  FileText,
-  MagnifyingGlass,
-  PenNib,
-  ShareNetwork,
-  Storefront,
-  PresentationChart,
-  BookOpenText,
-  GraduationCap,
-} from "@phosphor-icons/react/dist/ssr";
-import type { Icon } from "@phosphor-icons/react";
-import { featuredProducts } from "@/lib/products";
-import { site } from "@/lib/site";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { SceneArt, type Scene } from "@/components/kit/label";
+import { infrastructureLinks, mediaLinks, productLinks, type SiteLink } from "@/lib/site-links";
 import { cn } from "@/lib/utils";
 
-// Products come from the shared featured list so the navbar and homepage
-// ecosystem never drift. Order + names live in lib/products.ts.
-const navProducts = featuredProducts.filter((p) => p.slug !== "indian-sports-club");
+type Panel = { key: string; label: string; href: string; title: string; line: string; cta: string; scene: Scene; tint: string; links: SiteLink[] };
 
-type NavService = { name: string; icon: Icon; accent: string; href: string; desc: string };
-
-const serviceGroups: { title: string; icon: Icon; items: NavService[] }[] = [
-  {
-    title: "Tech",
-    icon: Code,
-    items: [
-      { name: "Website Design", icon: PenNib, accent: "#47143D", href: "/website-design-company-in-nagpur", desc: "Interfaces built to convert, not just impress." },
-      { name: "Website Development", icon: Code, accent: "#7a3fc7", href: "/web-development-company-in-nagpur", desc: "Fast, clean builds that ship on time." },
-      { name: "Shopify Development", icon: Storefront, accent: "#5e8e3e", href: "/shopify-development-company-in-nagpur", desc: "Storefronts tuned to sell." },
-    ],
-  },
-  {
-    title: "Marketing",
-    icon: MagnifyingGlass,
-    items: [
-      { name: "Social Media Marketing", icon: ShareNetwork, accent: "#be123c", href: "/social-media-marketing-company-in-nagpur", desc: "Content that stops the scroll." },
-      { name: "Search Engine Optimization", icon: MagnifyingGlass, accent: "#0e9384", href: "/seo-company-in-nagpur", desc: "Rank higher. Get found. Get leads." },
-      { name: "Digital Marketing", icon: FileText, accent: "#e39a00", href: "/digital-marketing-company-in-nagpur", desc: "Ad spend that pays back." },
-    ],
-  },
+const panels: Panel[] = [
+  { key: "infra", label: "Infrastructure", href: "/infrastructure", title: "Digital infrastructure", line: "AI agents, software and websites that do the daily work.", cta: "See the Infrastructure side", scene: "server", tint: "bg-[#ffb703] text-[#0f1111]", links: infrastructureLinks },
+  { key: "media", label: "Media", href: "/multimedia-agency", title: "Multimedia agency", line: "Film, design, animation, social and ads from one team.", cta: "See the Media side", scene: "projector", tint: "bg-[#fe5100] text-[#0f1111]", links: mediaLinks },
 ];
-
-const resourceItems = [
-  { name: "Case Studies", href: "/case-studies", icon: PresentationChart, accent: "#fe5100" },
-  { name: "Blog", href: "/blog", icon: BookOpenText, accent: "#7a3fc7" },
-  { name: "Academy", href: "/academy", icon: GraduationCap, accent: "#0e9384" },
-];
-
-const navLinks = [
+const plain: SiteLink[] = [
+  { label: "Products", href: "/solutions" },
+  { label: "Work", href: "/case-studies" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Company", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
 ];
 
 export function Navbar() {
-  const [openMenu, setOpenMenu] = useState<"services" | null>(null);
-  // Delay the close so the cursor can cross the gap between the trigger and the
-  // viewport-centered mega panel without the menu snapping shut.
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const openServices = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setOpenMenu("services");
-  };
-  const scheduleClose = () => {
-    closeTimer.current = setTimeout(() => setOpenMenu(null), 150);
-  };
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileSection, setMobileSection] = useState<
-    "products" | "services" | "resources" | null
-  >("services");
-
-  // Overlay mode: transparent header over the homepage light hero; solidifies
-  // to the festive cream bar after a little scroll, and on every other page.
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  // Close the services menu after navigating (it can be opened by click now).
-  const [menuPath, setMenuPath] = useState(pathname);
-  if (menuPath !== pathname) {
-    setMenuPath(pathname);
-    setOpenMenu(null);
-  }
-  const light = pathname === "/" && !scrolled && !mobileOpen;
-  const linkBase = "flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold transition-colors";
-  // Warm festive hover: marigold-tinted pill, orange text. Hero is light, so
-  // nav content stays dark even in the transparent overlay.
-  const linkTone = "text-foreground/80 hover:bg-[var(--desi-orange)]/10 hover:text-[var(--desi-orange)]";
+  const [open, setOpen] = useState<string | null>(null);
+  const [mobile, setMobile] = useState(false);
+  const [seen, setSeen] = useState(pathname);
+  if (seen !== pathname) { setSeen(pathname); setOpen(null); setMobile(false); }
 
-  const mobileRow = (item: { name: string; icon: Icon; accent: string; href: string }) => (
-    <Link
-      key={item.name}
-      href={item.href}
-      onClick={() => setMobileOpen(false)}
-      className="group flex items-center gap-3 rounded-xl p-2 active:bg-[var(--desi-orange)]/10"
-    >
-      <span
-        className="relative grid size-8 shrink-0 place-items-center rounded-lg bg-[var(--a)]/15 text-[var(--a)]"
-        style={{ "--a": item.accent } as CSSProperties}
-      >
-        <item.icon className="size-5" weight="regular" />
-        <item.icon className="absolute left-1/2 top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-active:opacity-100" weight="fill" />
-      </span>
-      <span className="truncate text-sm font-semibold">{item.name}</span>
-    </Link>
-  );
+  // A short delay lets the pointer cross the gap between a menu word and its panel.
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const show = (k: string) => { if (timer.current) clearTimeout(timer.current); setOpen(k); };
+  const hide = () => { timer.current = setTimeout(() => setOpen(null), 140); };
+
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(null); setMobile(false); } };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, []);
+  useEffect(() => { document.body.style.overflow = mobile ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [mobile]);
+
+  // Over the homepage hero the bar is clear until you scroll, as it always was.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => { const f = () => setScrolled(window.scrollY > 24); f(); window.addEventListener("scroll", f, { passive: true }); return () => window.removeEventListener("scroll", f); }, []);
+  const clear = pathname === "/" && !scrolled && !mobile && !open;
+
+  const link = "rounded-md px-3 py-2 text-[15px] font-semibold hover:bg-[#0f1111]/[0.07]";
+  const active = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-colors duration-300",
-        light
-          ? "border-transparent bg-transparent"
-          : "border-border bg-[#fbf4e6]/95 backdrop-blur-sm supports-[backdrop-filter]:bg-[#fbf4e6]/80",
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link href="/" aria-label="Rajmudra home" className="flex items-center">
-          <Image
-            src="/brand/rajmudra/horizontal-full-color.svg"
-            alt="Rajmudra"
-            width={175}
-            height={32}
-            loading="eager"
-            priority
-            className="h-8 w-auto"
-          />
-        </Link>
-
-        {/* desktop nav */}
-        <nav className="hidden items-center gap-0.5 md:flex">
-          {/* Services */}
-          <div
-            className="relative"
-            onMouseEnter={openServices}
-            onMouseLeave={scheduleClose}
-          >
-            <button
-              className={cn(linkBase, linkTone, openMenu === "services" && "bg-[var(--desi-orange)]/10 text-[var(--desi-orange)]")}
-              aria-expanded={openMenu === "services"}
-              aria-controls="nav-services-menu"
-              onClick={() => setOpenMenu((m) => (m === "services" ? null : "services"))}
-            >
-              What We Offer
-              <ChevronDown
-                className={cn(
-                  "size-4 transition-transform",
-                  openMenu === "services" && "rotate-180",
-                )}
-              />
-            </button>
-            {/* Always in the HTML, hidden until opened: crawlers don't hover, so
-                a panel that only mounted on hover hid every service and product
-                link from search engines. */}
-            <div
-              id="nav-services-menu"
-              className={cn(
-                "fixed left-1/2 top-16 w-[min(1060px,92vw)] -translate-x-1/2 pt-3",
-                openMenu !== "services" && "hidden",
-              )}
-              onMouseEnter={openServices}
-              onMouseLeave={scheduleClose}
-            >
-                <div className="overflow-hidden rounded-[22px] border-2 border-[var(--desi-orange)]/25 bg-[var(--desi-cream)] shadow-[var(--shadow-festive)]">
-                  <div className="grid grid-cols-[1.55fr_0.85fr]">
-                  {/* left: headline + two service columns */}
-                  <div className="p-6">
-                    <h3 className="font-display text-xl font-extrabold tracking-tight text-foreground">
-                      Quality over quantity, always
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      End-to-end tech and marketing, built in Nagpur.
-                    </p>
-                    <div className="mt-5 grid grid-cols-2 gap-x-8 gap-y-1">
-                      {serviceGroups.map((g) => (
-                        <div key={g.title}>
-                          <p className="mb-2 flex items-center gap-2 text-sm font-bold text-foreground">
-                            <g.icon className="size-4" weight="fill" />
-                            {g.title}
-                          </p>
-                          {g.items.map((s) => (
-                            <Link
-                              key={s.name}
-                              href={s.href}
-                              className="group relative flex items-start gap-3 overflow-hidden rounded-xl p-2"
-                            >
-                              <span
-                                aria-hidden
-                                className="absolute inset-0 origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100"
-                                style={{ backgroundColor: `${s.accent}1f` }}
-                              />
-                              <span
-                                className="relative z-10 mt-0.5 grid size-9 shrink-0 place-items-center rounded-lg bg-[var(--a)]/15 text-[var(--a)]"
-                                style={{ "--a": s.accent } as CSSProperties}
-                              >
-                                <s.icon className="size-5" weight="regular" />
-                                <s.icon className="absolute left-1/2 top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity group-hover:opacity-100" weight="fill" />
-                              </span>
-                              <span className="relative z-10 min-w-0">
-                                <span className="block text-sm font-semibold text-foreground">{s.name}</span>
-                                <span className="block truncate text-xs text-muted-foreground">{s.desc}</span>
-                              </span>
-                            </Link>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* right: indigo rail with the SaaS products */}
-                  <div
-                    className="relative overflow-hidden bg-[var(--desi-indigo)] p-6 text-white"
-                  >
-                    <p className="relative text-sm font-bold text-white">Software as a Service</p>
-                    <div className="relative mt-3 space-y-1">
-                      {navProducts.map((p) => (
-                        <Link
-                          key={p.name}
-                          href={p.href}
-                          className="block rounded-lg px-2 py-1.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-                        >
-                          {p.name}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* footer strip */}
-                  <div className="col-span-2 flex flex-wrap items-center gap-x-8 gap-y-2 border-t-2 border-[var(--desi-orange)]/15 bg-[var(--desi-cream)] px-6 py-3">
-                    {navLinks.map((l) => (
-                      <Link
-                        key={l.href}
-                        href={l.href}
-                        className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-[var(--desi-orange)] hover:underline"
-                      >
-                        {l.label}
-                      </Link>
-                    ))}
-                    <Link
-                      href={site.demoUrl}
-                      className="text-xs font-semibold text-muted-foreground underline-offset-4 transition-colors hover:text-[var(--desi-orange)] hover:underline"
-                    >
-                      Book A Meeting
+      <header className={cn("sticky top-0 z-50 border-b-[3px] transition-colors duration-200", clear ? "border-transparent bg-transparent" : "border-[#0f1111] bg-[#fbf4e6]")}>
+        <div className="mx-auto flex h-[68px] max-w-6xl items-center justify-between gap-4 px-6">
+          <Link href="/" aria-label="Rajmudra home">
+            <Image src="/brand/rajmudra/horizontal-full-color.svg" alt="Rajmudra" width={175} height={32} priority className="h-8 w-auto" />
+          </Link>
+          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+            {panels.map((p) => (
+              <div key={p.key} onMouseEnter={() => show(p.key)} onMouseLeave={hide}>
+                <button type="button" aria-expanded={open === p.key} aria-controls={`menu-${p.key}`} onClick={() => setOpen(open === p.key ? null : p.key)}
+                  className={cn(link, "flex items-center gap-1", (open === p.key || active(p.href)) && "bg-[#0f1111]/[0.07]")}>
+                  {p.label}<ChevronDown className={cn("size-4 transition-transform", open === p.key && "rotate-180")} aria-hidden />
+                </button>
+                <div id={`menu-${p.key}`} className={cn("absolute inset-x-0 top-full px-6 pt-3", open !== p.key && "hidden")}>
+                  <div className="mx-auto grid max-w-6xl grid-cols-[0.75fr_1.6fr] overflow-hidden rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7]">
+                    <Link href={p.href} className={cn("group flex flex-col justify-between border-r-[3px] border-[#0f1111] p-6", p.tint)}>
+                      <SceneArt scene={p.scene} className="h-32 w-auto self-start" />
+                      <span className="mt-5 block"><span className="k-h3 k-h2 !text-2xl">{p.title}</span><span className="mt-1.5 block text-sm">{p.line}</span>
+                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold">{p.cta}<ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden /></span></span>
                     </Link>
-                  </div>
+                    <ul className="grid grid-cols-2 gap-1 p-5">
+                      {p.links.map((l) => (
+                        <li key={l.href}><Link href={l.href} className="block h-full rounded-lg p-3.5 hover:bg-[#fbf4e6]"><span className="block font-bold">{l.label}</span><span className="text-sm text-muted-foreground">{l.note}</span></Link></li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
-            </div>
+              </div>
+            ))}
+            {plain.map((l) => <Link key={l.href} href={l.href} className={cn(link, active(l.href) && "bg-[#0f1111]/[0.07]")}>{l.label}</Link>)}
+          </nav>
+          <div className="flex items-center gap-2">
+            <Link href="/contact" className="btn hidden rounded-lg bg-[#0f1111] px-5 py-2.5 text-[15px] font-semibold text-[#fffdf7] sm:inline-block">Start a project</Link>
+            <button type="button" className="grid size-11 place-items-center rounded-lg border-2 border-[#0f1111] lg:hidden" aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? "Close menu" : "Open menu"} onClick={() => setMobile((v) => !v)}>
+              {mobile ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
           </div>
-
-          <Link
-            href="/case-studies"
-            className={cn(linkBase, linkTone)}
-          >
-            Portfolio
-          </Link>
-
-          {navLinks.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={cn(linkBase, linkTone)}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href={site.demoUrl}
-            className="btn btn-primary hidden rounded-full px-5 py-2 text-sm font-bold text-brand-foreground shadow-[var(--shadow-brand)] ring-1 ring-inset ring-[var(--desi-marigold)]/50 md:inline-block"
-          >
-            Book A Meeting
-          </Link>
-          <button
-            className="grid size-10 place-items-center rounded-lg text-foreground hover:bg-[var(--desi-orange)]/10 md:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
         </div>
-      </div>
-
       </header>
 
-      {/* mobile menu, full-screen festive sheet with collapsible sections */}
-      {mobileOpen && (
-        <div className="desi-ground fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto px-6 pb-10 pt-2 md:hidden">
-          {/* Services */}
-          <button
-            className="flex w-full items-center justify-between border-b-2 border-[var(--desi-orange)]/15 py-4 text-base font-bold"
-            onClick={() =>
-              setMobileSection((s) => (s === "services" ? null : "services"))
-            }
-          >
-            What We Offer
-            <ChevronDown
-              className={cn(
-                "size-5 transition-transform",
-                mobileSection === "services" && "rotate-180",
-              )}
-            />
-          </button>
-          {mobileSection === "services" && (
-            <div className="py-2">
-              {serviceGroups.map((g) => (
-                <div key={g.title} className="pb-2">
-                  <p className="px-2 pb-1 text-xs font-bold uppercase tracking-wide text-[var(--desi-orange)]">
-                    {g.title}
-                  </p>
-                  {g.items.map(mobileRow)}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Products */}
-          <button
-            className="flex w-full items-center justify-between border-b-2 border-[var(--desi-orange)]/15 py-4 text-base font-bold"
-            onClick={() =>
-              setMobileSection((s) => (s === "products" ? null : "products"))
-            }
-          >
-            What We Built
-            <ChevronDown
-              className={cn(
-                "size-5 transition-transform",
-                mobileSection === "products" && "rotate-180",
-              )}
-            />
-          </button>
-          {mobileSection === "products" && (
-            <div className="py-2">{navProducts.map(mobileRow)}</div>
-          )}
-
-          {/* Resources */}
-          <button
-            className="flex w-full items-center justify-between border-b-2 border-[var(--desi-orange)]/15 py-4 text-base font-bold"
-            onClick={() =>
-              setMobileSection((s) => (s === "resources" ? null : "resources"))
-            }
-          >
-            Resources
-            <ChevronDown
-              className={cn(
-                "size-5 transition-transform",
-                mobileSection === "resources" && "rotate-180",
-              )}
-            />
-          </button>
-          {mobileSection === "resources" && (
-            <div className="py-2">{resourceItems.map(mobileRow)}
-            </div>
-          )}
-
-          {navLinks.length > 0 &&
-            navLinks.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="block border-b-2 border-[var(--desi-orange)]/15 py-4 text-base font-bold active:text-[var(--desi-orange)]"
-                onClick={() => setMobileOpen(false)}
-              >
-                {l.label}
-              </Link>
-            ))}
-
-          <Link
-            href={site.demoUrl}
-            className="btn btn-primary mt-6 block rounded-full px-4 py-3 text-center text-sm font-bold text-brand-foreground shadow-[var(--shadow-brand)]"
-            onClick={() => setMobileOpen(false)}
-          >
-            Book A Meeting
-          </Link>
-
-        </div>
-      )}
+      <div id="mobile-menu" className={cn("fixed inset-x-0 bottom-0 top-[71px] z-40 overflow-y-auto bg-[#fbf4e6] px-6 pb-12 lg:hidden", !mobile && "hidden")}>
+        {panels.map((p) => (
+          <details key={p.key} className="border-b-2 border-[#0f1111]/15">
+            <summary className="flex cursor-pointer list-none items-center justify-between py-5 text-xl font-bold [&::-webkit-details-marker]:hidden">{p.label}<ChevronDown className="size-5" aria-hidden /></summary>
+            <ul className="pb-5">
+              <li><Link href={p.href} className="block py-2.5 font-bold text-brand-text">{p.cta}</Link></li>
+              {p.links.map((l) => <li key={l.href}><Link href={l.href} className="block py-2.5">{l.label}</Link></li>)}
+            </ul>
+          </details>
+        ))}
+        <details className="border-b-2 border-[#0f1111]/15">
+          <summary className="flex cursor-pointer list-none items-center justify-between py-5 text-xl font-bold [&::-webkit-details-marker]:hidden">Products<ChevronDown className="size-5" aria-hidden /></summary>
+          <ul className="pb-5">{productLinks.map((l) => <li key={l.href}><Link href={l.href} className="block py-2.5">{l.label}</Link></li>)}</ul>
+        </details>
+        {[...plain.slice(1), { label: "Contact", href: "/contact" }].map((l) => <Link key={l.href} href={l.href} className="block border-b-2 border-[#0f1111]/15 py-5 text-xl font-bold">{l.label}</Link>)}
+        <Link href="/contact" className="btn mt-7 block rounded-lg bg-[#fe5100] px-6 py-4 text-center font-semibold text-[#0f1111]">Start a project</Link>
+      </div>
     </>
   );
 }

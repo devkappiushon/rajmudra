@@ -7,7 +7,7 @@ import { BlogListing } from "@/components/blog/blog-listing";
 
 const TITLE = "Digital Marketing, SEO and AI Search Blog";
 const DESC =
-  "Practical guides on digital marketing, SEO, AI search and building without platform lock-in, written by the Rajmudra team for growing businesses.";
+  "Practical guides on AI for business, SEO, AI search, websites and marketing, written by the team at Rajmudra that builds and runs these systems every day.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -31,11 +31,10 @@ export default async function BlogPage() {
           { name: "Blog", path: "/blog" },
         ])}
       />
-      <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand-text">Resources</p>
-        <h1 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">The Rajmudra blog</h1>
+      <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
+        <h1 className="k-h1 k-h1-sm">Notes from the workshop</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Guides on digital marketing, SEO, AI search and building on systems you own.
+          Guides on AI for business, search, websites and marketing, from the people who build them.
         </p>
 
         {posts.length === 0 ? (

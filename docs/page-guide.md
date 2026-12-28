@@ -43,6 +43,7 @@ Readers: founders and operations heads at startups and mid-size firms, heads of 
 ## Look
 - Build with the kit only. Pages are a content file, `lib/pages/<slug>.tsx`, exporting `const page: PageContent`, and a short route: `export const metadata = pageMetadata(page); export default function Page() { return <KitPage page={page} />; }`.
 - Vary the order and type of blocks so pages don't look cloned. 6 to 10 blocks. `steps` only for a real sequence. One `split` with `dark` at most. End with `form` or `cta`.
+- Infrastructure pictures show computers, servers, chips and databases (scenes `server`, `chip`, `computer`, `database`, `laptop`). No power lines, factories, dams or water tanks, and no such comparisons in the words.
 - Pictures: a `scene` label for ideas, a real screenshot for real things. The scene must suit the subject. Name on the label: 1 to 3 words. Never use picsum, stock photos or old collage images.
 - Need a new drawing? Use `custom` with a small SVG in the same style: flat brand colours, 4px ink outline, no gradients or shadows. Don't edit files in `components/kit`; report what you need.
 - Colours: ink #0f1111, cream #fbf4e6, orange #fe5100, marigold #ffb703, teal #0b7a6e, magenta #c90c69, indigo #231a5b.

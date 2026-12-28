@@ -19,35 +19,21 @@ const siteUrl = "https://rajmudramedia.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Rajmudra, Build on systems you control forever",
-    template: "%s, Rajmudra",
-  },
+  title: { default: "Rajmudra: AI-First Digital Infrastructure and Multimedia Agency", template: "%s, Rajmudra" },
   description:
-    "Rajmudra helps creators, consultants and growing businesses run bookings, payments, events and communities on systems they own, with no platform commissions.",
-  keywords: [
-    "Rajmudra",
-    "self-hosted business tools",
-    "bookings",
-    "payments",
-    "events",
-    "communities",
-    "own your infrastructure",
-  ],
+    "Rajmudra builds AI agents, software and websites that run your business, with a multimedia agency for video, branding and ads. Based in Nagpur, India.",
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Rajmudra Media",
-    title: "Rajmudra, Build on systems you control forever",
-    description:
-      "One connected ecosystem for bookings, payments, events, and communities, built for ownership, not dependency.",
+    siteName: "Rajmudra",
+    title: "Rajmudra: AI-First Digital Infrastructure and Multimedia Agency",
+    description: "Rajmudra builds AI agents, software and websites that run your business, with a multimedia agency for video, branding and ads. Based in Nagpur, India.",
     images: [SITE_CARD],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rajmudra, Build on systems you control forever",
-    description:
-      "One connected ecosystem for bookings, payments, events, and communities, built for ownership.",
+    title: "Rajmudra: AI-First Digital Infrastructure and Multimedia Agency",
+    description: "Rajmudra builds AI agents, software and websites that run your business, with a multimedia agency for video, branding and ads. Based in Nagpur, India.",
     images: [SITE_CARD],
   },
   // No site-wide canonical: a page that inherited one would tell Google it's a

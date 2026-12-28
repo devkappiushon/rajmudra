@@ -1,80 +1,40 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Mail } from "lucide-react";
-import { JsonLd } from "@/components/json-ld";
-import { Reveal } from "@/components/reveal";
-import { FaqAccordion } from "@/components/case-studies/faq-accordion";
-import { AcademyPageHeader } from "@/components/academy/page-header";
+import { KitPage, pageMetadata } from "@/components/kit/page";
+import type { PageContent } from "@/components/kit/types";
 import { academyFaqs } from "@/lib/academy";
-import { breadcrumbLd, faqLd, organizationLd, webPageLd } from "@/lib/jsonld";
-import { social } from "@/lib/metadata";
-import { site } from "@/lib/site";
 
-const TITLE = "Academy FAQ: Fees, Format and Enrollment | Rajmudra Academy";
-const DESC =
-  "Answers about Rajmudra Digital Marketing Academy: who it's for, enrollment status, fees, format, projects, certificates, Google, Meta, HubSpot and LinkedIn certifications, internships and how your details are used.";
-
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESC,
-  alternates: { canonical: "/academy/faq" },
-  ...social({ path: "/academy/faq", title: TITLE, description: DESC }),
-};
-
-const TRAIL = [
-  { name: "Academy", path: "/academy" },
-  { name: "FAQ", path: "/academy/faq" },
-];
-
-// FAQPage mirrors the visible list exactly (both read academyFaqs).
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    organizationLd(),
-    webPageLd({ name: "Rajmudra Academy FAQ", path: "/academy/faq", description: DESC }),
-    breadcrumbLd([{ name: "Home", path: "/" }, ...TRAIL]),
-    faqLd(academyFaqs),
+const page: PageContent = {
+  path: "/academy/faq",
+  name: "FAQ",
+  parent: { name: "Academy", path: "/academy" },
+  updated: "2026-12-28",
+  meta: {
+    title: "Rajmudra Academy FAQ: Fees, Dates and Certificates",
+    description: "Answers about Rajmudra Academy, which opens on 1 March 2027: fees, online classes, certificates, internships, jobs and what happens to your details.",
+  },
+  hero: {
+    title: "Fees, dates, certificates and the job question",
+    lead: "Short answers to what students and parents ask us. If yours is missing, email us and a person will reply.",
+    primary: { label: "Register interest", href: "/academy#register" },
+    secondary: { label: "Email a question", href: "mailto:namaskar@rajmudramedia.com" },
+    pic: { scene: "postbox", name: "Questions", ground: "sky", right: "1 March" },
+  },
+  sections: [
+    { kind: "faq", title: "Academy questions", items: academyFaqs },
+    {
+      kind: "links",
+      title: "Read next",
+      items: [
+        { label: "Compare the programs", href: "/academy/programs", note: "Level, length and weekly hours" },
+        { label: "Sample projects", href: "/academy/projects", note: "Six briefs you can try now" },
+        { label: "How we teach", href: "/academy/about", note: "And what we won't promise" },
+        { label: "Careers", href: "/careers", note: "Open roles at Rajmudra" },
+      ],
+    },
   ],
 };
 
-export default function AcademyFaqPage() {
-  return (
-    <>
-      <JsonLd data={jsonLd} />
-      <AcademyPageHeader
-        trail={TRAIL}
-        eyebrow="FAQ"
-        title="Questions, answered straight."
-        intro={<p>Enrollment, fees, format, projects, certificates, internships and what happens to your details. If yours isn&apos;t here, email us.</p>}
-      />
+export const metadata = pageMetadata(page);
 
-      <section className="mx-auto max-w-3xl px-6 py-16 md:py-20">
-        <h2 className="sr-only">Frequently asked questions</h2>
-        <FaqAccordion items={academyFaqs} />
-
-        <Reveal className="mt-14 rounded-lg border border-border bg-card p-6 md:p-8">
-          <p className="font-heading text-lg font-extrabold tracking-tight">Still have a question?</p>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Write to us and a person replies, usually within one business day.
-          </p>
-          <div className="mt-5 flex flex-col gap-3 [&>*]:w-full [&>*]:justify-center sm:flex-row sm:flex-wrap sm:[&>*]:w-auto">
-            <a
-              href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Rajmudra Academy question")}`}
-              className="btn btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
-            >
-              <Mail aria-hidden className="size-4" />
-              {site.contact.email}
-            </a>
-            <Link
-              href="/academy#register"
-              className="group btn btn-outline inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold"
-            >
-              Register interest
-              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </div>
-        </Reveal>
-      </section>
-    </>
-  );
+export default function Page() {
+  return <KitPage page={page} />;
 }

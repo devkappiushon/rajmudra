@@ -8,13 +8,13 @@ import { programPath, programs } from "@/lib/academy";
 // Real "last changed" dates instead of new Date() on every crawl, which tells
 // crawlers everything changed every time and weakens the freshness signal.
 // Bump the matching constant when a group of pages is meaningfully edited.
-const SITE_UPDATED = "2026-10-07"; // home, services, company pages
-const CASE_STUDIES_UPDATED = "2026-10-07";
-const PRODUCTS_UPDATED = "2026-10-11";
-const CAREERS_UPDATED = "2026-10-22";
-const ACADEMY_UPDATED = "2026-10-10";
+const SITE_UPDATED = "2026-12-28"; // home, services, company pages
+const CASE_STUDIES_UPDATED = "2026-12-28";
+const PRODUCTS_UPDATED = "2026-12-28";
+const CAREERS_UPDATED = "2026-12-28";
+const ACADEMY_UPDATED = "2026-12-28";
 const LEGAL_UPDATED = "2026-06-01";
-const PAGES_UPDATED = "2026-10-12"; // newsletter, partners, write-for-us, sitemap, disclaimer, company
+const PAGES_UPDATED = "2026-12-28"; // newsletter, partners, write-for-us, sitemap, disclaimer, company
 
 type Entry = MetadataRoute.Sitemap[number];
 type Freq = Entry["changeFrequency"];
@@ -31,6 +31,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const latestPost = posts[0]?.date || SITE_UPDATED;
 
   const services = [
+    "/infrastructure",
+    "/multimedia-agency",
+    "/ai-automation-agency-in-nagpur",
+    "/custom-software-ai-apps",
+    "/video-production-company-in-nagpur",
+    "/branding-agency-in-nagpur",
+    "/animation-company-in-nagpur",
     "/digital-marketing-company-in-nagpur",
     "/seo-company-in-nagpur",
     "/web-development-company-in-nagpur",
@@ -49,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/about", SITE_UPDATED, 0.7, "monthly"),
     entry("/contact", SITE_UPDATED, 0.6, "yearly"),
     entry("/book-a-demo", SITE_UPDATED, 0.6, "monthly"),
-    entry("/30-days-30-websites", SITE_UPDATED, 0.7, "weekly"),
+    entry("/28-days-28-websites", SITE_UPDATED, 0.7, "weekly"),
     entry("/newsletter", PAGES_UPDATED, 0.5, "monthly"),
     entry("/partners", PAGES_UPDATED, 0.4, "monthly"),
     entry("/write-for-us", PAGES_UPDATED, 0.4, "monthly"),

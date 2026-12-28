@@ -1,69 +1,45 @@
 import type { Metadata } from "next";
-import { social } from "@/lib/metadata";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
-import { JobDetail } from "@/components/careers/role-detail";
-import { JobFaq } from "@/components/careers/faq";
-import { ApplyForm } from "@/components/careers/apply-form";
-import { breadcrumbLd, faqLd, organizationLd } from "@/lib/jsonld";
-import { getJob, getJobSlugs, jobs } from "@/lib/jobs";
+import { KitPage, pageMetadata } from "@/components/kit/page";
+import { getJob, getJobSlugs, type Job } from "@/lib/jobs";
+import { orgRef } from "@/lib/jsonld";
+import { jobPage } from "@/lib/pages/job";
 import { site } from "@/lib/site";
 
-// Every role detail page is a static path; the list is short and rarely changes.
+type Props = { params: Promise<{ slug: string }> };
+
 export function generateStaticParams() {
   return getJobSlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const job = getJob(slug);
-  if (!job) return { title: "Role not found, Rajmudra" };
-
-  const title = `${job.title} in ${job.location}, Rajmudra Careers`;
-  const description = `${job.summary} ${job.compensation[0]}. ${job.experience}. Apply online.`;
-
-  return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: `/careers/${job.slug}` },
-    ...social({ path: `/careers/${job.slug}`, title, description, type: "article" }),
-  };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const job = getJob((await params).slug);
+  return job ? pageMetadata(jobPage(job)) : { title: "Role not found" };
 }
 
-// JobPosting so the role can surface in Google for Jobs, plus a FAQPage that
-// mirrors the visible questions exactly (both read from lib/jobs.ts).
-function jobPostingLd(job: (typeof jobs)[number]) {
+// Lets the role show in Google for Jobs. No jobLocationType: Google accepts it
+// only for fully remote roles, and ours are on-site or hybrid.
+function jobPostingLd(job: Job) {
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: job.title,
-    description: `${job.summary}\n\n${job.intro}`,
+    description: [job.summary, job.intro, ...job.responsibilities, ...job.requirements, ...job.compensation].map((p) => `<p>${p}</p>`).join(""),
     datePosted: job.postedAt,
     employmentType: job.employmentTypeSchema,
-    hiringOrganization: {
-      "@type": "Organization",
-      name: "Rajmudra Media",
-      sameAs: site.url,
-    },
-    jobLocationType: job.locationType,
-    applicantLocationRequirements: {
-      "@type": "Country",
-      name: "IN",
-    },
+    hiringOrganization: { ...orgRef(), "@type": "Organization", name: site.name, sameAs: site.url },
     jobLocation: {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
+        streetAddress: site.contact.streetAddress,
         addressLocality: site.contact.city,
         addressRegion: site.contact.addressRegion,
+        postalCode: site.contact.postalCode,
         addressCountry: "IN",
       },
     },
-    industry: "Internet Marketing",
     occupationalCategory: job.occupationalCategory,
     experienceRequirements: job.experience,
     totalJobOpenings: 1,
@@ -72,64 +48,13 @@ function jobPostingLd(job: (typeof jobs)[number]) {
   };
 }
 
-export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
-  const job = getJob(slug);
+export default async function JobPage({ params }: Props) {
+  const job = getJob((await params).slug);
   if (!job) notFound();
-
   return (
-    <div className="overflow-x-clip">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@graph": [
-            organizationLd(),
-            breadcrumbLd([
-              { name: "Home", path: "/" },
-              { name: "Careers", path: "/careers" },
-              { name: job.title, path: `/careers/${job.slug}` },
-            ]),
-            jobPostingLd(job),
-            faqLd(job.faqs),
-          ],
-        }}
-      />
-
-      <JobDetail job={job} />
-      <JobFaq job={job} />
-
-      {/* Apply */}
-      <section id="apply" className="border-t border-border/60 bg-secondary/40">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 md:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">
-              Apply now
-            </p>
-            <h2 className="mt-5 font-black tracking-tight">
-              Send us your details for the {job.title} role.
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              Two minutes, no account needed. We read every application and reply
-              to everyone. Add a link to your CV, portfolio or LinkedIn if you
-              have one, otherwise just tell us why you&apos;re a good fit for this
-              role.
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Prefer email?{" "}
-              <a
-                href={`mailto:${site.contact.email}?subject=${encodeURIComponent(
-                  `Application: ${job.title}`,
-                )}`}
-                className="font-semibold text-brand-text hover:underline"
-              >
-                Send your CV to {site.contact.email}
-              </a>
-            </p>
-          </div>
-
-          <ApplyForm job={job} />
-        </div>
-      </section>
-    </div>
+    <>
+      <JsonLd data={jobPostingLd(job)} />
+      <KitPage page={jobPage(job)} />
+    </>
   );
 }

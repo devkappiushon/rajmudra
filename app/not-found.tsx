@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import NotFoundPage from "@/components/not-found";
 
 export const metadata: Metadata = {
-  title: "404, Page Not Found",
+  title: "Page not found",
   description:
-    "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
+    "This page doesn't exist or has moved.",
 };
 
 export default function NotFound() {

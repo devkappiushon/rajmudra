@@ -6,8 +6,8 @@ export type Pic =
   | { scene: Scene; name: string; ground?: Ground; left?: string; right?: string }
   | { src: string; alt: string; width: number; height: number };
 
-/** One block of a page. Pages choose their own blocks and order. */
-export type Section =
+/** One block of a page. Pages choose their own blocks and order. `id` makes it linkable. */
+export type Section = { id?: string } & (
   /** The question the page answers, answered first in 40 to 60 plain words. Good for AI search. */
   | { kind: "answer"; q: string; a: string; points?: string[] }
   /** Bold solid tiles. Use for 3 to 6 things of equal weight. */
@@ -30,7 +30,8 @@ export type Section =
   /** The working enquiry form. It has id="contact", so link to "#contact". One per page. */
   | { kind: "form"; heading: string; blurb: string; services: string[]; source: string }
   /** Anything else, for a tool, a calculator or an existing form. */
-  | { kind: "custom"; node: ReactNode };
+  | { kind: "custom"; node: ReactNode }
+);
 
 export type PageContent = {
   path: string;

@@ -1,60 +1,46 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { SceneArt, type Ground, type Scene } from "@/components/kit/label";
+import type { Pic } from "@/components/kit/types";
 import type { CaseStudy } from "@/lib/case-studies";
+import { catalog } from "@/lib/pages/catalog";
+
+// Studies without a screenshot get a drawing: our own products, and client sites that are offline.
+const SCENES: Record<string, { scene: Scene; ground: Ground }> = {
+  "adetc-studios": { scene: "projector", ground: "magenta" },
+  "power-consilium": { scene: "server", ground: "marigold" },
+};
+const BG: Record<Ground, string> = { orange: "#fe5100", marigold: "#ffb703", teal: "#0b7a6e", magenta: "#c90c69", indigo: "#231a5b", cream: "#fbf4e6", sky: "#bfe0dc" };
+
+const drawing = (cs: CaseStudy) =>
+  SCENES[cs.slug] ?? catalog.find((p) => p.name === cs.name) ?? { scene: "signboard" as Scene, ground: "marigold" as Ground };
+
+/** The picture for a study, for the kit's hero: the real site, or a label. */
+export function studyPicture(cs: CaseStudy): Pic {
+  if (cs.image) return { ...cs.image, alt: `The home page of the ${cs.name} website` };
+  const { scene, ground } = drawing(cs);
+  return { scene, ground, name: cs.name };
+}
 
 export function CaseStudyCard({ cs }: { cs: CaseStudy }) {
-  const imgSrc =
-    cs.image?.src ?? `https://picsum.photos/seed/${cs.slug}/900/600`;
-
+  const art = drawing(cs);
   return (
-    <Link
-      href={cs.href}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition duration-300 hover:border-black/20"
-    >
-      <div
-        className="absolute inset-0 bg-black/25 transition-colors duration-500 group-hover:bg-black/0"
-        aria-hidden="true"
-      />
-      <Image
-        src={imgSrc}
-        alt={cs.name}
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-        className="object-cover transition-opacity duration-500 group-hover:opacity-0"
-      />
-
-      <span
-        className="absolute bottom-3 left-3 rounded-full px-2 py-1 text-xs font-bold text-white backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0"
-        style={{ backgroundColor: cs.accent }}
-      >
-        {cs.name}
-      </span>
-
-      <div className="relative flex h-full flex-1 flex-col p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <span className="inline-flex w-fit rounded-full bg-secondary/70 px-2.5 py-1 text-[11px] font-semibold text-foreground">
-          {cs.category}
-        </span>
-        <p className="mt-3 text-sm font-semibold text-foreground/70">{cs.tagline}</p>
-        <h3 className="mt-2 text-xl font-extrabold tracking-tight" style={{ color: cs.accent }}>
-          {cs.name}
+    <Link href={cs.href} className="group flex h-full flex-col overflow-hidden rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] text-[#0f1111]">
+      <div className="relative aspect-[8/5] overflow-hidden border-b-[3px] border-[#0f1111]" style={{ backgroundColor: cs.image ? undefined : BG[art.ground] }}>
+        {cs.image ? (
+          <Image src={cs.image.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" className="object-cover object-top" />
+        ) : (
+          <SceneArt scene={art.scene} className="absolute inset-x-0 bottom-0 mx-auto h-[92%] w-auto" />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-sm text-[#0f1111]/70">{cs.category}</p>
+        <h3 className="k-h3 mt-1 flex items-start justify-between gap-3">
+          <span className="group-hover:underline group-hover:decoration-[#fe5100] group-hover:decoration-2 group-hover:underline-offset-4">{cs.name}</span>
+          <ArrowUpRight className="mt-1 size-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
         </h3>
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {cs.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-[11px] font-semibold text-muted-foreground"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <span className="mt-auto flex items-center gap-1.5 pt-6 text-sm font-bold text-foreground">
-          Read case study
-          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-        </span>
+        <p className="mt-2 text-[15px] leading-relaxed">{cs.tagline}</p>
       </div>
     </Link>
   );

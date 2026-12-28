@@ -7,10 +7,13 @@
 // instructor bios or invented prices. A program only says "enrolling" when a
 // cohort is genuinely open (see ProgramStatus).
 
+/** The Academy's opening day, confirmed by the founder on 28 December 2026. */
+export const ACADEMY_OPENS = "1 March 2027";
+
 export type ProgramStatus =
   /** A cohort is open and taking applications. */
   | "enrolling"
-  /** First cohort is being planned; students register interest. */
+  /** Opens with the Academy on ACADEMY_OPENS; students register interest. */
   | "interest"
   /** Later; students can ask to be told when it opens. */
   | "upcoming";
@@ -68,20 +71,20 @@ export const STATUS_META: Record<ProgramStatus, { label: string; cta: string; fo
     note: "Applications are open for the current cohort.",
   },
   interest: {
-    label: "First cohort in planning",
+    label: `Opens ${ACADEMY_OPENS}`,
     cta: "Register interest",
     formTitle: "Register your interest",
-    note: "Not open for enrollment yet. Register interest and we will email you the cohort dates, format and fees before anyone is asked to commit or pay.",
+    note: `The Academy opens on ${ACADEMY_OPENS}. Register interest and we will email you the class dates, format and fees before anyone is asked to commit or pay.`,
   },
   upcoming: {
     label: "Coming later",
     cta: "Notify me",
     formTitle: "Get notified when it opens",
-    note: "This program is planned for after the first launch. The curriculum below is a draft and may change.",
+    note: "This program comes after the Academy opens. The curriculum below is a draft and may change.",
   },
 };
 
-const DEFAULT_PRICING = "Fees will be announced with the first cohort. Registering interest is free and does not commit you to anything.";
+const DEFAULT_PRICING = "Fees will be announced before the Academy opens. Registering interest is free and does not commit you to anything.";
 const DEFAULT_FORMAT = "Online and cohort-based: short lessons, a weekly assignment, and written feedback on what you submit.";
 
 export const programs: Program[] = [
@@ -103,7 +106,7 @@ export const programs: Program[] = [
     skills: [
       "Keyword research and search intent",
       "Technical SEO auditing",
-      "On-page optimization",
+      "On-page optimisation",
       "Local SEO and Google Business Profile",
       "Content clusters and internal linking",
       "Reading Google Search Console data",
@@ -413,7 +416,7 @@ export const programs: Program[] = [
       "Learn how paid campaigns on Meta and Google are planned, tracked and improved, using sample data and campaign briefs before real money is involved.",
     description: [
       "Performance marketing is where marketing meets a budget. This program will cover how paid campaigns are structured, how conversions are tracked, and how to read results without fooling yourself.",
-      "It is planned for after the first launch. The curriculum below is a draft.",
+      "It comes after the Academy opens, and the curriculum below is a draft.",
     ],
     audience: [
       "Students interested in paid ads and campaign management.",
@@ -468,7 +471,7 @@ export const programs: Program[] = [
       "Learn to measure what marketing actually does for a business: analytics setup, funnels, experiments and the habits of data-led growth.",
     description: [
       "Every other program ends with measurement. This one makes it the main subject: setting up analytics properly, reading funnels, running fair experiments and turning numbers into decisions.",
-      "It is planned for after the first launch. The curriculum below is a draft.",
+      "It comes after the Academy opens, and the curriculum below is a draft.",
     ],
     audience: [
       "Students who like numbers and want to apply them to marketing.",
@@ -705,14 +708,14 @@ export const sampleProjects: SampleProject[] = [
   },
   {
     slug: "landing-page-plan",
-    title: "Design a landing-page optimization plan",
+    title: "Design a landing-page optimisation plan",
     label: "Landing-page plan",
     program: "content-social-media-marketing",
     setting: "A fictional coaching institute whose admissions page gets visits but few enquiries",
     brief:
       "Review the page as a visitor would, find where it loses people, and plan changes to the message, structure and form that you could test.",
     tasks: ["Review the page against the visitor's questions", "Rewrite the headline and key sections", "Simplify the enquiry form", "Plan an A/B test for the biggest change"],
-    deliverable: "An annotated optimization plan with rewritten copy",
+    deliverable: "An annotated optimisation plan with rewritten copy",
     skills: ["Conversion copy", "UX review", "Testing"],
   },
   {
@@ -749,12 +752,12 @@ export const academyFaqs: Faq[] = [
     a: "College students, fresh graduates and beginners who want to become digital marketers, especially in SEO, content, AI-assisted marketing and growth. No marketing background is needed for the launch programs.",
   },
   {
-    q: "Is the Academy open for enrollment now?",
-    a: "Not yet. We are planning the first cohort of the SEO, Content and Social Media, and AI for Digital Marketing programs. Register your interest and we will email you the dates, format and fees before anyone is asked to commit or pay.",
+    q: "When does the Rajmudra Academy open?",
+    a: `On ${ACADEMY_OPENS}. The first three programs are SEO, Content and Social Media, and AI for Digital Marketing. Register your interest and we will email you the class dates, format and fees before anyone is asked to commit or pay.`,
   },
   {
     q: "How much will the programs cost?",
-    a: "Fees have not been set yet. They will be announced with the first cohort. Registering interest is free and does not commit you to anything.",
+    a: "Fees have not been set yet. We will announce them before the Academy opens. Registering interest is free and does not commit you to anything.",
   },
   {
     q: "Do I need any experience?",
@@ -762,7 +765,7 @@ export const academyFaqs: Faq[] = [
   },
   {
     q: "Is it online or in person?",
-    a: "The first cohort is being planned as online so students can join from anywhere. Rajmudra is based in Nagpur; if we add in-person sessions, the program page will say so.",
+    a: "Online, so students can join from anywhere. The first batch will be taught that way. Rajmudra is based in Nagpur; if we add in-person sessions, the program page will say so.",
   },
   {
     q: "Will I work on real client projects?",
@@ -794,7 +797,7 @@ export const academyFaqs: Faq[] = [
   },
   {
     q: "What happens after I register interest?",
-    a: "You get a confirmation email. When cohort details are ready, we email you with the dates, format and fees. You decide then whether to join.",
+    a: "You get a confirmation email. When the class details are ready, we email you with the dates, format and fees. You decide then whether to join.",
   },
   {
     q: "How is my information used?",

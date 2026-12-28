@@ -11,20 +11,24 @@ import { site } from "@/lib/site";
 const card = (file: string, alt: string) => ({ url: `/og/${file}.png`, width: 1200, height: 630, alt });
 
 export const OG_CARDS = {
-  home: card("home", "Rajmudra: growth systems for brands that want to scale"),
-  about: card("about", "About Rajmudra: the team behind the work"),
-  blog: card("blog", "Rajmudra blog: notes on SEO, ads, web and growth"),
-  caseStudy: card("case-study", "Rajmudra case study: the brief, the build and the results"),
-  contact: card("contact", "Contact Rajmudra: tell us what you're building"),
-  legal: card("legal", "Rajmudra legal: policies, terms and the fine print"),
-  product: card("product", "Rajmudra products: software built for how Indian businesses run"),
-  services: card("services", "Rajmudra services: what we do, and how we do it"),
+  home: card("home", "Rajmudra: we build the digital infrastructure your business runs on"),
+  infrastructure: card("infrastructure", "Rajmudra Infrastructure: AI agents, software and websites"),
+  media: card("media", "Rajmudra Media: a multimedia agency in Nagpur"),
+  services: card("services", "Rajmudra services, planned, built and run by one team"),
+  product: card("product", "Rajmudra products: our own software, built and run here"),
+  caseStudy: card("case-study", "Rajmudra work you can open and check"),
+  about: card("about", "The people behind Rajmudra"),
+  contact: card("contact", "Contact Rajmudra: tell us what your team does by hand"),
+  blog: card("blog", "Notes from the Rajmudra workshop"),
+  legal: card("legal", "Rajmudra policies and company details"),
 };
 
 /** Default card for pages with no better match (and the root layout). */
 export const SITE_CARD = OG_CARDS.home;
 
-const SERVICE_PATHS = ["-company-in-nagpur", "/restaurant-marketing", "/solutions", "/pricing", "/seo-report"];
+const MEDIA_PATHS = ["/multimedia-agency", "/video-production", "/branding-agency", "/animation-company", "/social-media-marketing", "/digital-marketing-company", "/restaurant-marketing"];
+const INFRA_PATHS = ["/infrastructure", "/ai-automation", "/custom-software", "/web-app-development", "/web-development", "/website-design", "/shopify-development"];
+const SERVICE_PATHS = ["-company-in-nagpur", "/solutions", "/pricing", "/seo-report"];
 const PRODUCT_PATHS = ["/products/", "/coffee-and-toffee"];
 const CONTACT_PATHS = ["/contact", "/book-a-demo", "/partners", "/write-for-us"];
 const ABOUT_PATHS = ["/about", "/careers"];
@@ -36,6 +40,8 @@ export function cardFor(path: string) {
   if (p.startsWith("/legal/")) return OG_CARDS.legal;
   if (p === "/case-studies" || p.startsWith("/case-studies/")) return OG_CARDS.caseStudy;
   if (p === "/blog" || p.startsWith("/blog/")) return OG_CARDS.blog;
+  if (MEDIA_PATHS.some((x) => p.startsWith(x))) return OG_CARDS.media;
+  if (INFRA_PATHS.some((x) => p.startsWith(x))) return OG_CARDS.infrastructure;
   if (PRODUCT_PATHS.some((x) => p.startsWith(x))) return OG_CARDS.product;
   if (SERVICE_PATHS.some((x) => p.includes(x))) return OG_CARDS.services;
   if (starts(CONTACT_PATHS)) return OG_CARDS.contact;

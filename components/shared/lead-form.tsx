@@ -47,14 +47,14 @@ function validate(v: FormState["values"]): Partial<Record<FieldName, string>> {
 }
 
 const inputBase =
-  "w-full rounded-lg border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70";
+  "w-full min-w-0 rounded-lg border-2 bg-white px-3.5 py-3 text-base sm:text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/70";
 
 function fc(hasError: boolean) {
   return [
     inputBase,
     hasError
       ? "border-destructive focus:border-destructive focus:ring-2 focus:ring-destructive/20"
-      : "border-border focus:border-brand focus:ring-2 focus:ring-brand/20",
+      : "border-[#0f1111]/35 focus:border-[#0f1111] focus:ring-2 focus:ring-brand/20",
   ].join(" ");
 }
 
@@ -101,13 +101,13 @@ export function LeadForm(p: Props) {
 
   if (status === "success") {
     return (
-      <section id="contact" className="border-t border-border/60">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <Reveal className="rounded-3xl border border-border bg-card px-8 py-16 text-center">
+      <section id="contact" className="border-t-[3px] border-[#0f1111] bg-[#bfe0dc] text-[#0f1111]">
+        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+          <Reveal className="rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] px-8 py-16 text-center">
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-rating/10 text-rating">
               <CheckCircle2 className="size-8" />
             </span>
-            <RevealHeading as="h2" className="mt-6 text-3xl font-extrabold tracking-tight md:text-4xl">{p.successHeading}</RevealHeading>
+            <RevealHeading as="h2" className="k-h2 mt-6">{p.successHeading}</RevealHeading>
             <p className="mx-auto mt-4 max-w-md text-muted-foreground">{p.successBody}</p>
           </Reveal>
         </div>
@@ -130,13 +130,13 @@ export function LeadForm(p: Props) {
   );
 
   return (
-    <section id="contact" className="border-t border-border/60 bg-secondary/60">
-      <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-        <div className="grid gap-12 lg:grid-cols-2">
+    <section id="contact" className="border-t-[3px] border-[#0f1111] bg-[#bfe0dc] text-[#0f1111]">
+      <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
-            <RevealHeading as="h2" className="text-3xl font-extrabold tracking-tight md:text-4xl">{p.heading}</RevealHeading>
-            <p className="mt-4 max-w-md text-muted-foreground md:text-lg">{p.blurb}</p>
-            <div className="mt-8 space-y-3">
+            <RevealHeading as="h2" className="k-h2">{p.heading}</RevealHeading>
+            <p className="mt-4 max-w-md leading-relaxed md:text-lg">{p.blurb}</p>
+            <div className="mt-8 border-t-[3px] border-[#0f1111]">
               {p.infoRows.map((row) => {
                 const Icon =
                   row.k === "Email" ? Mail :
@@ -147,15 +147,15 @@ export function LeadForm(p: Props) {
                   row.k === "You own" ? ShieldCheck :
                   row.k === "Serving" ? Globe : undefined;
                 return (
-                  <div key={row.k} className="flex items-center gap-4 rounded-xl border border-border bg-card px-5 py-3.5 text-sm">
+                  <div key={row.k} className="flex items-center gap-4 border-b-2 border-[#0f1111]/20 py-3.5 text-[15px]">
                     {Icon && (
-                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand/10 text-brand">
+                      <span className="shrink-0">
                         <Icon className="size-4" strokeWidth={1.9} />
                       </span>
                     )}
                     <div className="flex min-w-0 flex-1 items-center justify-between gap-4">
                       <span className="font-semibold text-foreground">{row.k}</span>
-                      <span className="truncate text-right text-muted-foreground">{row.v}</span>
+                      <span className="text-right [overflow-wrap:anywhere]">{row.v}</span>
                     </div>
                   </div>
                 );
@@ -164,7 +164,7 @@ export function LeadForm(p: Props) {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <form onSubmit={submit} noValidate aria-busy={status === "submitting"} className="rounded-3xl border border-border bg-card p-7 md:p-9">
+            <form onSubmit={submit} noValidate aria-busy={status === "submitting"} className="rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] p-5 sm:p-7 md:p-9">
               <Honeypot {...hp.field} />
               <div className="grid gap-4 sm:grid-cols-2">
                 {text("name", "Name", "text", "Your full name", "name")}
@@ -200,7 +200,7 @@ export function LeadForm(p: Props) {
               </div>
               <button
                 type="submit" disabled={status === "submitting"}
-                className="group btn btn-primary mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-semibold text-brand-foreground disabled:opacity-60"
+                className="group btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#fe5100] px-6 py-4 font-semibold text-[#0f1111] disabled:opacity-60"
               >
                 {status === "submitting" ? (
                   <><Loader2 className="size-4 animate-spin" /> Sending…</>
