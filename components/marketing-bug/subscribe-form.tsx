@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { mb } from "@/lib/marketing-bug";
 
 export function MbSubscribeForm() {
   const [email, setEmail] = useState("");
@@ -26,8 +25,8 @@ export function MbSubscribeForm() {
 
   if (state === "ok") {
     return (
-      <p role="status" className="mb-subscribe-note">
-        Thanks, you&apos;re on the list. Tomorrow&apos;s issue lands in your inbox.
+      <p role="status" className="rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] p-6 text-lg font-semibold">
+        Thanks, you&apos;re on the list. Look for a welcome email from Rajmudra.
       </p>
     );
   }
@@ -35,29 +34,31 @@ export function MbSubscribeForm() {
   const busy = state === "loading";
 
   return (
-    <div id="mb-subscribe">
-      <form onSubmit={submit} aria-busy={busy} className="mb-subscribe">
+    <form onSubmit={submit} aria-busy={busy} className="rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] p-6">
+      <label htmlFor="mb-email" className="block font-semibold">Email address</label>
+      <div className="mt-2 flex flex-col gap-3 sm:flex-row">
         <input
+          id="mb-email"
           type="email"
           required
-          aria-label={mb.hero.formLabel}
           autoComplete="email"
           value={email}
           onChange={(e) => {
             setEmail(e.target.value);
             if (state === "error") setState("idle");
           }}
-          placeholder={mb.hero.formLabel}
+          placeholder="you@company.com"
+          className="min-w-0 flex-1 rounded-lg border-2 border-[#0f1111] bg-white px-4 py-3 text-base outline-none focus-visible:ring-4 focus-visible:ring-[#fe5100]/40"
         />
-        <button type="submit" disabled={busy} aria-busy={busy}>
-          {busy ? "Subscribing…" : mb.hero.formCta}
+        <button type="submit" disabled={busy} className="btn rounded-lg bg-[#0f1111] px-6 py-3 font-semibold text-[#fffdf7] disabled:opacity-60">
+          {busy ? "Subscribing…" : "Subscribe free"}
         </button>
-      </form>
+      </div>
       {state === "error" && (
-        <p role="alert" className="mb-subscribe-note" style={{ color: "#c92f21" }}>
+        <p role="alert" className="mt-3 text-sm font-semibold text-[#b3261e]">
           Couldn&apos;t subscribe you just now. Check the address and try again.
         </p>
       )}
-    </div>
+    </form>
   );
 }

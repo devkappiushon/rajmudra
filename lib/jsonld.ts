@@ -1,7 +1,7 @@
 // Typed JSON-LD builders (next-seo pattern, no dependency).
 // Native Metadata API in layout.tsx handles meta/OG/Twitter; this file
 // only produces structured data for rich results + AI-search crawlers.
-import { products, type Product } from "@/lib/products";
+import { catalog } from "@/lib/pages/catalog";
 import { site } from "@/lib/site";
 
 type Thing = Record<string, unknown>;
@@ -17,10 +17,13 @@ export function organizationLd(): Thing {
     "@type": "Organization",
     "@id": ORG_ID,
     name: site.name,
-    legalName: "Rajmudra Media",
+    legalName: "Rajmudra Media LLP",
+    alternateName: ["Rajmudra", "राजमुद्रा"],
+    founder: { "@type": "Person", name: "Shubham Datarkar", url: "https://shubhamdatarkar.com" },
+    knowsAbout: ["AI agents", "Business automation", "Custom software development", "Website development", "Multimedia production", "Brand identity", "SEO", "AI search"],
     url: site.url,
     description:
-      "Rajmudra builds self-hosted business tools for bookings, payments, events, and communities, own your systems, no SaaS rent or platform commissions.",
+      "Rajmudra is an AI-first digital infrastructure company and multimedia agency in Nagpur, India. It builds AI agents, custom software, websites and online stores, and makes video, branding, animation, social media and ads.",
     logo: `${site.url}/logo.webp`,
     contactPoint: {
       "@type": "ContactPoint",
@@ -28,7 +31,7 @@ export function organizationLd(): Thing {
       email: site.contact.email,
       telephone: site.contact.phone,
       areaServed: "IN",
-      availableLanguage: ["en", "hi"],
+      availableLanguage: ["en", "hi", "mr"],
     },
     address: {
       "@type": "PostalAddress",
@@ -52,14 +55,15 @@ export function websiteLd(): Thing {
   };
 }
 
-function productLd(p: Product): Thing {
+/** Our own products, for the homepage graph. */
+function productLd(p: (typeof catalog)[number]): Thing {
   return {
     "@type": "SoftwareApplication",
     name: p.name,
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
-    description: p.blurb ?? p.tagline,
-    ...(p.href !== "#" ? { url: p.href } : {}),
+    description: p.line,
+    url: `${site.url}${p.href}`,
     publisher: { "@id": ORG_ID },
   };
 }
@@ -68,7 +72,7 @@ function productLd(p: Product): Thing {
 export function homeLd(): Thing {
   return {
     "@context": "https://schema.org",
-    "@graph": [organizationLd(), websiteLd(), ...products.map(productLd)],
+    "@graph": [organizationLd(), websiteLd(), ...catalog.filter((p) => p.slug !== "marketing-bug").map(productLd)],
   };
 }
 

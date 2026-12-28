@@ -9,7 +9,7 @@ import { membersConfigured } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Log in",
-  description: "Log in to your Rajmudra account for free downloads, the Premium library and the member community.",
+  description: "Log in to your existing Rajmudra account.",
   alternates: { canonical: "/login" },
 };
 

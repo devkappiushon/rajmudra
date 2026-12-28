@@ -1,73 +1,41 @@
 import type { Metadata } from "next";
-import { social } from "@/lib/metadata";
 import { notFound } from "next/navigation";
-import { caseStudies, getCaseStudy } from "@/lib/case-studies";
-import { CaseStudyDetail } from "@/components/case-studies/case-study-detail";
+import { CaseStudyDetail, studyPage } from "@/components/case-studies/case-study-detail";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbLd, organizationLd } from "@/lib/jsonld";
+import { pageMetadata } from "@/components/kit/page";
+import { caseStudies, getCaseStudy } from "@/lib/case-studies";
+import { orgRef } from "@/lib/jsonld";
 import { site } from "@/lib/site";
+
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return caseStudies.map((cs) => ({ slug: cs.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
-  const { slug } = await params;
-  const cs = getCaseStudy(slug);
-  if (!cs) return {};
-  const title = `${cs.name}, Case Study by Rajmudra`;
-  const description = cs.metaDescription ?? cs.summary;
-  return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: cs.href },
-    ...social({ path: cs.href, title, description }),
-  };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const cs = getCaseStudy((await params).slug);
+  return cs ? pageMetadata(studyPage(cs)) : {};
 }
 
-export default async function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const cs = getCaseStudy(slug);
-  if (!cs) {
-    notFound();
-  }
-
-  const articleLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      organizationLd(),
-      {
-        "@type": "Article",
-        headline: `${cs.name}, Case Study`,
-        description: cs.summary,
-        articleSection: cs.category,
-        keywords: cs.tags.join(", "),
-        ...(cs.meta?.date ? { datePublished: cs.meta.date } : {}),
-        ...(cs.image ? { image: `${site.url}${cs.image.src}` } : {}),
-        mainEntityOfPage: `${site.url}${cs.href}`,
-        author: { "@id": `${site.url}/#organization` },
-        publisher: { "@id": `${site.url}/#organization` },
-      },
-    ],
-  };
-
+export default async function CaseStudyPage({ params }: Props) {
+  const cs = getCaseStudy((await params).slug);
+  if (!cs) notFound();
+  const url = `${site.url}${cs.href}`;
   return (
     <>
-      <JsonLd data={articleLd} />
       <JsonLd
-        data={breadcrumbLd([
-          { name: "Home", path: "/" },
-          { name: "Case Studies", path: "/case-studies" },
-          { name: cs.name, path: cs.href },
-        ])}
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: cs.content.hero.title,
+          description: cs.summary,
+          articleSection: cs.category,
+          ...(cs.image ? { image: `${site.url}${cs.image.src}` } : {}),
+          mainEntityOfPage: url,
+          author: orgRef(),
+          publisher: orgRef(),
+        }}
       />
       <CaseStudyDetail cs={cs} />
     </>

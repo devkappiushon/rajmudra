@@ -9,39 +9,31 @@ import { SmoothAnchor } from "@/components/smooth-anchor";
 import { SITE_CARD } from "@/lib/metadata";
 import "./globals.css";
 
+// Loaded with a <link>, not next/font (no Google download at build time) and not
+// a CSS @import (dropped in dev, slower in production). Google silently leaves a
+// family out when an axis range is wrong: Bricolage's optical size is 12..96.
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Anek+Devanagari:wght@700;800&family=Poppins:wght@400;500;600;700;800&display=swap";
+
 const siteUrl = "https://rajmudramedia.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Rajmudra, Build on systems you control forever",
-    template: "%s, Rajmudra",
-  },
+  title: { default: "Rajmudra: AI-First Digital Infrastructure and Multimedia Agency", template: "%s, Rajmudra" },
   description:
-    "Rajmudra helps creators, consultants and growing businesses run bookings, payments, events and communities on systems they own, with no platform commissions.",
-  keywords: [
-    "Rajmudra",
-    "self-hosted business tools",
-    "bookings",
-    "payments",
-    "events",
-    "communities",
-    "own your infrastructure",
-  ],
+    "Rajmudra builds AI agents, software and websites that run your business, with a multimedia agency for video, branding and ads. Based in Nagpur, India.",
   openGraph: {
     type: "website",
     url: siteUrl,
-    siteName: "Rajmudra Media",
-    title: "Rajmudra, Build on systems you control forever",
-    description:
-      "One connected ecosystem for bookings, payments, events, and communities, built for ownership, not dependency.",
+    siteName: "Rajmudra",
+    title: "Rajmudra: AI-First Digital Infrastructure and Multimedia Agency",
+    description: "Rajmudra builds AI agents, software and websites that run your business, with a multimedia agency for video, branding and ads. Based in Nagpur, India.",
     images: [SITE_CARD],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rajmudra, Build on systems you control forever",
-    description:
-      "One connected ecosystem for bookings, payments, events, and communities, built for ownership.",
+    title: "Rajmudra: AI-First Digital Infrastructure and Multimedia Agency",
+    description: "Rajmudra builds AI agents, software and websites that run your business, with a multimedia agency for video, branding and ads. Based in Nagpur, India.",
     images: [SITE_CARD],
   },
   // No site-wide canonical: a page that inherited one would tell Google it's a
@@ -55,6 +47,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className="h-full antialiased"
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONTS_URL} precedence="default" />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
         <SmoothAnchor />

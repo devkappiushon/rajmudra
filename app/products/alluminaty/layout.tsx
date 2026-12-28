@@ -1,17 +1,12 @@
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/nav/navbar";
 import { Footer } from "@/components/footer";
-import "./alluminaty.css";
 
-export default function AlluminatyLayout({ children }: { children: ReactNode }) {
+export default function ProductLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <Navbar />
-      <div
-        className="az flex-1"
-      >
-        <main>{children}</main>
-      </div>
+      <main className="flex-1">{children}</main>
       <Footer />
     </>
   );

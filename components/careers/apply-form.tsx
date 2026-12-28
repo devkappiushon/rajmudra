@@ -240,7 +240,7 @@ export function ApplyForm({ job }: { job: Job }) {
         {text("name", "Your name", "text", "Full name", "name")}
         {text("email", "Email", "email", "you@email.com", "email")}
         {text("phone", "Phone", "tel", "+91 00000 00000", "tel")}
-        {text("location", "Where are you based?", "text", "e.g. DharAndheri, Nagpur", "address-level2")}
+        {text("location", "Where are you based?", "text", "e.g. Dharampeth, Nagpur", "address-level2")}
         {text("company", "Current company", "text", "Student, fresher, or your current firm", "organization", true)}
 
         <div>

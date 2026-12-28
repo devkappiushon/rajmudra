@@ -17,8 +17,8 @@ type Props = {
   findingsTotal: number;
 };
 
-// Inline lead-capture panel. Renders in the hero's right column, in place of
-// the audit result card (not a full-screen modal).
+// Inline lead-capture panel for components/seo/audit-tool.tsx. Takes the place
+// of the result card (not a full-screen modal).
 export function AuditLeadPanel({ onClose, domain, scores, findings, findingsTotal }: Props) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -82,90 +82,58 @@ export function AuditLeadPanel({ onClose, domain, scores, findings, findingsTota
     }
   }
 
+  const box = "rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] p-6 text-[#0f1111] sm:p-7";
+  const field = "w-full rounded-lg border-2 border-[#0f1111] bg-[#fffdf7] px-4 py-3 text-base outline-none focus-visible:ring-4 focus-visible:ring-[#231a5b]/40";
+  const back = "btn inline-flex items-center gap-1.5 text-sm font-semibold underline underline-offset-4";
+
   if (status === "success") {
     return (
-      <div className="rounded-2xl border border-border bg-card p-8 text-center">
-        <span className="mx-auto grid size-14 place-items-center rounded-full bg-rating/15 text-rating">
-          <MailCheck className="size-7" />
-        </span>
-        <h2 className="mt-5 text-xl font-extrabold text-foreground">Check your email</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          We&apos;ve sent your full SEO report for <strong className="text-foreground">{site}</strong> to{" "}
-          <strong className="text-foreground">{email}</strong>. It has every issue we found and the fix.
+      <div className={box} role="status">
+        <MailCheck className="size-9 text-[#0b7a6e]" aria-hidden />
+        <h3 className="k-h3 mt-4">Thank you. We have it.</h3>
+        <p className="mt-2 leading-relaxed">
+          We&apos;re emailing a link to the report for <strong>{site}</strong> to <strong>{email}</strong>. A person on
+          our team will reply within one business day about what to fix first.
         </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="btn btn-outline mt-6 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
-        >
-          Back to results
-        </button>
+        <button type="button" onClick={onClose} className={`${back} mt-5`}><ArrowLeft className="size-4" aria-hidden /> Back to the result</button>
       </div>
     );
   }
 
-  return (
-    <form onSubmit={submit} aria-busy={status === "submitting"} className="rounded-2xl border border-border bg-card p-7">
-      <button
-        type="button"
-        onClick={onClose}
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-brand-text"
-      >
-        <ArrowLeft className="size-3.5" /> Back to results
-      </button>
+  const inputs = [
+    { id: "audit-name", label: "Your name", type: "text", auto: "name", value: name, set: setName },
+    { id: "audit-email", label: "Email", type: "email", auto: "email", value: email, set: setEmail },
+    { id: "audit-phone", label: "Phone", type: "tel", auto: "tel", value: phone, set: setPhone },
+  ];
 
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-brand-text">Free full report</p>
-      <h2 className="mt-2 text-xl font-extrabold text-foreground">Get all fixes on your email</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        We&apos;ll email your complete SEO report for <strong className="text-foreground">{site}</strong> — every
-        issue we found and exactly how to fix it.
+  return (
+    <form onSubmit={submit} noValidate aria-busy={status === "submitting"} className={box}>
+      <button type="button" onClick={onClose} className={back}><ArrowLeft className="size-4" aria-hidden /> Back to the result</button>
+      <h3 className="k-h3 mt-4">Get help with the fixes</h3>
+      <p className="mt-2 leading-relaxed">
+        We&apos;ll email you a link to the report for <strong>{site}</strong>, and a person on our team will tell you
+        what to fix first.
       </p>
 
       <Honeypot {...hp.field} />
 
-      <div className="mt-5 space-y-3">
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => { ft.onInteract(); setName(e.target.value); }}
-          placeholder="Your name"
-          aria-label="Your name"
-          className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-brand/50"
-        />
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => { ft.onInteract(); setEmail(e.target.value); }}
-          placeholder="Your email"
-          aria-label="Your email"
-          className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-brand/50"
-        />
-        <input
-          type="tel"
-          value={phone}
-          onChange={(e) => { ft.onInteract(); setPhone(e.target.value); }}
-          placeholder="Phone (+91…)"
-          aria-label="Your phone"
-          className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm outline-none focus:border-brand/50"
-        />
+      <div className="mt-5 space-y-4">
+        {inputs.map((f) => (
+          <div key={f.id}>
+            <label htmlFor={f.id} className="mb-1.5 block text-sm font-bold">{f.label}</label>
+            <input id={f.id} type={f.type} autoComplete={f.auto} required value={f.value}
+              onChange={(e) => { ft.onInteract(); f.set(e.target.value); }} className={field} />
+          </div>
+        ))}
       </div>
 
-      {status === "error" && <p role="alert" className="mt-3 text-xs text-destructive">{error}</p>}
+      {status === "error" && <p role="alert" className="mt-4 font-semibold text-[#c23400]">{error}</p>}
 
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="btn btn-primary mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-brand-foreground disabled:opacity-60"
-      >
-        {status === "submitting" ? (
-          <><Loader2 className="size-4 animate-spin" /> Sending…</>
-        ) : (
-          <>Email me my full report <ArrowRight className="size-4" /></>
-        )}
+      <button type="submit" disabled={status === "submitting"}
+        className="btn mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#fe5100] px-6 py-3.5 text-[15px] font-semibold text-[#0f1111] disabled:opacity-70">
+        {status === "submitting" ? <><Loader2 className="size-4 animate-spin" aria-hidden /> Sending</> : <>Send my details <ArrowRight className="size-4" aria-hidden /></>}
       </button>
-      <p className="mt-3 text-center text-[11px] text-muted-foreground">
-        No spam. We&apos;ll only use this to send your report and follow up.
-      </p>
+      <p className="mt-3 text-sm text-[#6c685f]">We use this to send the report and to contact you about it.</p>
     </form>
   );
 }

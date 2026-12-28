@@ -1,761 +1,277 @@
-// Case studies for the live client sites in lib/client-sites.ts, kept separate
-// from the product-ecosystem entries (lib/case-studies-products.ts) and the
-// client-work placeholders in lib/case-studies.ts.
-//
-// Names, categories, accents, live URLs and descriptions are taken verbatim from
-// lib/client-sites.ts, which is the single source of truth for this list. These
-// are real, reachable client websites.
-//
-// As with the product entries, there are NO performance stats, no client quotes
-// and no invented budgets or durations. The source material is one factual
-// sentence per client, so each case study stays at the length the evidence
-// supports rather than padding into claims. Add real metrics if you have them.
+// Client work. Everything under "On the site" was read on the live site on
+// 28 December 2026. No results, quotes or traffic numbers: a visitor can't check them.
+// adetc-studios and power-consilium were offline that day, so they have no link and no
+// screenshot. Add liveUrl and image back when the sites respond.
 import type { CaseStudy } from "./case-studies";
 
+type Row = [title: string, body: string];
+type Entry = {
+  slug: string; name: string; category: string; tagline: string; description: string; summary: string;
+  title: string; tags: string[]; services: string[]; accent: string; liveUrl?: string;
+  problem: { title: string; body: string; bullets?: string[] };
+  site?: { title: string; rows: Row[] };
+  extra?: CaseStudy["content"]["sections"];
+  closing: [title: string, body: string];
+};
+
+const study = (e: Entry): CaseStudy => ({
+  slug: e.slug, name: e.name, tagline: e.tagline, category: e.category, summary: e.summary,
+  metaDescription: e.description, accent: e.accent, tags: e.tags,
+  image: e.liveUrl ? { src: `/work/${e.slug}.jpg`, width: 1280, height: 800 } : null,
+  href: `/case-studies/${e.slug}`, liveUrl: e.liveUrl,
+  meta: { client: e.name, services: e.services },
+  content: {
+    hero: { title: e.title, summary: e.summary },
+    sections: [
+      { eyebrow: "The problem", ...e.problem },
+      ...(e.site ? [{ eyebrow: "On the site", title: e.site.title, body: "", table: { rows: e.site.rows.map(([key, value]) => ({ key, value })) } }] : []),
+      ...(e.extra ?? []),
+    ],
+    closing: { title: e.closing[0], body: e.closing[1], ctaLabel: "Tell us about it", ctaHref: "/contact" },
+  },
+});
+
+const WEB = ["Website design", "Development"];
+
 export const clientSiteCaseStudies: CaseStudy[] = [
-  {
-    slug: "dru-foundation",
-    name: "DRU Foundation",
-    tagline: "An NGO site that makes its work findable",
-    category: "NGO",
-    summary:
-      "Mumbai NGO founded in 2022, empowering underprivileged women through skills, education, food support and self-help groups.",
-    accent: "#24482c",
-    image: {
-      src: "/portfolio/dru-foundation.png",
-      width: 1200,
-      height: 675,
+  study({
+    slug: "eureka-coworking", name: "Eureka Coworking", category: "Coworking, Nagpur and Pune", accent: "#0b7a6e",
+    tagline: "Two cities, and one free tour to book",
+    description: "How the Eureka Coworking website sends people looking for desks, cabins or meeting rooms to the right branch in Nagpur or Pune, then to a free tour.",
+    summary: "Eureka rents desks, cabins and meeting rooms in Nagpur and Pune. Nobody signs up for an office from a web page, so this site is built to get people through the door.",
+    title: "A coworking website that asks for a visit",
+    tags: ["Coworking", "Web Design", "Local SEO"], services: WEB, liveUrl: "https://eurekacoworking.in/",
+    problem: {
+      title: "Which branch is near me?",
+      body: "A chartered accountant who wants a quiet desk near Mate Square has no use for a page about Baner Road. The first thing a visitor needs to settle is the city. The second is whether the place feels right, and only a visit answers that.",
     },
-    tags: ["NGO", "Web Design", "Nonprofit"],
-    href: "/case-studies/dru-foundation",
-    liveUrl: "https://drufoundation.org/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "A foundation site that",
-        titleAccent: "explains the work clearly.",
-        summary:
-          "DRU Foundation empowers underprivileged women through skills, education, food support and self-help groups. The site has to carry four distinct programmes and still be usable by someone arriving on a phone, mid-crisis.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "Four programmes, one audience in a hurry.",
-          body: "An NGO website has a specific job: explain what you do well enough that a visitor understands it, and well enough that a donor, volunteer or prospective participant can act. DRU's work spans skills, education, food support and self-help groups, which is four different stories rather than one.",
-          bullets: [
-            "Each programme needs its own explanation, not a merged summary",
-            "Volunteers, donors and participants arrive with different questions",
-            "A large share of visitors will be on a phone, often on a slow connection",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Clear structure, fast pages, honest scope.",
-          body: "We kept the page architecture close to how the organisation actually talks about its work, gave each programme a plain-language section, and kept the build light so the site loads quickly on the connections its audience tends to have.",
-          bullets: [
-            "One clear section per programme, written in plain language",
-            "Distinct calls to action for volunteering, donating and participating",
-            "Lightweight build tuned for mobile and low bandwidth",
-          ],
-        },
-      ],
-      closing: {
-        title: "Working with an NGO?",
-        body: "We build sites that explain the work and convert attention into volunteers and donors. Tell us what your organisation does.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
+    site: { title: "What to look for on the site", rows: [
+      ["City first", "Nagpur and Pune are the two buttons on the opening screen, and each city has its own page."],
+      ["One main request", "The button in the menu says Schedule A Free Tour."],
+      ["The real space", "The opening picture is Eureka's own wall and seating, so the visit holds no surprises."],
+    ] },
+    extra: [{ eyebrow: "Disclosure", title: "We work there too", body: "Rajmudra's office is at Eureka's Mate Square branch in Nagpur. If you come to meet us, you'll see the place this website is selling." }],
+    closing: ["Do your customers need to visit first?", "Tell us what they ask on the phone before they come. That is usually what the website should answer."],
+  }),
+  study({
+    slug: "dru-foundation", name: "DRU Foundation", category: "NGO, Mumbai", accent: "#0b7a6e",
+    tagline: "Five programmes, each with its own page",
+    description: "The DRU Foundation website gives five programmes for women in Mumbai a page each, and keeps donating, volunteering and partnering one click away.",
+    summary: "DRU Foundation is a Mumbai NGO that works with women through skills training, food support, self-help groups and health care. Its website has to explain that work and make it simple to help.",
+    title: "An NGO website where giving takes one click",
+    tags: ["NGO", "Web Design"], services: WEB, liveUrl: "https://drufoundation.org/",
+    problem: {
+      title: "Three visitors, three questions",
+      body: "A donor wants to know where the money goes. A volunteer wants to know what they would do on a Saturday. A company wants to know whom to call. If all of them land on one long page about the mission, most leave without doing anything.",
     },
-    faq: [
-      {
-        q: "What does DRU Foundation do?",
-        a: "It's a Mumbai NGO founded in 2022 that empowers underprivileged women through skills, education, food support and self-help groups.",
-      },
-      {
-        q: "What did we build?",
-        a: "The foundation's website, structured around its four programmes and designed to work on mobile and low-bandwidth connections.",
-      },
+    site: { title: "What to look for on the site", rows: [
+      ["Programmes by name", "Hunar for skills, Annapoorna for food, Saathi for self-help groups, Swaasth for health and Gunakaar for giving. Each opens on its own page."],
+      ["Donations in rupees", "The home page offers set amounts from ₹100 to ₹10,000, or any amount the donor types."],
+      ["Three ways to help", "Volunteer, partner and donate sit together under Get Involved."],
+    ] },
+    closing: ["Does your trust or NGO need a clearer site?", "Send us your current page and the one thing you want visitors to do. We'll tell you what is in the way."],
+  }),
+  study({
+    slug: "alpha-adventures", name: "Alpha Adventures", category: "Treks and travel, Nagpur", accent: "#fe5100",
+    tagline: "Treks listed with dates, days and prices",
+    description: "Alpha Adventures runs treks and trips from Nagpur. See the old and new website side by side, and how each trip now shows its place, days and price.",
+    summary: "Alpha Adventures is a Nagpur operator running Sahyadri treks, backpacking trips and tours, plus programmes for companies and colleges. The new site is organised the way people plan a trip.",
+    title: "From a trek poster to a trip you can plan",
+    tags: ["Travel", "Web Design"], services: ["Website redesign", "Development"], liveUrl: "https://alphaadventures.in/",
+    problem: {
+      title: "The photo sells it, the details book it",
+      body: "People fall for a picture of Kalsubai at sunrise. Then they ask how many days, how much, and whether a beginner can manage. The old home page led with a mood and a single button. The answers were further in.",
+    },
+    extra: [
+      { eyebrow: "The change", title: "Before and after", body: "Drag the handle to compare the old home page with the redesign.", comparison: {
+        before: { src: "/case-studies/alpha-adventures/before.jpg", alt: "Alpha Adventures home page before the redesign" },
+        after: { src: "/case-studies/alpha-adventures/after.png", alt: "Alpha Adventures home page after the redesign" },
+        aspect: "1905/932", caption: "Some pictures had not loaded when we captured the old page.",
+      } },
+      { eyebrow: "On the site", title: "What to look for on the site", body: "", table: { rows: [
+        { key: "Search on the first screen", value: "Visitors pick a trek and a category straight away. A link to ask for a custom trip sits just below." },
+        { key: "Facts on every card", value: "Place, number of days and price per person appear together, so two trips can be compared without opening both." },
+        { key: "A travel calendar", value: "People who know their dates but not their destination can start from the month." },
+        { key: "Groups have their own door", value: "Corporate and student programmes are separate from the weekend treks, because the person asking is different." },
+      ] } },
     ],
-  },
-  {
-    slug: "eureka-coworking",
-    name: "Eureka Coworking",
-    tagline: "A coworking brand built to convert enquiries",
-    category: "Coworking",
-    summary:
-      "Flexible workspace brand in Nagpur and Pune, offering hot desks, dedicated desks, private cabins and meeting rooms.",
-    accent: "#7c4dff",
-    image: {
-      src: "/portfolio/eureka2.png",
-      width: 1200,
-      height: 675,
+    closing: ["Do you sell trips, classes or events by date?", "Tell us how people book with you today. We'll show you what the listing should say."],
+  }),
+  study({
+    slug: "linestory-studio", name: "Linestory Studio", category: "Architecture, Nagpur", accent: "#ffb703",
+    tagline: "The home page is the portfolio",
+    description: "Linestory Studio's website opens on its projects. See how a Nagpur architecture practice shows offices, homes and restaurants with a simple works filter.",
+    summary: "Linestory is an architecture and interior design studio in Nagpur. Its work covers offices, private homes and restaurants, and its website opens directly on the buildings.",
+    title: "An architect's website with no welcome speech",
+    tags: ["Architecture", "Portfolio", "Web Design"], services: WEB, liveUrl: "https://linestorystudio.in/",
+    problem: {
+      title: "Show me something like mine",
+      body: "A family building a house in Besa and a company fitting out an office both want the same first answer: have you done this before? An introduction about design philosophy delays that answer. So we left it out of the home page.",
     },
-    tags: ["Coworking", "Web Design", "Local SEO"],
-    href: "/case-studies/eureka-coworking",
-    liveUrl: "https://eurekacoworking.in/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "Coworking space, sold",
-        titleAccent: "on the facts that matter.",
-        summary:
-          "Eureka Coworking runs flexible workspace in Nagpur and Pune across hot desks, dedicated desks, private cabins and meeting rooms. Someone researching a desk has four different budgets in mind and needs to tell them apart fast.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "Four products, one enquiry form.",
-          body: "Hot desks, dedicated desks, private cabins and meeting rooms are different products with different decision-makers and different objections. A visitor who wants a single cabin for four people is not the same as someone who wants a desk for the day, and the page has to keep them distinguishable.",
-          bullets: [
-            "Four distinct offerings that shouldn't blur into one another",
-            "Location matters more than branding, since the buyer is nearby",
-            "Price and availability questions need an obvious path to ask",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Let the visitor self-select.",
-          body: "We structured the site so each product has its own clear section with its own enquiry path, and made the two-city presence obvious from the top. Someone already searching for coworking in Nagpur should reach the right location without digging.",
-          bullets: [
-            "A distinct section per offering, each with its own enquiry path",
-            "Nagpur and Pune presented clearly rather than merged",
-            "Direct contact routes for pricing and availability questions",
-          ],
-        },
-      ],
-      closing: {
-        title: "Running a local business with a website that doesn't get calls?",
-        body: "Tell us what you sell and who buys it, and we'll show you what the page should say.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
+    site: { title: "What to look for on the site", rows: [
+      ["Projects from the first second", "Nine projects fill the screen, each with its name and place. Every one opens on its own page."],
+      ["A filter that means something", "Completed, Ongoing and Interior Design. Visitors can tell finished work from work still on site."],
+      ["Contact never scrolls away", "On a computer, the email, phone number and Google rating stay in the panel on the left."],
+    ] },
+    closing: ["Is your best work hard to find on your site?", "Pick the five projects you'd show a new client over chai. We'll build the page around those."],
+  }),
+  study({
+    slug: "ashlar-studio", name: "Ashlar Studio", category: "Architecture, Nagpur", accent: "#fe5100",
+    tagline: "Every project and service on its own page",
+    description: "Ashlar Studio is an architecture and interiors practice in Nagpur. Its website gives each project and each service a page, sorted by type of building.",
+    summary: "Ashlar Studio designs homes, restaurants and workplaces in Nagpur. The practice offers far more than drawings, and the website gives each service room to be explained.",
+    title: "A website for a practice that does more than plans",
+    tags: ["Architecture", "Portfolio", "Web Design"], services: WEB, liveUrl: "https://ashlar-studio.vercel.app/",
+    problem: {
+      title: "What else do you do?",
+      body: "Most people call an architect for a house plan. Ashlar also handles interiors, 3D building models, renovation, valuation and turnkey work. Listed in one paragraph, those services disappear. Someone searching for a valuation needs a page about valuation.",
     },
-    faq: [
-      {
-        q: "What is Eureka Coworking?",
-        a: "A flexible workspace brand in Nagpur and Pune offering hot desks, dedicated desks, private cabins and meeting rooms.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website, structured so each offering and each location has its own clear section and enquiry path.",
-      },
-    ],
-  },
-  {
-    slug: "rising-sun-electric",
-    name: "Rising Sun Electric",
-    tagline: "Solar EPC, explained without the jargon",
-    category: "Solar EPC",
-    summary:
-      "Mumbai solar company delivering residential, commercial and industrial systems with end-to-end EPC and subsidy support.",
-    accent: "#ff7a3d",
-    image: {
-      src: "/portfolio/rising-sun2.png",
-      width: 1200,
-      height: 675,
+    site: { title: "What to look for on the site", rows: [
+      ["Projects sorted by type", "Residential, commercial, hospitality, interiors and planning each open as a filtered list."],
+      ["Local detail", "Project pages name the part of Nagpur and the problem the design solved, such as a narrow plot in Shankarpur."],
+      ["A page for each service", "Architecture, interiors, 3D building models (BIM), renovation, valuation and more, each at its own address."],
+    ] },
+    closing: ["Do clients know everything you offer?", "Send us your list of services. We'll tell you which ones deserve a page and which don't."],
+  }),
+  study({
+    slug: "edulocus", name: "Edulocus", category: "Education, Nagpur", accent: "#0b7a6e",
+    tagline: "Written for students and their parents",
+    description: "Edulocus is a Nagpur education consultancy. Its website explains career guidance, college planning and study abroad to students and to their parents.",
+    summary: "Edulocus helps students choose a career, a college or a course abroad. Its office is in Civil Lines, Nagpur. The website speaks to the student and to the parent sitting next to them.",
+    title: "One decision, and a whole family reading",
+    tags: ["Education", "Web Design"], services: WEB, liveUrl: "https://edulocus.vercel.app/",
+    problem: {
+      title: "The student isn't the only reader",
+      body: "A student asks which course suits them. Their parents ask what it costs, who the counsellor is and what happens with the visa. A page that answers only one side ends in an argument at home, and nobody calls.",
     },
-    tags: ["Solar", "EPC", "Web Design"],
-    href: "/case-studies/rising-sun-electric",
-    liveUrl: "https://solarrse.com/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "A solar company that explains",
-        titleAccent: "subsidy, clearly.",
-        summary:
-          "Rising Sun Electric delivers residential, commercial and industrial solar with end-to-end EPC and subsidy support. The hardest part of a solar website is not selling panels, it's making the subsidy process feel navigable.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "The subsidy is the whole question.",
-          body: "Most solar enquiries are not asking about panels. They are asking whether they qualify, what it costs after subsidy, and how long it takes. A site that buries that answers a question the visitor arrived with, and they leave to ask a competitor instead.",
-          bullets: [
-            "Three very different buyers: residential, commercial, industrial",
-            "Subsidy eligibility is the first real question, not a footnote",
-            "End-to-end EPC needs explaining, since most buyers don't know what it means",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Answer the qualification question first.",
-          body: "We led with the subsidy path and split the three segments so a homeowner and a factory owner each land on relevant material. End-to-end EPC is presented as the process it is, so the buyer knows exactly who is handling what.",
-          bullets: [
-            "Subsidy eligibility and process surfaced early, not buried",
-            "Residential, commercial and industrial handled as distinct journeys",
-            "End-to-end EPC explained as a staged process",
-          ],
-        },
-      ],
-      closing: {
-        title: "Selling something people need explained to them?",
-        body: "Tell us what your customers misunderstand most, and we'll show you a page that answers it.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
+    site: { title: "What to look for on the site", rows: [
+      ["Three clear services", "Career discovery, college planning and study abroad, each with its own page."],
+      ["Parents are invited", "The site offers joint sessions with parents and says so on the home page."],
+      ["The first question answered", "The FAQ states that the first career discussion is free, and what paid counselling starts from."],
+      ["Five steps", "Discover, plan, shortlist, apply, achieve. A family can see where they are in the process."],
+    ] },
+    closing: ["Do two people decide before they call you?", "Tell us who they are and what each one worries about. We'll plan pages for both."],
+  }),
+  study({
+    slug: "rising-sun-electric", name: "Rising Sun Electric", category: "Solar installation, Mumbai", accent: "#231a5b",
+    tagline: "Solar explained by the monthly bill",
+    description: "Rising Sun Electric installs solar systems in Mumbai. Its website starts from the monthly electricity bill and has a page for each kind of customer.",
+    summary: "Rising Sun Electric, based in Malad, installs solar for homes, housing societies, offices and factories. The website starts with the number every customer already knows: the electricity bill.",
+    title: "Selling solar without the engineering lecture",
+    tags: ["Solar", "Web Design"], services: WEB, liveUrl: "https://solarrse.com/",
+    problem: {
+      title: "What will I save, and who does the paperwork?",
+      body: "Most people asking about solar don't know what size of system they need. They know their bill, their roof and that there is a government subsidy. A site full of panel specifications talks past them.",
     },
-    faq: [
-      {
-        q: "What does Rising Sun Electric do?",
-        a: "It's a Mumbai solar company delivering residential, commercial and industrial systems with end-to-end EPC and subsidy support.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website, with subsidy eligibility addressed up front and residential, commercial and industrial enquiries handled as separate journeys.",
-      },
-    ],
-  },
-  {
-    slug: "wecos",
-    name: "WeCos",
-    tagline: "Seven services, one front door",
-    category: "Startup Services",
-    summary:
-      "One-stop startup support covering technology, marketing, hiring, compliance, accounting, funding and operations.",
-    accent: "#269cef",
-    image: {
-      src: "/portfolio/wecos2.png",
-      width: 1200,
-      height: 675,
+    site: { title: "What to look for on the site", rows: [
+      ["A form that asks about the bill", "Name, phone, pin code and average monthly bill. That is enough for a useful first call."],
+      ["Three kinds of customer", "Residential, commercial and industrial solar have separate pages."],
+      ["Pages for local areas", "Malad, Kandivali, Borivali, Andheri and Ghatkopar each have a page, because people search by neighbourhood."],
+      ["The job in five steps", "Site visit, design, permits, installation and switching on, in the order they happen."],
+    ] },
+    closing: ["Do you sell something people find technical?", "Tell us the question you answer ten times a day. That belongs on the first screen."],
+  }),
+  study({
+    slug: "wecos", name: "WeCos", category: "Startup services", accent: "#231a5b",
+    tagline: "Nine services on one readable page",
+    description: "WeCos helps startups with technology, hiring, compliance, funding and more. Its website fits nine services on one page that a busy founder can scan.",
+    summary: "WeCos supports startups with everything from hiring and accounting to compliance and funding. The website has to show that range to a founder who came for only one thing.",
+    title: "Nine services, for a founder who needs one",
+    tags: ["Startup", "Web Design"], services: WEB, liveUrl: "https://wecos.online/",
+    problem: {
+      title: "A long list helps nobody",
+      body: "A founder arrives with one urgent gap. It might be a compliance filing due this week or a first hire. If the site describes the whole company before it mentions that gap, the founder goes looking for a specialist.",
     },
-    tags: ["Startup", "Web Design", "Services"],
-    href: "/case-studies/wecos",
-    liveUrl: "https://wecos.online/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "One-stop, without",
-        titleAccent: "reading like a list.",
-        summary:
-          "WeCos covers technology, marketing, hiring, compliance, accounting, funding and operations for startups. Seven services is a real advantage and also a navigation problem, because a founder usually needs one or two of them, not all seven.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "Seven services compete for one homepage.",
-          body: "A founder arriving at WeCos usually has a specific, urgent gap, not a shopping list. If all seven services get equal weight on one page, none of them is the obvious next step and the visitor bounces to pick a specialist for the one thing they need.",
-          bullets: [
-            "Technology, marketing, hiring, compliance, accounting, funding, operations",
-            "Visitors typically arrive with one urgent gap, not seven needs",
-            "Risk of looking like a directory of services rather than a partner",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Let people self-select, then look like one team.",
-          body: "We gave each service enough detail to be chosen confidently, while keeping a single through-line so the offer still reads as one company rather than seven vendors. The breadth is the pitch; the structure is what makes it usable.",
-          bullets: [
-            "Each service explained well enough to choose confidently",
-            "A single through-line so the offer still reads as one company",
-            "Clear next step for founders arriving with a specific gap",
-          ],
-        },
-      ],
-      closing: {
-        title: "Offering a lot of services?",
-        body: "Tell us what you sell and we'll show you how to make it navigable without diluting it.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
+    site: { title: "What to look for on the site", rows: [
+      ["One line for each service", "Technology, marketing, hiring, compliance, accounting, funding, operations, sales and strategy. Each gets one sentence."],
+      ["The people behind it", "A separate page introduces the collaborators who do the work."],
+      ["Light and dark", "Visitors can switch the whole site to a dark version."],
+    ] },
+    closing: ["Do you offer more than people realise?", "Tell us which service pays the bills and which one you want to grow. The page should follow that."],
+  }),
+  study({
+    slug: "leo-coffee", name: "Leo Coffee", category: "Coffee, online store", accent: "#ffb703",
+    tagline: "One shop for homes, hotels and cafés",
+    description: "Leo Coffee's Shopify store sells filter coffee to homes, offers plans of 3 to 24 months and takes bulk enquiries from hotels, restaurants and cafés.",
+    summary: "Leo Coffee is a family-run South Indian coffee brand founded in 1910. Its Shopify store sells to homes and to hotels, restaurants and cafés from one catalogue.",
+    title: "A 1910 coffee brand with a store open all night",
+    tags: ["Shopify", "B2B"], services: ["Shopify development"], liveUrl: "https://www.leocoffee.co.in/",
+    problem: {
+      title: "A 250g buyer and a hotel buyer",
+      body: "Someone who wants a small pack of Madras Blend and a hotel that orders by the kilo shouldn't have to use the same page. Running two websites isn't the answer either, because the coffee is the same. The catalogue has to branch.",
     },
-    faq: [
-      {
-        q: "What does WeCos do?",
-        a: "One-stop startup support covering technology, marketing, hiring, compliance, accounting, funding and operations.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website, giving each of the seven services enough detail to be chosen confidently while keeping the offer readable as one company.",
-      },
-    ],
-  },
-  {
-    slug: "shubham-datarkar",
-    name: "Shubham Datarkar",
-    tagline: "Turning a consultant into a product business",
-    category: "Personal Brand",
-    summary:
-      "Founder-led brand site for an SEO, AEO and GEO consultant, packaging productised engagements and case studies.",
-    accent: "#35c955",
-    image: {
-      src: "/portfolio/shubham-port2.png",
-      width: 1200,
-      height: 675,
+    site: { title: "What to look for on the store", rows: [
+      ["Coffee sorted the way people ask", "Fresh ground, packed, decoction and instant each have a collection. So does brewing equipment."],
+      ["Coffee on a plan", "Customers subscribe for 3, 6, 12 or 24 months and choose a delivery date."],
+      ["A section for hotels and cafés", "Bulk coffee, called HORECA in the trade, has its own collection and its own blend."],
+    ] },
+    closing: ["Do you sell to shops and to homes?", "Tell us how each one orders today. Shopify can often handle both without a second site."],
+  }),
+  study({
+    slug: "everything-powerlifting", name: "Everything Powerlifting", category: "Strength gear, online store", accent: "#c90c69",
+    tagline: "SEO and articles for a gear shop",
+    description: "SEO and content work for Everything Powerlifting, an Indian store for lifting shoes, mouthpieces and chalk: product pages, guides and links between them.",
+    summary: "Everything Powerlifting sells shoes, mouthpieces and chalk to people who lift seriously. We worked on how the store is found in search, through its product pages and its articles.",
+    title: "Answer the lifter first, then show the shoe",
+    tags: ["SEO", "Content"], services: ["SEO", "Content"], liveUrl: "https://everythingpowerlifting.com/",
+    problem: {
+      title: "People search for the problem, not the brand",
+      body: "A lifter whose grip fails types a question about chalk. They don't type the name of a shop. Big retailers already crowd the plain product searches, so a specialist store does better by being the one that explains the subject properly.",
     },
-    tags: ["Personal Brand", "SEO", "Web Design"],
-    href: "/case-studies/shubham-datarkar",
-    liveUrl: "https://shubhamdatarkar.com/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "A consultant who sells",
-        titleAccent: "outcomes, not hours.",
-        summary:
-          "Shubham Datarkar consults on SEO, AEO and GEO. The site needed to package that expertise as productised engagements rather than hourly advice, and give the work somewhere to be shown.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "Expertise has to become a product.",
-          body: "A personal brand for a consultant has one job: convert a reputation into a pipeline. That means selling a defined engagement with a clear outcome, because a buyer comparing consultants cannot compare 'advice'. It also means the past work has to be visible as proof, not implied.",
-          bullets: [
-            "SEO, AEO and GEO is a wide brief that needs narrowing for buyers",
-            "Hourly positioning invites price comparison; outcomes avoid it",
-            "Case studies are the proof layer a personal brand cannot do without",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Defined engagements, visible proof.",
-          body: "We built the site around productised engagements, each with a stated outcome, and gave the case studies a proper home so the work speaks for itself. The founder's authority is the hook; the packaging is what makes it buyable.",
-          bullets: [
-            "Productised engagements, each with a clear stated outcome",
-            "A dedicated home for case studies as the proof layer",
-            "Founder-led positioning that leads with credibility, not agency language",
-          ],
-        },
-      ],
-      closing: {
-        title: "Selling your expertise?",
-        body: "Tell us what you do and we'll show you how to package it as something a buyer can actually purchase.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
+    site: { title: "What the work covered", rows: [
+      ["Guides for lifters", "Articles on the questions people have before they buy. The store's blog compares mouthpieces and explains how to use liquid chalk."],
+      ["Product pages", "Titles and descriptions written around the words lifters use, such as deadlift shoes and squat shoes."],
+      ["Links between the two", "Each guide points to the product it is about, so a reader can go straight to it."],
+    ] },
+    extra: [{ eyebrow: "Results", title: "Why there are no numbers here", body: "Search traffic sits in the client's private accounts, and you couldn't check it from this page. If you are considering us for SEO, ask on a call how we measure it. We'll explain it on your own site's data." }],
+    closing: ["Do you know more than your website shows?", "Tell us the five questions customers ask before buying. Those are your first five articles."],
+  }),
+  study({
+    slug: "power-consilium", name: "Power Consilium", category: "Power backup, across India", accent: "#ffb703",
+    tagline: "Four kinds of UPS customer, kept apart",
+    description: "Power Consilium supplies, rents and maintains UPS systems across India. How we planned a website around four services and four very different buyers.",
+    summary: "Power Consilium supplies, rents and looks after UPS systems, the battery units that keep computers and machines running in a power cut. It works across India.",
+    title: "A power backup website for planned and urgent calls",
+    tags: ["Power Systems", "Web Design", "B2B"], services: WEB,
+    problem: {
+      title: "A dead battery can't wait for a brochure",
+      body: "An office manager renewing a yearly maintenance contract has weeks to compare. A clinic whose UPS batteries failed this morning has an hour. When both read the same general page, the urgent one gives up first.",
+      bullets: ["Yearly maintenance: what is covered and how often someone visits", "Battery replacement: a number to call now", "Rental: how long, and what it costs to return", "New systems: capacity, brand and delivery"],
     },
-    faq: [
-      {
-        q: "Who is Shubham Datarkar?",
-        a: "A consultant specialising in SEO, AEO and GEO. The site packages that expertise as productised engagements alongside case studies.",
-      },
-      {
-        q: "What did we build?",
-        a: "A founder-led brand site built around productised engagements with defined outcomes, and a dedicated section for case studies.",
-      },
-    ],
-  },
-  {
-    slug: "adetc-studios",
-    name: "AdEtc Studios",
-    tagline: "A production studio showing the work, not the studio",
-    category: "Production Studio",
-    summary:
-      "Ahmedabad film studio delivering ad films, TV commercials, brand films and documentaries with in-house post-production.",
-    accent: "#7c4dff",
-    image: {
-      src: "/portfolio/adetc2.png",
-      width: 1200,
-      height: 675,
+    extra: [{ eyebrow: "The approach", title: "Sort by urgency, then by service", body: "We gave each of the four services its own section and its own way to get in touch. The wording avoids electrical terms where a plain one exists, because the person calling often isn't the person who installed the system." }],
+    closing: ["Do some of your customers call in a panic?", "Tell us what an urgent call sounds like. Your website should be ready for it."],
+  }),
+  study({
+    slug: "adetc-studios", name: "AdEtc Studios", category: "Film production, Ahmedabad", accent: "#c90c69",
+    tagline: "A film studio's website, led by the films",
+    description: "AdEtc Studios makes ad films, TV commercials, brand films and documentaries in Ahmedabad. How we planned a studio website that puts the films first.",
+    summary: "AdEtc Studios in Ahmedabad makes ad films, TV commercials, brand films and documentaries, and does its own editing and finishing. We designed its website around the films.",
+    title: "Nobody hires a film studio for its paragraphs",
+    tags: ["Video", "Web Design"], services: WEB,
+    problem: {
+      title: "Can I see something you've made?",
+      body: "That is the first question every studio gets. A marketing head looking for a 30-second commercial wants to watch three of them, quickly, on a phone. They don't want to scroll through a documentary to get there.",
+      bullets: ["Ad films", "TV commercials", "Brand films", "Documentaries"],
     },
-    tags: ["Video", "Production Studio", "Web Design"],
-    href: "/case-studies/adetc-studios",
-    liveUrl: "https://adetcstudios.com/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "A studio site where",
-        titleAccent: "the work does the selling.",
-        summary:
-          "AdEtc Studios is an Ahmedabad film studio producing ad films, TV commercials, brand films and documentaries, with post-production in house. For a production company, the reel is the pitch.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "Nobody hires a studio from a description.",
-          body: "A production buyer is choosing on evidence of quality, and quality is visual. That puts an unusual constraint on the site: the structure is less important than making the work fast to reach and easy to judge, on whatever device the reel happens to open on.",
-          bullets: [
-            "The work has to be the first thing a visitor experiences",
-            "Four distinct output types: ads, TV commercials, brand films, documentaries",
-            "In-house post-production is a genuine differentiator worth stating",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Route by format, lead with the reel.",
-          body: "We led with the work and split the portfolio by output type, so a buyer looking for a TV commercial is not scrolling past documentary work. Post-production being in house is called out plainly, because that's the part competitors outsource.",
-          bullets: [
-            "Portfolio leads the page, split by output type",
-            "Ad films, TV commercials, brand films and documentaries each navigable",
-            "In-house post-production called out as a differentiator",
-          ],
-        },
-      ],
-      closing: {
-        title: "Studio, agency or production house?",
-        body: "Tell us what you make and we'll show you a site that lets the work sell for you.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
+    extra: [{ eyebrow: "The approach", title: "Films first, sorted by kind", body: "We split the portfolio into those four kinds and put it ahead of everything else. The one claim we gave words to is that editing and finishing happen inside the studio, because it changes how fast a client's corrections come back." }],
+    closing: ["Does your work speak better than you do?", "Send us your three best pieces. We'll suggest how to show them."],
+  }),
+  study({
+    slug: "shubham-datarkar", name: "Shubham Datarkar", category: "Our founder's own site", accent: "#fe5100",
+    tagline: "Our founder's own site, tools and games",
+    description: "The personal website of Shubham Datarkar, founder of Rajmudra: services with stated starting prices, a blog, free tools and word games, all in one place.",
+    summary: "This isn't a client. It is the personal site of Shubham Datarkar, who founded Rajmudra. We made it, so we show it, but we don't count it as client work.",
+    title: "A personal site with more than a biography",
+    tags: ["Personal Brand", "SEO", "Web Design"], services: ["Design", "Development", "SEO"], liveUrl: "https://shubhamdatarkar.com/",
+    problem: {
+      title: "One person, too many projects",
+      body: "Consulting, writing, tools and games don't fit neatly on a business card. The site opens with one sentence about being found in AI answers and keeps everything else a click away, for people who want to look around.",
     },
-    faq: [
-      {
-        q: "What does AdEtc Studios do?",
-        a: "It's an Ahmedabad film studio delivering ad films, TV commercials, brand films and documentaries, with in-house post-production.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website, leading with the portfolio and splitting the work by output type so buyers reach relevant films quickly.",
-      },
-    ],
-  },
-  {
-    slug: "power-consilium",
-    name: "Power Consilium",
-    tagline: "A pan-India UPS supplier, reachable",
-    category: "Power Systems",
-    summary:
-      "Pan-India UPS provider offering annual maintenance contracts, rental, multi-brand supply and battery replacement.",
-    accent: "#ff7a3d",
-    image: {
-      src: "/portfolio/powerr-consilium2.png",
-      width: 1200,
-      height: 675,
-    },
-    tags: ["Power Systems", "Web Design", "B2B"],
-    href: "/case-studies/power-consilium",
-    liveUrl: "https://power-consilium.com/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "Four different services,",
-        titleAccent: "four different buyers.",
-        summary:
-          "Power Consilium supplies and services UPS systems pan-India: annual maintenance contracts, rental, multi-brand supply and battery replacement. Each is a separate purchase decision with a different urgency.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "An AMC and a battery are not the same enquiry.",
-          body: "Annual maintenance contracts are a planned, recurring relationship. Battery replacement is usually urgent and often unplanned. Rental is a cash-flow decision. Supply is a specification exercise. A site that treats them as one list makes the urgent buyer work to be found.",
-          bullets: [
-            "AMCs, rental, supply and battery replacement are distinct decisions",
-            "Urgency varies from planned spend to an emergency replacement",
-            "Pan-India reach means the site has to work for a national customer base",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Route each service to its own conversation.",
-          body: "We separated the four services so each has a clear explanation and its own contact path, and made national coverage evident for buyers who are not local.",
-          bullets: [
-            "A distinct section and enquiry path per service line",
-            "National coverage made explicit for non-local buyers",
-            "Plain language for service contracts and battery replacement",
-          ],
-        },
-      ],
-      closing: {
-        title: "Serving customers across India?",
-        body: "Tell us what you sell and who buys it, and we'll show you what the page should say.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
-    },
-    faq: [
-      {
-        q: "What does Power Consilium do?",
-        a: "It's a pan-India UPS provider offering annual maintenance contracts, rental, multi-brand supply and battery replacement.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website, with each of the four service lines given its own section and enquiry path, and national coverage made explicit.",
-      },
-    ],
-  },
-  {
-    slug: "ashlar-studio",
-    name: "Ashlar Studio",
-    tagline: "Architecture work needs room on the page",
-    category: "Architecture",
-    summary:
-      "Architecture and interior design studio presenting residential and commercial design work and project enquiries.",
-    accent: "#35c98a",
-    image: {
-      src: "/portfolio/ashlar2.png",
-      width: 1200,
-      height: 675,
-    },
-    tags: ["Architecture", "Portfolio", "Web Design"],
-    href: "/case-studies/ashlar-studio",
-    liveUrl: "https://ashlar-studio.vercel.app/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "A portfolio that",
-        titleAccent: "stays out of the way.",
-        summary:
-          "Ashlar Studio presents residential and commercial architecture and interior design work, and takes project enquiries. For a design practice, the presentation of the work is most of the argument.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "The site should not upstage the buildings.",
-          body: "Design buyers are unusually sensitive to visual noise, because a cluttered page reads as an unconsidered practice. The work needs enough space to be judged properly, which tends to mean fewer effects, larger images, and typography that stays quiet.",
-          bullets: [
-            "Residential and commercial work need to be distinguishable",
-            "Visual restraint matters more to this audience than in most industries",
-            "Project enquiries have to be reachable without interrupting the work",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Space, hierarchy, restraint.",
-          body: "We built around a portfolio that gives each project room, separates residential from commercial work, and keeps the enquiry path present without competing with the images.",
-          bullets: [
-            "Room-first project presentation, minimal chrome",
-            "Residential and commercial work clearly separated",
-            "Enquiry path available without pulling focus from the portfolio",
-          ],
-        },
-      ],
-      closing: {
-        title: "Studio, practice or practice-with-a-brand?",
-        body: "Tell us how you want to be perceived, and we'll show you how to make the site say it.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
-    },
-    faq: [
-      {
-        q: "What does Ashlar Studio do?",
-        a: "It's an architecture and interior design studio presenting residential and commercial design work and taking project enquiries.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website: a room-first portfolio presentation with residential and commercial work separated and a restrained visual treatment.",
-      },
-    ],
-  },
-  {
-    slug: "alpha-adventures",
-    name: "Alpha Adventures",
-    tagline: "Selling a trek in a scrolling feed",
-    category: "Travel & Adventure",
-    summary:
-      "Adventure operator running curated Sahyadri, Himalayan and Central India treks, fort cabins and camping.",
-    accent: "#209025",
-    image: {
-      src: "/portfolio/alpha2.png",
-      width: 1200,
-      height: 675,
-    },
-    tags: ["Travel", "Adventure", "Web Design"],
-    href: "/case-studies/alpha-adventures",
-    liveUrl: "https://alphaadventures.in/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "Adventure sells on",
-        titleAccent: "feeling, then logistics.",
-        summary:
-          "Alpha Adventures runs curated Sahyadri, Himalayan and Central India treks, plus fort cabins and camping. The emotional pitch and the practical details are doing very different jobs, and the page has to do both.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "Two audiences in one decision.",
-          body: "Nobody books a Himalayan trek because of a spec sheet, but everybody needs one. The page has to create the pull first, then answer the questions that actually stop people booking: difficulty, season, what's included, and whether they can do it.",
-          bullets: [
-            "Sahyadri, Himalayan and Central India are very different trips",
-            "Fort cabins and camping are a separate purchase from a trek",
-            "Emotion sells it, logistics close it, and they arrive in that order",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Lead with the trip, back it with detail.",
-          body: "We structured it so the character of each trip is felt first, with the practical detail one step away rather than buried in a single dense page. Itinerary and difficulty information stay close to the itinerary they belong to.",
-          bullets: [
-            "Each region and trip given its own distinct treatment",
-            "Practical detail placed next to the trip it describes, not separated",
-            "Cabins and camping presented as their own bookable options",
-          ],
-          // Screenshots live in /public/case-studies/alpha-adventures/. The
-          // section renders only once both files exist on disk, so it is safe
-          // to leave this in place while they are still being captured.
-          comparison: {
-            before: {
-              src: "/case-studies/alpha-adventures/before.jpg",
-              alt: "Alpha Adventures website before the redesign",
-            },
-            after: {
-              src: "/case-studies/alpha-adventures/after.png",
-              alt: "Alpha Adventures website after the redesign",
-            },
-            beforeLabel: "Before",
-            afterLabel: "After",
-            // Matches the 1905x932 capture, so neither side is cropped.
-            aspect: "1905/932",
-            caption:
-              "Drag the handle: the same treks, led with the trip instead of the spec sheet.",
-          },
-        },
-      ],
-      closing: {
-        title: "Running trips or tours?",
-        body: "Tell us what you sell and we'll show you how to sell the feeling and the logistics at the same time.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
-    },
-    faq: [
-      {
-        q: "What does Alpha Adventures do?",
-        a: "It's an adventure operator running curated Sahyadri, Himalayan and Central India treks, along with fort cabins and camping.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website, leading with the character of each trip while keeping difficulty, itinerary and seasonal detail close to the trip it applies to.",
-      },
-    ],
-  },
-  {
-    slug: "edulocus",
-    name: "Edulocus",
-    tagline: "Guiding a student through a decision that lasts years",
-    category: "Education",
-    summary:
-      "Nagpur education consultancy offering career counselling, college planning and study-abroad guidance for MBBS students.",
-    accent: "#7c4dff",
-    image: {
-      src: "/portfolio/Edulocus2.png",
-      width: 1200,
-      height: 675,
-    },
-    tags: ["Education", "Consulting", "Web Design"],
-    href: "/case-studies/edulocus",
-    liveUrl: "https://edulocus.vercel.app/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "Advice for a decision",
-        titleAccent: "a student has to live with.",
-        summary:
-          "Edulocus is a Nagpur education consultancy offering career counselling, college planning and study-abroad guidance for MBBS students. The audience is often deciding under pressure, and often with parents.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "One visitor, two decision-makers.",
-          body: "An MBBS student researching study abroad is usually not the only reader. Parents are, and they are weighing different things: cost, recognition and safety, against what the student is optimising for, which is usually fit. Guidance that ignores half the audience only convinces half the audience.",
-          bullets: [
-            "Students and parents weigh the same decision differently",
-            "Career counselling, college planning and study-abroad guidance are distinct services",
-            "High-stakes, often time-pressured decisions for the family",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "Credibility for the student, clarity for the parent.",
-          body: "We separated the three services so each is clearly explained, and wrote the content to address the practical questions parents raise alongside the aspirational ones students care about.",
-          bullets: [
-            "Career counselling, college planning and study-abroad guidance separated",
-            "Content written for both the student and the parent",
-            "Clear next step for a high-stakes, time-sensitive enquiry",
-          ],
-        },
-      ],
-      closing: {
-        title: "Education consultancy or practice?",
-        body: "Tell us who you're speaking to and we'll show you how to reach both halves of that audience.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
-    },
-    faq: [
-      {
-        q: "What does Edulocus do?",
-        a: "It's a Nagpur education consultancy offering career counselling, college planning and study-abroad guidance for MBBS students.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website, separating the three services and writing content that addresses both the student and the parent in the same decision.",
-      },
-    ],
-  },
-  {
-    slug: "linestory-studio",
-    name: "Linestory Studio",
-    tagline: "A portfolio that reads like a drawing set",
-    category: "Architecture",
-    summary:
-      "Nagpur architecture and interior design studio showing completed and ongoing work across offices, homes and hospitality.",
-    accent: "#e8a33d",
-    image: {
-      src: "/portfolio/linestory.png",
-      width: 1200,
-      height: 675,
-    },
-    tags: ["Architecture", "Interior Design", "Web Design"],
-    href: "/case-studies/linestory-studio",
-    liveUrl: "https://linestorystudio.in/",
-    meta: { readTime: "2 min", services: ["Web Design", "Development"] },
-    content: {
-      hero: {
-        title: "Let the projects",
-        titleAccent: "do the talking.",
-        summary:
-          "Linestory Studio is an architecture and interior design practice in Nagpur, with work spanning coworking offices, private homes and restaurants. The site had one job: put that work in front of a prospective client within seconds.",
-        primaryCta: { label: "Book a call", href: "/book-a-demo" },
-        secondaryCta: { label: "More case studies", href: "/case-studies" },
-      },
-      sections: [
-        {
-          eyebrow: "The Brief",
-          title: "Many project types, one clear impression.",
-          body: "A visitor might be a business fitting out an office, a family building a house, or a restaurant owner planning a new space. Each wants to see work like theirs, quickly, and to know whether a project is finished or still underway.",
-          bullets: [
-            "Offices, homes and hospitality work under one practice",
-            "Completed and ongoing projects need to be told apart",
-            "Trust signals and contact details reachable from every view",
-          ],
-        },
-        {
-          eyebrow: "The Build",
-          title: "An image-first grid with a quiet frame.",
-          body: "We built the home page as the portfolio itself: a project grid beside a fixed side panel holding the identity, navigation and a works filter. Visitors can narrow to completed, ongoing or interior work in one click, and the studio's Google rating, email and phone sit in the same panel.",
-          bullets: [
-            "Home page is the project grid, no hero to scroll past",
-            "Works filter for All, Completed, Ongoing and Interior Design",
-            "Google rating and direct contact kept in the side panel",
-          ],
-        },
-      ],
-      closing: {
-        title: "Running a design practice?",
-        body: "Tell us what kind of client you want more of, and we'll show you how the site can put the right work in front of them.",
-        ctaLabel: "Book a call",
-        ctaHref: "/book-a-demo",
-      },
-    },
-    faq: [
-      {
-        q: "What does Linestory Studio do?",
-        a: "It's an architecture and interior design studio in Nagpur, working on offices, homes and hospitality spaces.",
-      },
-      {
-        q: "What did we build?",
-        a: "Their website: an image-first project grid with a works filter for completed, ongoing and interior projects, and contact details always in view.",
-      },
-    ],
-  },
+    site: { title: "What to look for on the site", rows: [
+      ["Prices in the open", "Each service shows what it starts from, so nobody has to call just to find out."],
+      ["Free tools", "Small calculators and checkers that work without an account."],
+      ["Daily word games", "Puzzles that change every day, for people who came for the marketing and stayed."],
+    ] },
+    closing: ["Are you the face of your business?", "Tell us what you want to be asked about. We'll build the site around that one subject."],
+  }),
 ];

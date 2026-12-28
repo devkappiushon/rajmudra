@@ -3,18 +3,24 @@ import { social } from "@/lib/metadata";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd } from "@/lib/jsonld";
 import { getAllPosts } from "@/lib/blog";
+import { site } from "@/lib/site";
 import { BlogListing } from "@/components/blog/blog-listing";
 
 const TITLE = "Digital Marketing, SEO and AI Search Blog";
 const DESC =
-  "Practical guides on digital marketing, SEO, AI search and building without platform lock-in, written by the Rajmudra team for growing businesses.";
+  "Practical guides on AI for business, SEO, AI search, websites and marketing, written by the team at Rajmudra that builds and runs these systems every day.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESC,
-  alternates: { canonical: "/blog" },
-  ...social({ path: "/blog", title: TITLE, description: DESC }),
-};
+// An empty blog stays out of search until the first post is published.
+export async function generateMetadata(): Promise<Metadata> {
+  const empty = (await getAllPosts()).length === 0;
+  return {
+    title: TITLE,
+    description: DESC,
+    alternates: { canonical: `${site.url}/blog` },
+    ...(empty ? { robots: { index: false, follow: true } } : {}),
+    ...social({ path: "/blog", title: TITLE, description: DESC }),
+  };
+}
 
 // Saving in the admin blog editor revalidates this page; the timer makes
 // scheduled posts appear on time.
@@ -31,15 +37,14 @@ export default async function BlogPage() {
           { name: "Blog", path: "/blog" },
         ])}
       />
-      <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand-text">Resources</p>
-        <h1 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">The Rajmudra blog</h1>
+      <div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
+        <h1 className="k-h1 k-h1-sm">Notes from the workshop</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted-foreground">
-          Guides on digital marketing, SEO, AI search and building on systems you own.
+          Guides on AI for business, search, websites and marketing, from the people who build them.
         </p>
 
         {posts.length === 0 ? (
-          <p className="mt-16 text-muted-foreground">Posts coming soon.</p>
+          <p className="mt-16 text-muted-foreground">We're writing the first guides now. Until then, the service pages answer the questions we hear most.</p>
         ) : (
           <BlogListing posts={posts} />
         )}

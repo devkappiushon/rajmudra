@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { SeoReportClient } from "@/components/seo/report-client";
+import { KitPage, pageMetadata } from "@/components/kit/page";
+import { page } from "@/lib/pages/seo-report";
 
-export const metadata: Metadata = {
-  title: "Your SEO Audit Report",
-  description: "Your full AI + SEO audit report, every issue we found and how to fix it.",
-  robots: { index: false, follow: false },
-};
+export const metadata = pageMetadata(page);
 
-export default function SeoReportPage() {
-  return <SeoReportClient />;
+export default function Page() {
+  return <KitPage page={page} />;
 }

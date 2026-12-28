@@ -1,67 +1,8 @@
-import type { Metadata } from "next";
-import { social } from "@/lib/metadata";
-import { AboutHero } from "@/components/about/hero";
-import { AboutIntro } from "@/components/about/intro";
-import { AboutCompany } from "@/components/about/company";
-import { AboutPrinciples } from "@/components/about/principles";
-import { AboutValues } from "@/components/about/values";
-import { AboutCapabilities } from "@/components/about/capabilities";
-import { AboutClients } from "@/components/about/clients";
-import { AboutWork } from "@/components/about/work";
-import { AboutCaseStudies } from "@/components/about/case-studies";
-import { AboutTestimonials } from "@/components/about/testimonials";
-import { AboutTeam } from "@/components/about/team";
-import { AboutProcess } from "@/components/about/process";
-import { AboutCta } from "@/components/about/cta";
-import { FestiveBand } from "@/components/desi";
-import { JsonLd } from "@/components/json-ld";
-import { breadcrumbLd, organizationLd } from "@/lib/jsonld";
-import { site } from "@/lib/site";
+import { KitPage, pageMetadata } from "@/components/kit/page";
+import { page } from "@/lib/pages/about";
 
-// Signature festive band as a section seam (matches the homepage / posters).
-function Seam() {
-  return <FestiveBand height={16} className="opacity-95" />;
-}
+export const metadata = pageMetadata(page);
 
-const description =
-  "Rajmudra is a Nagpur design and development partner helping ambitious businesses build clear, modern websites and digital experiences that grow.";
-
-export const metadata: Metadata = {
-  title: "About, Digital Design & Development",
-  description,
-  alternates: { canonical: `${site.url}/about` },
-  ...social({ path: "/about", title: "About Rajmudra, Digital Design & Development", description }),
-};
-
-const aboutLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    organizationLd(),
-    breadcrumbLd([
-      { name: "Home", path: "/" },
-      { name: "About", path: "/about" },
-    ]),
-  ],
-};
-
-export default function AboutPage() {
-  return (
-    <div className="overflow-x-clip">
-      <JsonLd data={aboutLd} />
-      <AboutHero />
-      <AboutIntro />
-      <AboutCompany />
-      <AboutValues />
-      <AboutCapabilities />
-      <Seam />
-      <AboutClients />
-      <AboutWork />
-      <AboutCaseStudies />
-      <Seam />
-      <AboutTestimonials />
-      <AboutTeam />
-      <AboutProcess />
-      <AboutCta />
-    </div>
-  );
+export default function Page() {
+  return <KitPage page={page} />;
 }

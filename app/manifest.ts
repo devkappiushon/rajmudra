@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Rajmudra Media",
     short_name: "Rajmudra",
     description:
-      "Run bookings, payments, events, and communities on systems you own.",
+      "AI-first digital infrastructure and a multimedia agency, from Nagpur.",
     start_url: "/",
     display: "standalone",
     background_color: "#f5f0e7",

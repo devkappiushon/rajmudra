@@ -1,43 +1,15 @@
-/** Homepage FAQ content. Single source for the visible accordion and the
- *  FAQPage JSON-LD on the home page, so the two can never drift. */
-
+/** Homepage questions. The page and its FAQ data both read this list. */
 export type HomeFaqItem = { q: string; a: string };
 
-export const homeFaq: {
-  label: string;
-  title: string;
-  items: HomeFaqItem[];
-} = {
-  label: "FAQ",
-  title: "Straight answers before you commit to anything",
+export const homeFaq: { title: string; items: HomeFaqItem[] } = {
+  title: "Before you call us",
   items: [
-    {
-      q: "What is Rajmudra?",
-      a: "Rajmudra Media is a product studio and digital agency based in Nagpur, Maharashtra, founded by Shubham N Datarkar. It builds websites, web apps, SEO and digital marketing systems for businesses across India, and designs, builds and runs its own products such as Meeticulous and Alluminaty.",
-    },
-    {
-      q: "What services does Rajmudra actually offer?",
-      a: "We build and run the systems a business depends on: website development, website design, search engine optimization, social media marketing, and digital marketing. Each one is a real service you can take on its own, or part of one connected system.",
-    },
-    {
-      q: "Do I have to take all of them?",
-      a: "No. Most clients start with the one problem costing them the most, usually the website or their search visibility, and add from there. The ecosystem is there so everything can share a single system when you are ready, not so you can buy everything on day one.",
-    },
-    {
-      q: "Who owns the code, domains and accounts?",
-      a: "You do. We build on systems you control forever: source code, domains, analytics, ad accounts and content stay in your name. Nothing we ship should be something you cannot take with you or keep running if we are no longer involved.",
-    },
-    {
-      q: "Why replace tools we already pay for?",
-      a: "Most businesses end up running on a stack of disconnected subscriptions that each hold a piece of their customers, revenue or operations. Consolidating means fewer monthly bills, fewer logins, and no platform deciding what you are allowed to do with your own audience and data.",
-    },
-    {
-      q: "Can you work on an existing website or brand?",
-      a: "Yes. We can start from what you already have, whether that is a live site, an existing brand, or a project that stalled halfway. We will tell you honestly when a rebuild is the better call rather than quietly patching something that needs replacing.",
-    },
-    {
-      q: "How do we start?",
-      a: "Book a demo. We walk through what you are trying to fix, what it is costing you today, and which parts of the ecosystem are genuinely worth doing first. There is no obligation, and you leave with a clear plan either way.",
-    },
+    { q: "What does Rajmudra do?", a: "Rajmudra builds the digital infrastructure a business runs on: AI agents, custom software, websites and online stores. It also has a multimedia agency for video, branding, animation, social media, ads and SEO. Rajmudra Media LLP is based in Nagpur, Maharashtra, and was founded by Shubham Datarkar." },
+    { q: "What does AI-first mean in practice?", a: "It means we first look for the repeat work software can do for you: answering common enquiries, sorting leads, filling sheets, chasing documents. We build that in from the start, with a person approving anything that matters. Where plain software does the job better, we use plain software." },
+    { q: "How much does a project cost?", a: "Websites and online stores start at ₹25,000. Custom software and AI systems start at ₹1.5 lakh. Monthly work such as SEO, social media or ads starts at ₹20,000 a month, with ad spend separate. You get a fixed written quote before any work begins." },
+    { q: "Who owns the code, the domain and the accounts?", a: "You do. The code, domain, content, data, ad accounts and analytics are in your name. If you stop working with us, everything stays with you and keeps running." },
+    { q: "Do we need both the infrastructure and the media side?", a: "No. Most projects begin with one: a website, an automation, a film or a campaign. The advantage of having both is that the people making the ad can talk to the people building the page it leads to." },
+    { q: "Do you work with businesses outside Nagpur?", a: "Yes. We meet clients in Nagpur in person and work with companies across India over calls, shared documents and WhatsApp." },
+    { q: "How soon will we hear back?", a: "Within one business day. A person reads every enquiry and replies with questions, a rough range or an honest no." },
   ],
 };

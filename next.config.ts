@@ -25,11 +25,18 @@ const nextConfig: NextConfig = {
       { source: "/digital-marketing2", destination: "/digital-marketing-company-in-nagpur", permanent: true },
       { source: "/performance-marketing-company-in-nagpur", destination: "/digital-marketing-company-in-nagpur", permanent: true },
       // Free-website offer consolidated onto the 30-days challenge page.
-      { source: "/free-website-nagpur", destination: "/30-days-30-websites", permanent: true },
+      { source: "/free-website-nagpur", destination: "/28-days-28-websites", permanent: true },
+      { source: "/30-days-30-websites", destination: "/28-days-28-websites", permanent: true },
       // Retired pages, sent to their closest live equivalent (2026-10-10).
-      // /ai-automation-agency-in-nagpur has none, so it 404s instead.
       { source: "/digital-marketing-nagpur", destination: "/digital-marketing-company-in-nagpur", permanent: true },
-      { source: "/ai-marketing-automation-company-in-nagpur", destination: "/digital-marketing-company-in-nagpur", permanent: true },
+      { source: "/ai-marketing-automation-company-in-nagpur", destination: "/ai-automation-agency-in-nagpur", permanent: true },
+      { source: "/multimedia-agency-in-nagpur", destination: "/multimedia-agency", permanent: true },
+      // Case studies withdrawn because their results could not be backed up (2026-12-28).
+      { source: "/case-studies/:slug(occasion-cakes|khiladi-adda|stone-acres|corart)", destination: "/case-studies", permanent: true },
+      // Our community lives on Meeticulous. Temporary, so the old area can come back.
+      { source: "/members/community/:path*", destination: "https://meeticulous.com/community", permanent: false },
+      { source: "/register", destination: "https://meeticulous.com/community", permanent: false },
+      { source: "/community", destination: "https://meeticulous.com/community", permanent: false },
       { source: "/creators", destination: "/coffee-and-toffee", permanent: true },
       { source: "/digital-marketing", destination: "/digital-marketing-company-in-nagpur", permanent: true },
       // Admin moved out of the member area into its own console (2026-10-11).

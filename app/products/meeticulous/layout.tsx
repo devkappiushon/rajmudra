@@ -1,17 +1,12 @@
 import type { ReactNode } from "react";
 import { Navbar } from "@/components/nav/navbar";
 import { Footer } from "@/components/footer";
-import "./case-study.css";
 
-export default function CaseStudyLayout({ children }: { children: ReactNode }) {
+export default function ProductLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <Navbar />
-      <div
-        className="sx flex-1"
-      >
-        <main className="sx-main">{children}</main>
-      </div>
+      <main className="flex-1">{children}</main>
       <Footer />
     </>
   );

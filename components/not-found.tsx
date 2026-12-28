@@ -1,304 +1,42 @@
-"use client";
+import Link from "next/link";
+import { Footer } from "@/components/footer";
+import { Label } from "@/components/kit/label";
+import { Button } from "@/components/kit/sections";
+import { Navbar } from "@/components/nav/navbar";
 
-import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+const LINKS = [
+  { label: "What we build", href: "/infrastructure" },
+  { label: "What we make", href: "/multimedia-agency" },
+  { label: "Our work", href: "/case-studies" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Every page", href: "/sitemap" },
+];
 
+// The root 404 renders outside the public layout, so it brings its own menu and footer.
 export default function NotFoundPage() {
   return (
-    <div className="relative flex h-screen w-full items-center justify-center overflow-hidden bg-black">
-      <MessageDisplay />
-      <CharactersAnimation />
-      <CircleAnimation />
-    </div>
+    <>
+      <Navbar />
+      <main className="flex-1 bg-[var(--desi-cream)]">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-6 py-14 md:gap-14 md:py-20 lg:grid-cols-[1.35fr_0.65fr]">
+          <div>
+            <p className="mb-3 font-semibold text-brand-text">Error 404</p>
+            <h1 className="k-h1 k-h1-sm">This page has left the station</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/75 md:text-xl">
+              The address may be old or mistyped. We rebuilt this website recently, so some pages have moved. Try one of these, or tell us what you were looking for.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button cta={{ label: "Go to the homepage", href: "/" }} />
+              <Button cta={{ label: "Contact us", href: "/contact" }} kind="ghost" />
+            </div>
+            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t-2 border-[#0f1111] pt-5">
+              {LINKS.map((l) => <li key={l.href}><Link href={l.href} className="k-link font-semibold">{l.label}</Link></li>)}
+            </ul>
+          </div>
+          <Label scene="train" name="Wrong stop" ground="orange" right="404" className="mx-auto h-auto w-full max-w-[300px] lg:max-w-none" />
+        </div>
+      </main>
+      <Footer />
+    </>
   );
-}
-
-function MessageDisplay() {
-  const router = useRouter();
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 1200);
-    return () => clearTimeout(timer);
-  }, []);
-
-  return (
-    <div className="absolute z-[100] flex h-[90%] w-[90%] flex-col items-center justify-center">
-      <div
-        className={`flex flex-col items-center transition-opacity duration-500 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <div className="m-[1%] text-[35px] font-semibold text-black">
-          Page Not Found
-        </div>
-        <div className="m-[1%] text-[80px] font-bold text-primary">404</div>
-        <div className="m-[1%] w-[90%] min-w-[40%] text-center text-[15px] text-black sm:w-1/2">
-          The page you are looking for might have been removed, had its name
-          changed, or is temporarily unavailable.
-        </div>
-        <div className="mt-8 flex gap-6">
-          <button
-            onClick={() => router.back()}
-            className="btn btn-outline inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-4"
-            >
-              <path d="m12 19-7-7 7-7" />
-              <path d="M19 12H5" />
-            </svg>
-            Go Back
-          </button>
-          <button
-            onClick={() => router.push("/")}
-            className="btn btn-primary inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-brand-foreground"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-4"
-            >
-              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-              <polyline points="9 22 9 12 15 12 15 22" />
-            </svg>
-            Go Home
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-type StickFigure = {
-  top?: string;
-  bottom?: string;
-  src: string;
-  transform?: string;
-  speedX: number;
-  speedRotation?: number;
-};
-
-function CharactersAnimation() {
-  const charactersRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const stickFigures: StickFigure[] = [
-      {
-        top: "0%",
-        src: "/404/stick0.svg",
-        transform: "rotateZ(-90deg)",
-        speedX: 1500,
-      },
-      {
-        top: "10%",
-        src: "/404/stick1.svg",
-        speedX: 3000,
-        speedRotation: 2000,
-      },
-      {
-        top: "20%",
-        src: "/404/stick2.svg",
-        speedX: 5000,
-        speedRotation: 1000,
-      },
-      {
-        top: "25%",
-        src: "/404/stick0.svg",
-        speedX: 2500,
-        speedRotation: 1500,
-      },
-      {
-        top: "35%",
-        src: "/404/stick0.svg",
-        speedX: 2000,
-        speedRotation: 300,
-      },
-      {
-        bottom: "5%",
-        src: "/404/stick3.svg",
-        speedX: 0,
-      },
-    ];
-
-    const container = charactersRef.current;
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    stickFigures.forEach((figure, index) => {
-      const stick = document.createElement("img");
-      stick.classList.add("characters");
-      stick.style.position = "absolute";
-      stick.style.width = "18%";
-      stick.style.height = "18%";
-
-      if (figure.top) stick.style.top = figure.top;
-      if (figure.bottom) stick.style.bottom = figure.bottom;
-      stick.src = figure.src;
-      if (figure.transform) stick.style.transform = figure.transform;
-
-      container.appendChild(stick);
-
-      if (index === 5) return;
-
-      stick.animate(
-        [{ left: "100%" }, { left: "-20%" }],
-        { duration: figure.speedX, easing: "linear", fill: "forwards" }
-      );
-
-      if (index === 0) return;
-
-      if (figure.speedRotation) {
-        stick.animate(
-          [{ transform: "rotate(0deg)" }, { transform: "rotate(-360deg)" }],
-          { duration: figure.speedRotation, iterations: Infinity, easing: "linear" }
-        );
-      }
-    });
-
-    return () => {
-      container.innerHTML = "";
-    };
-  }, []);
-
-  return <div ref={charactersRef} className="absolute h-[95%] w-[99%]" />;
-}
-
-interface Circulo {
-  x: number;
-  y: number;
-  size: number;
-}
-
-function CircleAnimation() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const requestIdRef = useRef<number | undefined>(undefined);
-  const timerRef = useRef(0);
-  const circulosRef = useRef<Circulo[]>([]);
-
-  const initArr = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    circulosRef.current = [];
-
-    for (let index = 0; index < 300; index++) {
-      const randomX =
-        Math.floor(Math.random() * (canvas.width * 3 - canvas.width * 1.2 + 1)) +
-        canvas.width * 1.2;
-
-      const randomY =
-        Math.floor(
-          Math.random() * (canvas.height - canvas.height * -0.2 + 1)
-        ) +
-        canvas.height * -0.2;
-
-      const size = canvas.width / 1000;
-
-      circulosRef.current.push({ x: randomX, y: randomY, size });
-    }
-  };
-
-  const draw = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const context = canvas.getContext("2d");
-    if (!context) return;
-
-    timerRef.current++;
-    context.setTransform(1, 0, 0, 1, 0, 0);
-
-    const distanceX = canvas.width / 80;
-    const growthRate = canvas.width / 1000;
-
-    context.fillStyle = "white";
-    context.clearRect(0, 0, canvas.width, canvas.height);
-
-    circulosRef.current.forEach((circulo) => {
-      context.beginPath();
-
-      if (timerRef.current < 65) {
-        circulo.x = circulo.x - distanceX;
-        circulo.size = circulo.size + growthRate;
-      }
-
-      if (timerRef.current > 65 && timerRef.current < 500) {
-        circulo.x = circulo.x - distanceX * 0.02;
-        circulo.size = circulo.size + growthRate * 0.2;
-      }
-
-      context.arc(circulo.x, circulo.y, circulo.size, 0, 360);
-      context.fill();
-    });
-
-    if (timerRef.current > 500) {
-      if (requestIdRef.current) {
-        cancelAnimationFrame(requestIdRef.current);
-      }
-      return;
-    }
-
-    requestIdRef.current = requestAnimationFrame(draw);
-  };
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    timerRef.current = 0;
-    initArr();
-    draw();
-
-    const handleResize = () => {
-      if (!canvas) return;
-
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      timerRef.current = 0;
-      if (requestIdRef.current) {
-        cancelAnimationFrame(requestIdRef.current);
-      }
-
-      const context = canvas.getContext("2d");
-      if (context) {
-        context.setTransform(1, 0, 0, 1, 0, 0);
-      }
-
-      initArr();
-      draw();
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      if (requestIdRef.current) {
-        cancelAnimationFrame(requestIdRef.current);
-      }
-    };
-  }, []);
-
-  return <canvas ref={canvasRef} className="h-full w-full" />;
 }

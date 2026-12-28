@@ -1,79 +1,68 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { social } from "@/lib/metadata";
-import { footerRows, type SiteLinkGroup } from "@/lib/site-links";
-import { getAllPosts } from "@/lib/blog";
-import { realCaseStudies } from "@/lib/services";
+import { KitPage, pageMetadata } from "@/components/kit/page";
+import type { PageContent, Section } from "@/components/kit/types";
 import { programPath, programs } from "@/lib/academy";
+import { getAllPosts } from "@/lib/blog";
 import { jobs } from "@/lib/jobs";
-import { PageMotif } from "@/components/desi";
+import { realCaseStudies } from "@/lib/services";
+import { footerRows, type SiteLinkGroup } from "@/lib/site-links";
 
-const TITLE = "Sitemap | Rajmudra";
-const DESC =
-  "Every page on rajmudramedia.com in one place: services, products, case studies, blog posts, Academy programs, careers, community and legal pages.";
-
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESC,
-  alternates: { canonical: "/sitemap" },
-  ...social({ path: "/sitemap", title: TITLE, description: DESC }),
+const base: PageContent = {
+  path: "/sitemap",
+  name: "Sitemap",
+  meta: {
+    title: "Sitemap: Every Page on This Website",
+    description: "Every page on rajmudramedia.com in one list: infrastructure and media services, products, case studies, Academy programs, open roles, blog posts and legal.",
+  },
+  hero: {
+    title: "Every page, in one list",
+    lead: "If the menu didn't have it, it's here.",
+    primary: { label: "Ask us instead", href: "/contact" },
+    secondary: { label: "Go to the homepage", href: "/" },
+    pic: { scene: "map", name: "Sitemap", ground: "teal" },
+  },
+  sections: [],
 };
 
+export const metadata = pageMetadata(base);
 export const revalidate = 3600;
 
-// Human sitemap. The footer groups come first, then the lists that change
-// often (case studies, programs, roles, posts). /sitemap.xml stays the
-// machine version for search engines.
+const wrap = "mx-auto w-full max-w-6xl px-6 py-16 md:py-20";
+const list = (links: SiteLinkGroup["links"]) => links.map((l) => <li key={l.href}><Link href={l.href} className="inline-block py-1.5 hover:text-brand-text hover:underline hover:underline-offset-4">{l.label}</Link></li>);
+
+// Human sitemap. Footer groups first, then the lists that change often.
+// /sitemap.xml is the machine version.
 export default async function SitemapPage() {
   const posts = await getAllPosts();
-
   const groups: SiteLinkGroup[] = [
     ...footerRows.flat(),
-    { title: "Case studies", links: realCaseStudies.map((c) => ({ label: c.name, href: c.href })) },
-    { title: "Academy programs", links: programs.map((p) => ({ label: p.title, href: programPath(p) })) },
-    { title: "Open roles", links: jobs.map((j) => ({ label: j.title, href: `/careers/${j.slug}` })) },
+    { title: "Work", href: "/case-studies", links: realCaseStudies.map((c) => ({ label: c.name, href: c.href })) },
+    { title: "Academy programs", href: "/academy/programs", links: programs.map((p) => ({ label: p.title, href: programPath(p) })) },
+    { title: "Open roles", href: "/careers", links: jobs.map((j) => ({ label: j.title, href: `/careers/${j.slug}` })) },
   ].filter((g) => g.links.length > 0);
 
-  return (
-    <div className="relative overflow-x-clip mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <PageMotif />
-      <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">Sitemap</p>
-      <h1 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">Everything on Rajmudra</h1>
-      <p className="mt-4 max-w-xl text-muted-foreground">
-        Every page on the site, grouped. Looking for the search engine version? It lives at{" "}
-        <a href="/sitemap.xml" className="text-brand-text hover:underline">/sitemap.xml</a>.
-      </p>
-
-      <div className="mt-14 columns-1 gap-6 sm:columns-2 lg:columns-3">
-        {groups.map((g) => (
-          <section key={g.title} className="mb-6 break-inside-avoid rounded-2xl border border-border bg-card p-6">
-            <h2 className="text-sm font-bold uppercase tracking-wide">{g.title}</h2>
-            <ul className="mt-4 space-y-2">
-              {g.links.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-sm text-muted-foreground hover:text-brand-text">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+  const sections: Section[] = [
+    { kind: "custom", node: (
+      <section>
+        <div className={`${wrap} columns-1 gap-10 sm:columns-2 lg:columns-3`}>
+          {groups.map((g) => (
+            <div key={g.title} className="mb-10 break-inside-avoid border-t-[3px] border-[#0f1111] pt-4">
+              <h2 className="k-h3">{g.href ? <Link href={g.href} className="k-link">{g.title}</Link> : g.title}</h2>
+              <ul className="mt-3">{list(g.links)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    ) },
+  ];
+  if (posts.length > 0) sections.push({ kind: "custom", node: (
+    <section className="bg-[var(--desi-cream)]">
+      <div className={wrap}>
+        <h2 className="k-h2"><Link href="/blog" className="k-link">Blog posts</Link></h2>
+        <ul className="mt-6 grid gap-x-10 border-t-[3px] border-[#0f1111] pt-4 md:grid-cols-2">{list(posts.map((p) => ({ label: p.title, href: `/blog/${p.slug}` })))}</ul>
       </div>
+    </section>
+  ) });
 
-      {posts.length > 0 && (
-        <section className="mt-4 rounded-2xl border border-border bg-card p-6 md:p-8">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-sm font-bold uppercase tracking-wide">Blog posts</h2>
-            <span className="text-xs text-muted-foreground">{posts.length} posts</span>
-          </div>
-          <ul className="mt-4 grid gap-x-8 gap-y-2 md:grid-cols-2">
-            {posts.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/blog/${p.slug}`} className="text-sm text-muted-foreground hover:text-brand-text">{p.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
-  );
+  return <KitPage page={{ ...base, sections }} />;
 }
