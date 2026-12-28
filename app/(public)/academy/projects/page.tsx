@@ -16,7 +16,7 @@ const page: PageContent = {
     lead: "These are the kinds of assignments our students will get. You don't have to wait for the Academy to open. Pick one, follow the steps and see how far you get.",
     primary: { label: "Register interest", href: "/academy#register" },
     secondary: { label: "See the programs", href: "/academy/programs" },
-    pic: { scene: "drawing", name: "Projects", ground: "marigold", right: "1 March" },
+    pic: { scene: "checklist", name: "Projects", ground: "marigold", right: "1 March" },
   },
   sections: [
     {

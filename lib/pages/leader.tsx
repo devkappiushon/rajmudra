@@ -67,7 +67,7 @@ export const page: PageContent = {
         "Stop the first time someone says no",
         "Don't sell the list or use it for bulk messages",
       ],
-      pic: { scene: "phone", name: "Ask first", ground: "orange" },
+      pic: { scene: "chat", name: "Ask first", ground: "orange" },
     },
     {
       kind: "rows",

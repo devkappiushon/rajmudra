@@ -15,7 +15,7 @@ export const page: PageContent = {
     lead: "We partner with agencies, consultants, accountants and freelancers in India. Send us the client, or keep the client and send us the work.",
     primary: { label: "Email us about it", href: mail },
     secondary: { label: "See our work", href: "/case-studies" },
-    pic: { scene: "truck", name: "Shared load", ground: "sky" },
+    pic: { scene: "bridge", name: "Shared load", ground: "sky" },
   },
   sections: [
     {

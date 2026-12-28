@@ -1,13 +1,13 @@
-import type { Scene } from "@/components/kit/label";
+import type { Ground, Scene } from "@/components/kit/label";
 import type { PageContent } from "@/components/kit/types";
 import { ApplyForm } from "@/components/careers/apply-form";
 import type { Job } from "@/lib/jobs";
 import { site } from "@/lib/site";
 
-const SCENE: Record<string, { scene: Scene; name: string }> = {
-  Sales: { scene: "map", name: "Sales" },
-  Development: { scene: "chip", name: "Development" },
-  Marketing: { scene: "loudspeaker", name: "Marketing" },
+const SCENE: Record<string, { scene: Scene; name: string; ground?: Ground }> = {
+  Sales: { scene: "map", name: "Sales", ground: "marigold" },
+  Development: { scene: "computer", name: "Development", ground: "teal" },
+  Marketing: { scene: "loudspeaker", name: "Marketing", ground: "magenta" },
 };
 
 const HERO_FACTS = ["Location", "Work type", "Employment", "Hours", "Probation", "Compensation"];
@@ -57,7 +57,7 @@ export function jobPage(job: Job): PageContent {
       lead: job.summary,
       primary: { label: "Apply for this role", href: "#apply" },
       secondary: { label: "Email your CV", href: mail },
-      pic: { ...pic, ground: "sky" },
+      pic: { ...pic, ground: pic.ground ?? "sky" },
       facts: job.facts.filter((f) => HERO_FACTS.includes(f.k)),
     },
     sections: [

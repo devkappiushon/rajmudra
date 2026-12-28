@@ -14,7 +14,7 @@ export const page: PageContent = {
     lead: "Enter a website and get a grade, three marks out of 100 and the first problems to fix, in plain words. The page has its own link, so you can send it to your partner or your developer.",
     primary: { label: "Make a report", href: "#report" },
     secondary: { label: "How to read the marks", href: "#marks" },
-    pic: { scene: "chart", name: "Site report", ground: "marigold" },
+    pic: { scene: "checklist", name: "Site report", ground: "marigold" },
   },
   sections: [
     { kind: "custom", node: <SeoReportClient /> },

@@ -44,7 +44,7 @@ export default async function BlogPage() {
             <h1 className="k-h1 k-h1-sm">Notes from the workshop</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed md:text-xl">Guides on AI for business, search, websites and marketing, from the people who build them.</p>
           </div>
-          <SceneArt scene="press" className="mx-auto w-full max-w-[340px] md:max-w-[440px]" />
+          <SceneArt scene="typewriter" className="mx-auto w-full max-w-[340px] md:max-w-[440px]" />
         </div>
       </section>
       <div className="bg-[#fffdf7]"><div className="mx-auto max-w-6xl px-6 py-14 md:py-20">

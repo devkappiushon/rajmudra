@@ -48,7 +48,7 @@ export const page: PageContent = {
     pic: { scene: "projector", name: "Film", ground: "indigo" },
     look: "reel",
     ground: "indigo",
-    frames: [{ scene: "desk", ground: "sky" }, { scene: "projector", ground: "orange" }, { scene: "phone", ground: "marigold" }, { scene: "shop", ground: "teal" }],
+    frames: [{ scene: "clapper", ground: "sky" }, { scene: "projector", ground: "orange" }, { scene: "phone", ground: "marigold" }, { scene: "shop", ground: "teal" }],
     facts: [
       { k: "Quote", v: "after a call, fixed before we shoot" },
       { k: "Reply", v: "within one business day" },

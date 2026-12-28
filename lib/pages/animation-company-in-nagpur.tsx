@@ -72,7 +72,7 @@ export const page: PageContent = {
         "There's a legal side too. India's IT rules, amended in February 2026, require platforms to label realistic AI-made video, and platforms can ask the person uploading to declare it. We tell you which files that may affect.",
       ],
       list: ["Hands, faces, text and logos, frame by frame", "Facts and claims, checked against what you gave us", "No real person's face or voice without their written consent", "No scene passed off as real customers, results or premises"],
-      pic: { scene: "lighthouse", name: "Second look", ground: "orange" },
+      pic: { scene: "search", name: "Second look", ground: "orange" },
       dark: true,
     },
     {

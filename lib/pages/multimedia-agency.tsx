@@ -46,9 +46,9 @@ export const page: PageContent = {
         { title: "Video production", body: "Brand films, ad films, product videos and reels, from script to final cut.", href: "/video-production-company-in-nagpur", scene: "projector", ground: "teal" },
         { title: "Branding and design", body: "Logo, colours, type, packaging and print, with written rules for using them.", href: "/branding-agency-in-nagpur", scene: "signboard", ground: "marigold" },
         { title: "Animation and AI video", body: "Explainers and motion graphics for things a camera can't show.", href: "/animation-company-in-nagpur", scene: "bioscope", ground: "sky" },
-        { title: "Social media", body: "A monthly calendar, made, published and answered on the channels your buyers use.", href: "/social-media-marketing-company-in-nagpur", scene: "loudspeaker", ground: "indigo" },
-        { title: "Google and Meta ads", body: "Paid campaigns joined with email and WhatsApp, reported in rupees per enquiry.", href: "/digital-marketing-company-in-nagpur", scene: "postbox", ground: "cream" },
-        { title: "SEO", body: "Pages and content that help people find you on Google and in AI answers.", href: "/seo-company-in-nagpur", scene: "map", ground: "orange" },
+        { title: "Social media", body: "A monthly calendar, made, published and answered on the channels your buyers use.", href: "/social-media-marketing-company-in-nagpur", scene: "calendar", ground: "indigo" },
+        { title: "Google and Meta ads", body: "Paid campaigns joined with email and WhatsApp, reported in rupees per enquiry.", href: "/digital-marketing-company-in-nagpur", scene: "loudspeaker", ground: "cream" },
+        { title: "SEO", body: "Pages and content that help people find you on Google and in AI answers.", href: "/seo-company-in-nagpur", scene: "search", ground: "orange" },
       ],
     },
     {

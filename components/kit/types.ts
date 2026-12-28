@@ -5,7 +5,8 @@ export type Family = "infra" | "media" | "product" | "company";
 export type Cta = { label: string; href: string };
 export type Pic =
   | { scene: Scene; name: string; ground?: Ground; left?: string; right?: string }
-  | { src: string; alt: string; width: number; height: number };
+  /** `phone` is the same site on a phone, 560 x 896, shown in front of the "screen" window. */
+  | { src: string; alt: string; width: number; height: number; phone?: string };
 
 /** One block of a page. Pages choose their own blocks and order. `id` makes it linkable. */
 export type Section = { id?: string } & (

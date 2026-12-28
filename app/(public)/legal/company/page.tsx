@@ -49,11 +49,11 @@ export default function CompanyPage() {
             <table className="w-full text-left text-sm">
               <tbody>
                 {rows.map(([k, v]) => (
-                  <tr key={k} className="border-b border-border/50 last:border-0">
-                    <th scope="row" className="w-40 px-5 py-3.5 align-top font-medium text-foreground sm:w-56">
+                  <tr key={k} className="border-b border-border/50 last:border-0 max-sm:block max-sm:py-3">
+                    <th scope="row" className="px-5 align-top font-medium text-foreground max-sm:block sm:w-56 sm:py-3.5">
                       {k}
                     </th>
-                    <td className="px-5 py-3.5 break-words">{v}</td>
+                    <td className="px-5 [overflow-wrap:anywhere] max-sm:block sm:py-3.5">{v}</td>
                   </tr>
                 ))}
               </tbody>
