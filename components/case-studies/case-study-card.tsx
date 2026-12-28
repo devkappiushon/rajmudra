@@ -29,7 +29,7 @@ export function CaseStudyCard({ cs }: { cs: CaseStudy }) {
     <Link href={cs.href} className="group flex h-full flex-col overflow-hidden rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] text-[#0f1111]">
       <div className="relative aspect-[8/5] overflow-hidden border-b-[3px] border-[#0f1111]" style={{ backgroundColor: cs.image ? undefined : BG[art.ground] }}>
         {cs.image ? (
-          <Image src={cs.image.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" className="object-cover object-top" />
+          <Image src={cs.image.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" className="object-cover object-left-top" />
         ) : (
           <SceneArt scene={art.scene} className="absolute inset-x-0 bottom-0 mx-auto h-[92%] w-auto" />
         )}
