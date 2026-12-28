@@ -2,8 +2,11 @@ import "server-only";
 import { cache } from "react";
 import { createPublicClient } from "@/lib/supabase/public";
 import { prepareBlogHtml, slugify, wordCount } from "@/lib/blog-html";
+import { filePosts, type FilePost } from "@/lib/blog-posts";
+import type { Ground, Scene } from "@/components/kit/label";
 
-// Database-backed blog (supabase/migrations/0008_blog.sql). Posts are written in
+// Two sources: posts in the code (lib/blog-posts.ts), and the database
+// (supabase/migrations/0008_blog.sql). Database posts are written in
 // the admin console (/admin/blog) and read here with the publishable key, so
 // RLS only ever returns published posts whose publish time has passed. Saving
 // in the editor revalidates the affected pages, and every blog page also
@@ -44,6 +47,9 @@ export type PostMeta = {
   /** Optional TL;DR bullets, shown above the article body. */
   takeaways?: string[];
   readingTime: number;
+  /** Posts from the code use a drawing in place of a cover image. */
+  scene?: Scene;
+  ground?: Ground;
 };
 
 export type Post = {
@@ -130,8 +136,33 @@ function toMeta(r: ListRow): PostMeta {
   };
 }
 
+function fileMeta(p: FilePost): PostMeta {
+  return {
+    slug: p.slug, title: p.title, description: p.description, excerpt: p.excerpt, date: p.date, updated: p.updated ?? p.date,
+    author: "Rajmudra", category: p.category, tags: p.tags, scene: p.scene, ground: p.ground,
+    readingTime: Math.max(1, Math.round(wordCount(p.html) / 200)),
+  };
+}
+
+function filePost(slug: string): Post | null {
+  const p = filePosts.find((x) => x.slug === slug);
+  if (!p) return null;
+  return {
+    meta: fileMeta(p), html: prepareBlogHtml(p.html), tldr: p.tldr, faq: p.faq, comments: [],
+    author: toAuthor({ name: "Rajmudra", title: "Digital infrastructure and multimedia agency, Nagpur", bio: "Written by the team that builds websites, software and campaigns at Rajmudra.", photo: "", url: "/about", same_as: [] }),
+    seo: { metaTitle: p.metaTitle, canonical: "", robots: "index,follow", ogImage: "", ogImageAlt: "", focusKeyword: p.keyword, keywords: [p.keyword, ...p.tags] },
+    wordCount: wordCount(p.html),
+  };
+}
+
 /** Every live post, newest first. */
 export const getAllPosts = cache(async (): Promise<PostMeta[]> => {
+  const stored = await getStoredPosts();
+  const local = filePosts.map(fileMeta).filter((p) => !stored.some((x) => x.slug === p.slug));
+  return [...stored, ...local].sort((a, b) => +new Date(b.date) - +new Date(a.date));
+});
+
+async function getStoredPosts(): Promise<PostMeta[]> {
   const db = createPublicClient();
   if (!db) return [];
   const { data, error } = await db
@@ -145,7 +176,7 @@ export const getAllPosts = cache(async (): Promise<PostMeta[]> => {
     return [];
   }
   return (data as unknown as ListRow[]).map(toMeta);
-});
+}
 
 export async function getAllSlugs(): Promise<string[]> {
   return (await getAllPosts()).map((p) => p.slug);
@@ -153,7 +184,7 @@ export async function getAllSlugs(): Promise<string[]> {
 
 export const getPost = cache(async (slug: string): Promise<Post | null> => {
   const db = createPublicClient();
-  if (!db || !/^[a-z0-9-]{1,120}$/.test(slug)) return null;
+  if (!db || !/^[a-z0-9-]{1,120}$/.test(slug)) return filePost(slug);
   const { data, error } = await db
     .from("blog_posts")
     .select(`${LIST_COLUMNS}, tldr, faq, comments, meta_title, canonical, robots, og_image, og_image_alt, focus_keyword, secondary_keywords, author_full:blog_authors(name, title, bio, photo, url, same_as)`)
@@ -162,7 +193,7 @@ export const getPost = cache(async (slug: string): Promise<Post | null> => {
     .lte("published_at", new Date().toISOString())
     .maybeSingle();
   if (error) console.error("[blog] getPost:", error.message);
-  if (!data) return null;
+  if (!data) return filePost(slug);
   const r = data as unknown as ListRow & {
     tldr: string;
     faq: { q: string; a: string }[];

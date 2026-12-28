@@ -2,13 +2,13 @@ import type { Author } from "@/lib/blog";
 
 export function AuthorCard({ author }: { author: Author }) {
   return (
-    <div className="mt-12 flex items-start gap-4 rounded-2xl border border-border bg-secondary/40 p-6">
+    <div className="mt-12 flex items-start gap-4 rounded-xl border-[3px] border-[#0f1111] bg-[#fbf4e6] p-6">
       {author.photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={author.photo} alt="" className="size-14 shrink-0 rounded-full border border-border object-cover" />
       ) : (
         <span
-          className="grid size-14 shrink-0 place-items-center rounded-full text-lg font-black text-white"
+          className="grid size-14 shrink-0 place-items-center rounded-full border-[3px] border-[#0f1111] text-lg font-black text-[#0f1111]"
           style={{ backgroundColor: author.accent }}
           aria-hidden
         >

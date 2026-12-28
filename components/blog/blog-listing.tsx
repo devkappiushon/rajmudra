@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { PostMeta } from "@/lib/blog";
+import { PostCard, Thumb } from "@/components/blog/post-card";
 import { RevealHeading } from "@/components/anim/reveal-heading";
 
 // Client-side blog index: featured post, category tabs, load-more, hover cards.
@@ -18,55 +19,19 @@ function fmt(date: string): string {
     : d.toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" });
 }
 
-function Thumb({ post, className = "", eager = false }: { post: PostMeta; className?: string; eager?: boolean }) {
-  return post.cover ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={post.cover}
-      alt={post.title}
-      loading={eager ? "eager" : "lazy"}
-      decoding="async"
-      className={`w-full object-cover ${className}`}
-    />
-  ) : (
-    <div className={`flex w-full items-center justify-center bg-[#ffb703] ${className}`}>
-      <span className="text-lg font-black tracking-tight text-[#0f1111]">
-        Rajmudra
-      </span>
-    </div>
-  );
-}
-
-function Card({ post }: { post: PostMeta }) {
-  return (
-    <Link
-      href={`/blog/${post.slug}`}
-      className="group flex flex-col overflow-hidden rounded-xl border-[3px] border-[#0f1111] bg-card text-left"
-    >
-      <Thumb post={post} className="aspect-[16/9] border-b-[3px] border-[#0f1111]" />
-      <div className="flex flex-1 flex-col p-5">
-        <span className="text-sm font-semibold text-brand-text">{post.category}</span>
-        <h3 className="k-h3 mt-2 group-hover:underline">{post.title}</h3>
-        <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{post.excerpt}</p>
-      </div>
-
-    </Link>
-  );
-}
-
 function Featured({ post }: { post: PostMeta }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group grid overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-brand/50 md:grid-cols-2"
+      className="group grid overflow-hidden rounded-xl border-[3px] border-[#0f1111] bg-card md:grid-cols-2"
     >
-      <Thumb post={post} eager className="h-full min-h-[220px]" />
+      <Thumb post={post} eager className="h-full min-h-[260px] border-b-[3px] border-[#0f1111] md:min-h-[360px] md:border-b-0 md:border-r-[3px]" />
       <div className="flex flex-col justify-center p-7 md:p-10">
-        <span className="text-xs font-bold uppercase tracking-wide text-brand-text">Featured · {post.category}</span>
-        <RevealHeading as="h2" className="mt-3 text-2xl font-black leading-tight tracking-tight md:text-3xl">{post.title}</RevealHeading>
-        <p className="mt-3 text-sm text-muted-foreground md:text-base">{post.excerpt}</p>
-        <span className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
-          {fmt(post.date)} · {post.readingTime} min read
+        <span className="font-semibold text-brand-text">{post.category}</span>
+        <RevealHeading as="h2" className="k-h2 mt-3 group-hover:underline">{post.title}</RevealHeading>
+        <p className="mt-4 text-foreground/75 md:text-lg">{post.excerpt}</p>
+        <span className="mt-5 flex items-center gap-3 text-sm text-muted-foreground">
+          {fmt(post.date)}, {post.readingTime} min read
           <span className="inline-flex items-center gap-1 font-semibold text-brand-text">
             Read <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
@@ -89,9 +54,9 @@ export function BlogListing({ posts }: { posts: PostMeta[] }) {
   const shown = rest.slice(0, count);
 
   return (
-    <div className="mt-14">
+    <div>
       {/* category tabs */}
-      {categories.length > 2 && (
+      {posts.length > PAGE && (
         <div className="flex flex-wrap gap-2">
           {categories.map((c) => (
             <button
@@ -112,11 +77,11 @@ export function BlogListing({ posts }: { posts: PostMeta[] }) {
         <p className="mt-16 text-muted-foreground">No posts in this category yet.</p>
       ) : (
         <>
-          {featured && <div className="mt-8"><Featured post={featured} /></div>}
+          {featured && <div><Featured post={featured} /></div>}
 
           {shown.length > 0 && (
             <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {shown.map((p) => <Card key={p.slug} post={p} />)}
+              {shown.map((p) => <PostCard key={p.slug} post={p} />)}
             </div>
           )}
 

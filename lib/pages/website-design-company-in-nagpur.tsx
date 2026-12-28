@@ -124,6 +124,7 @@ export const page: PageContent = {
       kind: "links",
       title: "Where to go next",
       items: [
+        { label: "What a website costs in Nagpur", href: "/blog/website-cost-nagpur", note: "And what you pay every year after" },
         { label: "Website development in Nagpur", href: "/web-development-company-in-nagpur", note: "How the site is built: speed, editing, hosting and handover" },
         { label: "Branding and logo design", href: "/branding-agency-in-nagpur", note: "If the business needs an identity before it needs a website" },
         { label: "Shopify stores", href: "/shopify-development-company-in-nagpur", note: "If people should be able to buy from the page" },

@@ -125,6 +125,7 @@ export const page: PageContent = {
       kind: "links",
       title: "Related work",
       items: [
+        { label: "Film a month of reels in one day", href: "/blog/film-a-month-of-reels-in-one-day", note: "A shoot plan you can copy" },
         { label: "Animation and explainers", href: "/animation-company-in-nagpur", note: "When there's nothing to point a camera at" },
         { label: "Digital marketing", href: "/digital-marketing-company-in-nagpur", note: "Run the finished film as an ad" },
         { label: "Branding", href: "/branding-agency-in-nagpur", note: "Titles, colours and logo that match the film" },

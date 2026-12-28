@@ -22,6 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ tag: stri
     title: { absolute: title },
     description,
     alternates: { canonical: `/blog/tag/${tag}` },
+    // A tag with one or two posts repeats the blog page, so keep it out of search until it fills up.
+    ...((await getPostsByTag(tag)).length < 3 ? { robots: { index: false, follow: true } } : {}),
     ...social({ path: `/blog/tag/${tag}`, title, description }),
   };
 }

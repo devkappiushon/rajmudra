@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SceneArt } from "@/components/kit/label";
 import type { Metadata } from "next";
 import { social } from "@/lib/metadata";
@@ -28,14 +27,6 @@ export async function generateMetadata(): Promise<Metadata> {
 // scheduled posts appear on time.
 export const revalidate = 300;
 
-// Shown until the first post is published.
-const START = [
-  { title: "Six checks before you pay a web developer", note: "Speed, forms, backups and who owns your domain", href: "/web-development-company-in-nagpur#checks" },
-  { title: "Which jobs to give an AI agent", note: "And which ones to keep with a person", href: "/ai-automation-agency-in-nagpur" },
-  { title: "How to brief a branding agency", note: "Five questions that fit on one page", href: "/branding-agency-in-nagpur" },
-  { title: "What moves a quote up or down", note: "Seven things that change the price of a website or software", href: "/pricing" },
-];
-
 export default async function BlogPage() {
   const posts = await getAllPosts();
 
@@ -57,23 +48,7 @@ export default async function BlogPage() {
         </div>
       </section>
       <div className="bg-[#fffdf7]"><div className="mx-auto max-w-6xl px-6 py-14 md:py-20">
-        {posts.length === 0 ? (
-          <>
-            <h2 className="k-h2">Start with these</h2>
-            <ul className="mt-8 border-t-[3px] border-[#0f1111]">
-              {START.map((s) => (
-                <li key={s.href} className="border-b-2 border-[#0f1111]/20">
-                  <Link href={s.href} className="group grid gap-2 py-6 md:grid-cols-[1.1fr_0.9fr] md:gap-10">
-                    <span className="k-h3 group-hover:underline group-hover:decoration-[#fe5100] group-hover:underline-offset-4">{s.title}</span>
-                    <span className="text-foreground/75">{s.note}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <BlogListing posts={posts} />
-        )}
+        <BlogListing posts={posts} />
       </div></div>
     </>
   );
