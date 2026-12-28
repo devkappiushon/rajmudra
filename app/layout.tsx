@@ -13,7 +13,7 @@ import "./globals.css";
 // a CSS @import (dropped in dev, slower in production). Google silently leaves a
 // family out when an axis range is wrong: Bricolage's optical size is 12..96.
 const FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Poppins:wght@400;500;600;700;800&display=swap";
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Anek+Devanagari:wght@700;800&family=Poppins:wght@400;500;600;700;800&display=swap";
 
 const siteUrl = "https://rajmudramedia.com";
 
