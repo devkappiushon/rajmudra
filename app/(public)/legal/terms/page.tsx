@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function TermsPage() {
-  const updated = "October 11, 2026";
+  const updated = "December 28, 2026";
 
   return (
     <div>
@@ -47,7 +47,7 @@ export default function TermsPage() {
         <p>
           Rajmudra provides a suite of digital products including but not
           limited to booking systems, payment processing, event management,
-          community platforms, and digital marketing tools. Specific features
+          and digital marketing tools. Specific features
           and pricing are described on our{" "}
           <a href="/pricing" className="text-brand-text hover:underline">
             pricing page

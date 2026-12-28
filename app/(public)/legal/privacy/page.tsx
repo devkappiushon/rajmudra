@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  const updated = "October 11, 2026";
+  const updated = "December 28, 2026";
 
   return (
     <div>
@@ -83,14 +83,14 @@ export default function PrivacyPage() {
           If you create a Rajmudra account we store your name, email address and
           sign-in details (a securely hashed password if you choose one; we never
           see or store it in readable form), your membership status, the files you
-          download, and anything you post in the member community, which other
+          download, and anything you posted in the member area, which other
           signed-in members can read.
         </p>
         <p>
           If you sign in with Google, we receive only your name, email address and
           profile picture from Google (the &quot;openid&quot;, &quot;email&quot; and
           &quot;profile&quot; permissions). We use them solely to create and sign you
-          in to your account and to show your name and picture in the community. We
+          in to your account and to show your name and picture in the member area. We
           do not access your Gmail, contacts, calendar, Drive or any other Google
           data, we never post anything on your behalf, and we do not sell or share
           Google user data with anyone, or use it for advertising. Our use of
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
         <p>
           Account data is stored with our database provider (Supabase). You can
           delete your account at any time from the Account page in the member area,
-          which permanently removes your profile, membership and community posts.
+          which permanently removes your profile, membership and anything you posted.
           Payment records we must keep for tax purposes are retained without the
           link to your account.
         </p>
