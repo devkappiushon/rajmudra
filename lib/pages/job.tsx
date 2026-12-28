@@ -50,7 +50,7 @@ export function jobPage(job: Job): PageContent {
     parent: { name: "Careers", path: "/careers" },
     meta: {
       title: `${job.title} Job in Nagpur`,
-      description: `${job.summary} ${job.compensationHeadline}. Apply online.`,
+      description: `Apply for the ${job.title} role at Rajmudra in Nagpur. See the work, hours, pay and what we look for, then apply from this page.`,
     },
     hero: {
       title: job.title,
