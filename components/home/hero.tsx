@@ -15,7 +15,8 @@ import { Fort } from "@/components/desi";
 const TYPED = ["business", "startup", "school", "clinic", "store", "team"];
 
 function Typewriter() {
-  const [text, setText] = useState("");
+  // Starts with a whole word, so search engines and slow phones read a full headline.
+  const [text, setText] = useState(TYPED[0]);
   const [wordIdx, setWordIdx] = useState(0);
   const [deleting, setDeleting] = useState(false);
 
