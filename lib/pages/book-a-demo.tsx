@@ -22,7 +22,7 @@ export const page: PageContent = {
     lead: "Pick a time and we'll show you the product or the kind of work you're considering. You book on Meeticulous, which we built, so the demo has already started.",
     primary: { label: "Pick a time", href: BOOKING_URL },
     secondary: { label: "Ask us to contact you", href: "#contact" },
-    pic: { scene: "train", name: "On time", ground: "cream" },
+    pic: { scene: "computer", name: "On time", ground: "cream" },
   },
   sections: [
     {

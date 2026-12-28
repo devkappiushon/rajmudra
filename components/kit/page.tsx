@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero, Sections } from "@/components/kit/sections";
+import { familyOf, Hero, Sections } from "@/components/kit/sections";
 import type { PageContent } from "@/components/kit/types";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd, faqLd, localBusinessLd, orgRef, organizationLd, webPageLd } from "@/lib/jsonld";
@@ -45,7 +45,7 @@ export function KitPage({ page }: { page: PageContent }) {
       {page.schema?.local && <JsonLd data={localBusinessLd()} />}
       {faqs.length > 0 && <JsonLd data={faqLd(faqs)} />}
       <Hero page={page} />
-      <Sections items={page.sections} />
+      <Sections items={page.sections} family={familyOf(page)} />
     </div>
   );
 }

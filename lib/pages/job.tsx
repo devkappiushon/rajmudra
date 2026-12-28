@@ -42,7 +42,7 @@ function Apply({ job, mail }: { job: Job; mail: string }) {
 /** The page for one role, built from lib/jobs.ts. */
 export function jobPage(job: Job): PageContent {
   const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent(`Application: ${job.title}`)}`;
-  const pic = SCENE[job.department] ?? { scene: "clock", name: job.department };
+  const pic = SCENE[job.department] ?? { scene: "desk", name: job.department };
   const extra = [...(job.requirementsExtra ?? []), ...(job.sections ?? [])];
   return {
     path: `/careers/${job.slug}`,

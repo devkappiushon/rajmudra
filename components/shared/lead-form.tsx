@@ -23,6 +23,8 @@ type Props = {
   idPrefix: string;
   /** Where the lead came from, included in the notification email. */
   source: string;
+  /** Background class, so each part of the site has its own form colour. */
+  tint?: string;
 };
 
 type FormState = { values: Record<FieldName, string>; errors: Partial<Record<FieldName, string>> };
@@ -101,7 +103,7 @@ export function LeadForm(p: Props) {
 
   if (status === "success") {
     return (
-      <section id="contact" className="border-t-[3px] border-[#0f1111] bg-[#bfe0dc] text-[#0f1111]">
+      <section id="contact" className={`border-t-[3px] border-[#0f1111] text-[#0f1111] ${p.tint ?? "bg-[#bfe0dc]"}`}>
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
           <Reveal className="rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7] px-8 py-16 text-center">
             <span className="mx-auto grid size-14 place-items-center rounded-full bg-rating/10 text-rating">
@@ -130,7 +132,7 @@ export function LeadForm(p: Props) {
   );
 
   return (
-    <section id="contact" className="border-t-[3px] border-[#0f1111] bg-[#bfe0dc] text-[#0f1111]">
+    <section id="contact" className={`border-t-[3px] border-[#0f1111] text-[#0f1111] ${p.tint ?? "bg-[#bfe0dc]"}`}>
       <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <Reveal>
@@ -200,7 +202,7 @@ export function LeadForm(p: Props) {
               </div>
               <button
                 type="submit" disabled={status === "submitting"}
-                className="group btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#fe5100] px-6 py-4 font-semibold text-[#0f1111] disabled:opacity-60"
+                className="group btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0f1111] px-6 py-4 font-semibold text-[#fffdf7] disabled:opacity-60"
               >
                 {status === "submitting" ? (
                   <><Loader2 className="size-4 animate-spin" /> Sending…</>

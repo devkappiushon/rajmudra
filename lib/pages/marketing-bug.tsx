@@ -17,6 +17,8 @@ export const page: PageContent = {
     primary: { label: "Get the newsletter", href: "#mb-subscribe" },
     secondary: { label: "Read our blog", href: "/blog" },
     pic: { scene: "press", name: "Marketing Bug", ground: "cream" },
+    look: "band",
+    ground: "cream",
     facts: [
       { k: "Price", v: "Free" },
       { k: "How often", v: "A couple of emails a month at most" },

@@ -1,8 +1,10 @@
+import { SystemMap } from "@/components/kit/system-map";
 import type { PageContent } from "@/components/kit/types";
 
 export const page: PageContent = {
   path: "/infrastructure",
   name: "Infrastructure",
+  family: "infra",
   meta: {
     title: "AI-First Digital Infrastructure Company in Nagpur",
     description: "We build the systems a business runs on: AI agents, custom software, web apps, websites and stores. Fixed quote first, and you own everything we build.",
@@ -14,6 +16,8 @@ export const page: PageContent = {
     primary: { label: "Tell us what's slow", href: "#contact" },
     secondary: { label: "See client work", href: "/case-studies" },
     pic: { scene: "server", name: "Infrastructure", ground: "marigold" },
+    look: "band",
+    ground: "marigold",
     facts: [
       { k: "Websites and stores", v: "from ₹25,000" },
       { k: "Software and AI systems", v: "from ₹1.5 lakh" },
@@ -21,6 +25,7 @@ export const page: PageContent = {
     ],
   },
   sections: [
+    { kind: "custom", node: <SystemMap /> },
     {
       kind: "answer",
       q: "What is digital infrastructure for a business?",
@@ -33,20 +38,13 @@ export const page: PageContent = {
       ],
     },
     {
-      kind: "tiles",
-      title: "Systems that do the work",
-      intro: "These run on a server in the background. Your customers may never see them, but they notice when a reply is quick and an order isn't lost.",
-      items: [
-        { title: "AI agents and automation", body: "Answers enquiries at 11 pm, fills in the CRM and drafts the follow-up. A person approves whatever matters.", href: "/ai-automation-agency-in-nagpur", scene: "chip", ground: "marigold" },
-        { title: "Custom software and AI apps", body: "Internal tools, portals and products shaped around how your firm already works, for teams anywhere in India.", href: "/custom-software-ai-apps", scene: "computer", ground: "sky" },
-        { title: "Web apps", body: "Software that opens in a browser, with logins, roles and payments. Planned in person if you're in Nagpur.", href: "/web-app-development-company-in-nagpur", scene: "laptop", ground: "orange" },
-      ],
-    },
-    {
       kind: "rows",
-      title: "Systems your customers meet first",
-      intro: "The front of the business has to be quick, clear and easy to find.",
+      title: "What we build",
+      intro: "Take one of these, or several that work together.",
       items: [
+        { title: "AI agents and automation", href: "/ai-automation-agency-in-nagpur", body: "Answers enquiries at 11 pm, fills in the CRM and drafts the follow-up. A person approves whatever matters." },
+        { title: "Custom software and AI apps", href: "/custom-software-ai-apps", body: "Internal tools, portals and products shaped around how your firm already works, for teams anywhere in India." },
+        { title: "Web apps", href: "/web-app-development-company-in-nagpur", body: "Software that opens in a browser, with logins, roles and payments. Planned in person if you're in Nagpur." },
         { title: "Website design", href: "/website-design-company-in-nagpur", body: "Pages planned around the questions a buyer asks before calling you. We write, design and lay them out for the phone first." },
         { title: "Website development", href: "/web-development-company-in-nagpur", body: "The build itself: loading speed, forms that reach you, editing without a developer, and a careful move from your old site." },
         { title: "Shopify stores", href: "/shopify-development-company-in-nagpur", body: "A store with UPI, cash on delivery and shipping set up, for a new brand or a shop that has been selling on Instagram so far." },

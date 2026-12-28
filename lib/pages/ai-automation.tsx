@@ -79,6 +79,8 @@ export const page: PageContent = {
     primary: { label: "Describe the job", href: "#contact" },
     secondary: { label: "See an example", href: "#example" },
     pic: { scene: "chip", name: "AI agents", ground: "teal" },
+    look: "band",
+    ground: "sky",
     facts: [
       { k: "Build", v: "from ₹1.5 lakh" },
       { k: "AI and message usage", v: "billed at cost" },
@@ -102,11 +104,9 @@ export const page: PageContent = {
         ["First reply to enquiries", "Yes", "The questions repeat and the answers are already written down somewhere"],
         ["Booking and rescheduling", "Yes", "The calendar settles what is free, so there is little to get wrong"],
         ["Reading purchase orders or invoices into a sheet", "Yes, with a check", "It saves typing. A person should still compare totals and GST numbers"],
-        ["Drafting quotations", "Draft only", "The agent fills the format and a person sets the price and sends it"],
         ["Payment reminders", "Yes, within limits", "Fixed wording and a fixed schedule work well. A dispute goes to a person"],
         ["Medical, legal or loan decisions", "No", "A wrong answer can harm someone, and a qualified person has to be responsible"],
         ["An angry customer", "No", "The agent should notice it and hand over at once"],
-        ["A job done twice a month", "Rarely", "The build costs more than the time it saves"],
       ],
     },
     {
@@ -123,7 +123,7 @@ export const page: PageContent = {
     {
       kind: "rows",
       title: "Tools an agent can work with",
-      intro: "You keep the tools you have. If a product has an API, a doorway other software can use, we can usually connect it. We check yours before quoting.",
+      intro: "You keep the tools you have. We check that yours can be connected before we quote.",
       items: [
         { title: "Where people write to you", body: "WhatsApp through Meta's official business platform, your website chat, forms and email." },
         { title: "Where you keep records", body: "Google Sheets, a CRM such as Zoho or HubSpot, or a system we build for you." },

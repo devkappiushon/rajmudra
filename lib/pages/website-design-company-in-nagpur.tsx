@@ -39,6 +39,8 @@ export const page: PageContent = {
     primary: { label: "Tell us about your site", href: "#contact" },
     secondary: { label: "See client sites", href: "/case-studies" },
     pic: { src: "/work/eureka-coworking.jpg", alt: "Home page of Eureka Coworking, designed by Rajmudra, with separate buttons for Nagpur and Pune locations", width: 1280, height: 800 },
+    look: "screen",
+    ground: "marigold",
     facts: [
       { k: "Price", v: "from ₹25,000" },
       { k: "Quote", v: "fixed, in writing" },

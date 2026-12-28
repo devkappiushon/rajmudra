@@ -1,8 +1,10 @@
+import { SampleCampaign } from "@/components/kit/sample-campaign";
 import type { PageContent } from "@/components/kit/types";
 
 export const page: PageContent = {
   path: "/multimedia-agency",
   name: "Multimedia agency",
+  family: "media",
   meta: {
     title: "Multimedia Agency in Nagpur for Film, Design and Ads",
     description: "A multimedia agency in Nagpur for video, branding, animation, social media, ads and SEO. The same team also builds the website your campaign sends people to.",
@@ -14,6 +16,15 @@ export const page: PageContent = {
     primary: { label: "Tell us what you need", href: "#contact" },
     secondary: { label: "See starting prices", href: "/pricing" },
     pic: { scene: "radio", name: "Media", ground: "marigold" },
+    look: "reel",
+    ground: "orange",
+    frames: [
+      { scene: "signboard", ground: "marigold" },
+      { scene: "projector", ground: "teal" },
+      { scene: "bioscope", ground: "sky" },
+      { scene: "phone", ground: "indigo" },
+      { scene: "loudspeaker", ground: "magenta" },
+    ],
     facts: [
       { k: "Monthly work", v: "from ₹20,000, ad spend separate" },
       { k: "Films, identity, animation", v: "quoted after a call" },
@@ -26,6 +37,7 @@ export const page: PageContent = {
       q: "What does a multimedia agency do?",
       a: "A multimedia agency plans and makes a brand's communication across formats: video, graphic design, animation, written copy, social posts and advertising. Rajmudra Media does this from Nagpur and also builds websites, so the campaign and the page it leads to are planned as one job, with one brief and one point of contact.",
     },
+    { kind: "custom", node: <SampleCampaign /> },
     {
       kind: "tiles",
       title: "Six kinds of work, one brief",

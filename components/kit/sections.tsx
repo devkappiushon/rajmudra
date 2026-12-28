@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
-import { Label, SceneArt, type Ground } from "@/components/kit/label";
-import type { Cta, PageContent, Pic, Section } from "@/components/kit/types";
+import { Label, SceneArt, type Ground, type Scene } from "@/components/kit/label";
+import type { Cta, Family, PageContent, Pic, Section } from "@/components/kit/types";
 import { CaseStudyCard } from "@/components/case-studies/case-study-card";
 import { LeadForm } from "@/components/shared/lead-form";
 import { InPageAnchor } from "@/components/shared/in-page-anchor";
@@ -52,33 +52,100 @@ export function Heading({ title, intro, className }: { title: string; intro?: st
   );
 }
 
+export function familyOf(p: PageContent): Family {
+  if (p.family) return p.family;
+  if (p.parent?.path === "/infrastructure") return "infra";
+  if (p.parent?.path === "/multimedia-agency") return "media";
+  if (p.parent?.path === "/solutions") return "product";
+  return "company";
+}
+
+function HeroWords({ page, big, center }: { page: PageContent; big?: boolean; center?: boolean }) {
+  const h = page.hero;
+  const look = h.look ?? "split";
+  const onColour = look !== "split";
+  return (
+    <div className={cn(center && "mx-auto max-w-4xl text-center")}>
+      {page.parent && (
+        <nav aria-label="Breadcrumb" className={cn("mb-5 text-sm", onColour ? "opacity-80" : "text-muted-foreground")}>
+          <Link href={page.parent.path} className="hover:underline">{page.parent.name}</Link>
+          <span aria-hidden className="px-2">/</span><span aria-current="page">{page.name}</span>
+        </nav>
+      )}
+      {h.kicker && <p className={cn("mb-3 font-semibold", !onColour && "text-brand-text")}>{h.kicker}</p>}
+      <h1 className={cn("k-h1", !big && "k-h1-sm")}>{h.title}</h1>
+      <p className={cn("mt-6 max-w-xl text-lg leading-relaxed md:text-xl", onColour ? "opacity-90" : "text-foreground/75", center && "mx-auto max-w-2xl")}>{h.lead}</p>
+      <div className={cn("mt-8 flex flex-col gap-3 sm:flex-row", center && "sm:justify-center")}>
+        <Button cta={h.primary} className={onColour ? "bg-[#0f1111] text-[#fffdf7]" : undefined} />
+        {h.secondary && <Button cta={h.secondary} kind="ghost" />}
+      </div>
+    </div>
+  );
+}
+
+function Facts({ items, className }: { items: { k: string; v: string }[]; className?: string }) {
+  return <dl className={cn("flex flex-wrap gap-x-10 gap-y-4", className)}>{items.map((f) => <div key={f.k}><dt className="text-sm opacity-70">{f.k}</dt><dd className="font-semibold">{f.v}</dd></div>)}</dl>;
+}
+
+function FactBar({ items }: { items?: { k: string; v: string }[] }) {
+  return items ? <div className="border-b-[3px] border-[#0f1111] bg-[#fffdf7]"><Facts items={items} className={cn(wrap, "py-5")} /></div> : null;
+}
+
+/** One frame of film: a drawing between two rows of sprocket holes. */
+function Frame({ scene, ground }: { scene: Scene; ground: Ground }) {
+  const holes = <div aria-hidden className="flex justify-between px-1.5 py-1.5">{[0, 1, 2, 3, 4, 5].map((i) => <span key={i} className="h-2.5 w-4 rounded-[3px] bg-[#fbf4e6]" />)}</div>;
+  return <div className="w-56 shrink-0 bg-[#0f1111] md:w-auto md:flex-1">{holes}<div className={cn("k-square mx-1 px-4 pt-4", TILE[ground])}><SceneArt scene={scene} className="w-full" /></div>{holes}</div>;
+}
+
 export function Hero({ page }: { page: PageContent }) {
   const h = page.hero;
-  const scene = "scene" in h.pic;
+  const scene = "scene" in h.pic ? h.pic.scene : undefined;
+  if (h.look === "band" && scene) {
+    return (
+      <>
+        <section className={cn("overflow-hidden border-b-[3px] border-[#0f1111]", TILE[h.ground ?? "marigold"])}>
+          <div className={cn(wrap, "grid items-end gap-6 pt-12 md:pt-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10")}>
+            <div className="pb-4 lg:self-center lg:pb-16"><HeroWords page={page} /></div>
+            <SceneArt scene={scene} className="mx-auto w-full max-w-[340px] md:max-w-[440px] lg:max-w-none lg:scale-110 lg:origin-bottom" />
+          </div>
+        </section>
+        <FactBar items={h.facts} />
+      </>
+    );
+  }
+  if (h.look === "reel" && h.frames) {
+    return (
+      <>
+        <section className={cn("overflow-hidden border-b-[3px] border-[#0f1111]", TILE[h.ground ?? "orange"])}>
+          <div className={cn(wrap, "py-12 md:py-16")}><HeroWords page={page} center /></div>
+          <div className="flex gap-1 overflow-x-auto bg-[#0f1111] pb-0 [scrollbar-width:none] md:overflow-visible">{h.frames.map((f, i) => <Frame key={i} {...f} />)}</div>
+        </section>
+        <FactBar items={h.facts} />
+      </>
+    );
+  }
+  if (h.look === "screen" && !scene) {
+    return (
+      <>
+        <section className={cn("overflow-hidden border-b-[3px] border-[#0f1111]", h.ground ? TILE[h.ground] : "bg-[var(--desi-cream)]")}>
+          <div className={cn(wrap, "pt-12 md:pt-16")}>
+            <HeroWords page={page} center />
+            <div className="k-square mt-12 max-h-[230px] overflow-hidden rounded-t-xl border-[3px] border-b-0 border-[#0f1111] bg-[#0f1111] sm:max-h-[360px] md:max-h-[500px]">
+              <div aria-hidden className="flex gap-1.5 px-3 py-2.5">{["#fe5100", "#ffb703", "#0e9384"].map((c) => <span key={c} className="size-2.5 rounded-full" style={{ background: c }} />)}</div>
+              {"src" in h.pic && <Image src={h.pic.src} alt={h.pic.alt} width={h.pic.width} height={h.pic.height} priority sizes="(max-width: 1152px) 100vw, 1104px" className="h-auto w-full" />}
+            </div>
+          </div>
+        </section>
+        <FactBar items={h.facts} />
+      </>
+    );
+  }
   return (
     <section className="border-b-[3px] border-[#0f1111] bg-[var(--desi-cream)]">
       <div className={cn(wrap, "grid items-center gap-10 py-12 md:gap-14 md:py-16", scene ? "lg:grid-cols-[1.35fr_0.65fr]" : "lg:grid-cols-[1.05fr_0.95fr]")}>
         <div>
-          {page.parent && (
-            <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted-foreground">
-              <Link href={page.parent.path} className="hover:text-foreground hover:underline">{page.parent.name}</Link>
-              <span aria-hidden className="px-2">/</span><span aria-current="page">{page.name}</span>
-            </nav>
-          )}
-          {h.kicker && <p className="mb-3 font-semibold text-brand-text">{h.kicker}</p>}
-          <h1 className="k-h1 k-h1-sm">{h.title}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/75 md:text-xl">{h.lead}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button cta={h.primary} />
-            {h.secondary && <Button cta={h.secondary} kind="ghost" />}
-          </div>
-          {h.facts && (
-            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t-2 border-[#0f1111] pt-5">
-              {h.facts.map((f) => (
-                <div key={f.k}><dt className="text-sm text-muted-foreground">{f.k}</dt><dd className="font-semibold">{f.v}</dd></div>
-              ))}
-            </dl>
-          )}
+          <HeroWords page={page} />
+          {h.facts && <Facts items={h.facts} className="mt-10 border-t-2 border-[#0f1111] pt-5" />}
         </div>
         <Picture pic={h.pic} priority className={scene ? "mx-auto max-w-[300px] lg:max-w-none" : undefined} />
       </div>
@@ -86,10 +153,35 @@ export function Hero({ page }: { page: PageContent }) {
   );
 }
 
-function Block({ s, alt }: { s: Section; alt: boolean }) {
+function Block({ s, alt, fam }: { s: Section; alt: boolean; fam: Family }) {
   const ground = alt ? "bg-[var(--desi-cream)]" : "";
   switch (s.kind) {
     case "answer":
+      if (fam === "media") return (
+        <section className="bg-[#0f1111] text-[#fffdf7]">
+          <div className={cn(wrap, "py-16 text-center md:py-24")}>
+            <h2 className="text-lg font-semibold text-[#ffb703]">{s.q}</h2>
+            <p className="mx-auto mt-6 max-w-4xl text-xl font-medium leading-relaxed md:text-[1.75rem] md:leading-[1.5]">{s.a}</p>
+            {s.points && <Ticks items={s.points} className="mx-auto mt-9 max-w-3xl text-left sm:grid-cols-2" />}
+          </div>
+        </section>
+      );
+      if (fam === "infra") return (
+        <section className={ground}>
+          <div className={cn(wrap, pad)}>
+            <div className="overflow-hidden rounded-xl border-[3px] border-[#0f1111] bg-[#fffdf7]">
+              <div className="k-square flex items-center gap-4 border-b-[3px] border-[#0f1111] bg-[#231a5b] px-6 py-5 text-[#fffdf7] md:px-10">
+                <span aria-hidden className="flex shrink-0 gap-2">{["#fe5100", "#ffb703", "#bfe0dc"].map((c) => <span key={c} className="size-3 rounded-full" style={{ background: c }} />)}</span>
+                <h2 className="k-h3">{s.q}</h2>
+              </div>
+              <div className="px-6 py-8 md:px-10 md:py-11">
+                <p className="max-w-4xl text-lg leading-relaxed md:text-[1.4rem] md:leading-relaxed">{s.a}</p>
+                {s.points && <Ticks items={s.points} className="mt-7 border-t-2 border-[#0f1111]/15 pt-6 sm:grid-cols-2" />}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
       return (
         <section className={ground}>
           <div className={cn(wrap, pad, "grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14")}>
@@ -125,6 +217,38 @@ function Block({ s, alt }: { s: Section; alt: boolean }) {
         </section>
       );
     case "rows":
+      if (fam === "media") return (
+        <section className={ground}>
+          <div className={cn(wrap, pad)}>
+            <Heading title={s.title} intro={s.intro} />
+            <div className="mt-10 grid gap-x-10 gap-y-11 md:grid-cols-2">
+              {s.items.map((it, i) => (
+                <div key={it.title} className="border-t-[10px] pt-5" style={{ borderColor: ["#fe5100", "#c90c69", "#0b7a6e", "#ffb703"][i % 4] }}>
+                  <h3 className="k-h3">{it.href ? <Link href={it.href} className="k-link">{it.title}</Link> : it.title}</h3>
+                  <p className="mt-3 leading-relaxed text-foreground/80">{it.body}</p>
+                  {it.list && <Ticks items={it.list} className="mt-4" />}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+      if (fam === "product") return (
+        <section className={ground}>
+          <div className={cn(wrap, pad)}>
+            <Heading title={s.title} intro={s.intro} />
+            <div className="mt-10 grid overflow-hidden rounded-xl border-[3px] border-[#0f1111] bg-[#0f1111] md:grid-cols-2 md:gap-x-[3px]">
+              {s.items.map((it, i) => (
+                <div key={it.title} className={cn("k-square bg-[#fffdf7] p-6 md:p-8", i > 0 && "mt-[3px]", i === 1 && "md:mt-0", i === s.items.length - 1 && i % 2 === 0 && "md:col-span-2")}>
+                  <h3 className="k-h3">{it.href ? <Link href={it.href} className="k-link">{it.title}</Link> : it.title}</h3>
+                  <p className="mt-2.5 leading-relaxed text-foreground/80">{it.body}</p>
+                  {it.list && <Ticks items={it.list} className="mt-4" />}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
       return (
         <section className={ground}>
           <div className={cn(wrap, pad)}>
@@ -144,6 +268,38 @@ function Block({ s, alt }: { s: Section; alt: boolean }) {
         </section>
       );
     case "steps":
+      if (fam === "infra") return (
+        <section className="border-y-[3px] border-[#0f1111] bg-[#bfe0dc] text-[#0f1111]">
+          <div className={cn(wrap, pad)}>
+            <h2 className="k-h2 max-w-3xl">{s.title}</h2>
+            {s.intro && <p className="mt-4 max-w-2xl text-lg">{s.intro}</p>}
+            <ol className={cn("relative mt-12 grid gap-9 before:absolute before:bottom-6 before:left-[25px] before:top-6 before:w-[4px] before:bg-[#0f1111] lg:gap-8 lg:before:bottom-auto lg:before:left-0 lg:before:right-0 lg:before:top-[25px] lg:before:h-[4px] lg:before:w-auto", s.items.length === 3 ? "lg:grid-cols-3" : s.items.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4")}>
+              {s.items.map((it, i) => (
+                <li key={it.title} className="relative grid grid-cols-[54px_1fr] gap-5 lg:block">
+                  <span className="grid size-[54px] place-items-center rounded-lg border-[3px] border-[#0f1111] bg-[#ffb703] text-xl font-extrabold">{i + 1}</span>
+                  <div><h3 className="k-h3 lg:mt-5">{it.title}</h3>{it.time && <p className="mt-1 text-sm font-semibold">{it.time}</p>}<p className="mt-2 leading-relaxed">{it.body}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+      if (fam === "media") return (
+        <section className="border-y-[3px] border-[#0f1111] bg-[#ffb703] text-[#0f1111]">
+          <div className={cn(wrap, pad)}>
+            <h2 className="k-h2 max-w-3xl">{s.title}</h2>
+            {s.intro && <p className="mt-4 max-w-2xl text-lg">{s.intro}</p>}
+            <ol className={cn("mt-10 grid gap-5 sm:grid-cols-2", s.items.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
+              {s.items.map((it, i) => (
+                <li key={it.title} className="flex flex-col bg-[#0f1111] px-1.5">
+                  {[0, 1].map((r) => <span key={r} aria-hidden className={cn("flex justify-between px-1 py-2", r && "order-last")}>{[0, 1, 2, 3, 4, 5].map((h) => <span key={h} className="h-2.5 w-4 rounded-[3px] bg-[#ffb703]" />)}</span>)}
+                  <div className="k-square flex-1 bg-[#fffdf7] p-5"><p className="flex items-baseline justify-between"><span className="k-h2 text-[#fe5100]">{i + 1}</span>{it.time && <span className="text-sm text-muted-foreground">{it.time}</span>}</p><h3 className="k-h3 mt-2">{it.title}</h3><p className="mt-2 text-[15px] leading-relaxed text-foreground/80">{it.body}</p></div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
       return (
         <section className="bg-[#0f1111] text-[#fffdf7]">
           <div className={cn(wrap, pad)}>
@@ -278,7 +434,7 @@ function Block({ s, alt }: { s: Section; alt: boolean }) {
       );
     case "form":
       return (
-        <LeadForm heading={s.heading} blurb={s.blurb} serviceOptions={s.services} source={s.source} idPrefix="lead" submitLabel="Send enquiry"
+        <LeadForm tint={fam === "media" ? "bg-[#fe5100]" : fam === "product" ? "bg-[#ffb703]" : undefined} heading={s.heading} blurb={s.blurb} serviceOptions={s.services} source={s.source} idPrefix="lead" submitLabel="Send enquiry"
           successHeading="Thank you. We have your enquiry." successBody="A person on our team will read it and reply within one business day."
           infoRows={[{ k: "Email", v: site.contact.email }, { k: "Phone", v: site.contact.phone }, { k: "Response", v: site.contact.responseTime }, { k: "Based in", v: "Nagpur, India" }]} />
       );
@@ -307,6 +463,6 @@ export function ProductLabels({ items, className }: { items: typeof catalog; cla
   );
 }
 
-export function Sections({ items }: { items: Section[] }) {
-  return <>{items.map((s, i) => s.id ? <div key={i} id={s.id}><Block s={s} alt={i % 2 === 1} /></div> : <Block key={i} s={s} alt={i % 2 === 1} />)}</>;
+export function Sections({ items, family = "company" }: { items: Section[]; family?: Family }) {
+  return <>{items.map((s, i) => s.id ? <div key={i} id={s.id}><Block s={s} alt={i % 2 === 1} fam={family} /></div> : <Block key={i} s={s} alt={i % 2 === 1} fam={family} />)}</>;
 }

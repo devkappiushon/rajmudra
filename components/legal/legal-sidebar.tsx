@@ -61,12 +61,12 @@ export function LegalSidebar() {
   if (headings.length < 2) return null;
 
   return (
-    <aside className="w-full shrink-0 lg:w-56">
+    <aside className="w-full shrink-0 lg:w-60">
       <nav className="sticky top-24 text-sm" aria-label="On this page">
-        <p className="mb-4 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+        <p className="mb-3 text-base font-bold">
           On this page
         </p>
-        <ul className="space-y-2 border-l border-border">
+        <ul className="border-t-[3px] border-[#0f1111]">
           {headings.map((h) => (
             <li key={h.id}>
               <a
@@ -75,10 +75,10 @@ export function LegalSidebar() {
                   e.preventDefault();
                   scrollToHeading(h.id);
                 }}
-                className={`-ml-px block border-l-2 pl-3 leading-snug transition-colors ${
+                className={`block border-b border-[#0f1111]/15 py-2.5 leading-snug transition-colors ${
                   active === h.id
-                    ? "border-brand font-semibold text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
+                    ? "font-bold text-brand-text"
+                    : "text-foreground/75 hover:text-foreground"
                 }`}
               >
                 {h.text}

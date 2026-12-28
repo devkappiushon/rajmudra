@@ -16,6 +16,8 @@ export const page: PageContent = {
     primary: { label: "Ask for a demo", href: "#contact" },
     secondary: { label: "Ask on WhatsApp", href: "https://wa.me/917904109359" },
     pic: { scene: "cup", name: "Tip page", ground: "sky" },
+    look: "band",
+    ground: "sky",
     facts: [
       { k: "Platform fee on tips", v: "0%" },
       { k: "Monthly fee", v: "₹0" },
@@ -70,7 +72,7 @@ export const page: PageContent = {
         "Licence sales are not open yet. Tell us you're interested and we'll write to you with the price and the terms before you decide anything.",
       ],
       list: ["Your domain and your Razorpay account", "Tips, members, updates and a supporter wall", "A private dashboard for payments and exports"],
-      pic: { scene: "key", name: "Own site", ground: "marigold" },
+      pic: { scene: "laptop", name: "Own site", ground: "marigold" },
       cta: { label: "Ask about the licence", href: "#contact" },
     },
     {

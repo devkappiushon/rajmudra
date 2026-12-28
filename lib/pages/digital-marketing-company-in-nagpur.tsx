@@ -15,6 +15,9 @@ export const page: PageContent = {
     primary: { label: "Get a plan for your budget", href: "#contact" },
     secondary: { label: "How we report spend", href: "#report" },
     pic: { scene: "postbox", name: "Enquiries", ground: "teal" },
+    look: "reel",
+    ground: "teal",
+    frames: [{ scene: "loudspeaker", ground: "marigold" }, { scene: "laptop", ground: "sky" }, { scene: "postbox", ground: "indigo" }, { scene: "chart", ground: "magenta" }],
     facts: [
       { k: "Management", v: "from ₹20,000 a month" },
       { k: "Ad spend", v: "separate, paid to Google or Meta" },
@@ -70,7 +73,7 @@ export const page: PageContent = {
         "Here's the arithmetic with made-up numbers. You spend ₹30,000 on ads and get 60 enquiries, so each cost ₹500. Your team says 20 were serious and 6 bought. Each new customer cost ₹5,000 in ads. Now you can decide whether that's worth it, and our fee should be added to the sum too.",
       ],
       list: ["Spend, by campaign, matched to the platform's own bill", "Enquiries, with calls, forms and WhatsApp counted separately", "Quality, using the notes your sales team gives us", "What we stopped, what we'll try and why"],
-      pic: { scene: "ledger", name: "Every rupee", ground: "marigold" },
+      pic: { scene: "receipt", name: "Every rupee", ground: "marigold" },
       dark: true,
     },
     {

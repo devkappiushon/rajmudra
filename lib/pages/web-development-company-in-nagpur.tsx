@@ -15,7 +15,9 @@ export const page: PageContent = {
     lead: "Good and bad websites look alike on launch day. The difference shows a year later, when a page is slow or nobody has the password. Rajmudra is a web development company in Nagpur, and this page tells you what to check, including on our work.",
     primary: { label: "Get a fixed quote", href: "#contact" },
     secondary: { label: "See the checks", href: "#checks" },
-    pic: { scene: "bridge", name: "Built to last", ground: "teal" },
+    pic: { scene: "computer", name: "Built to last", ground: "teal" },
+    look: "band",
+    ground: "teal",
     facts: [
       { k: "Price", v: "from ₹25,000" },
       { k: "Code and accounts", v: "in your name" },
@@ -74,7 +76,7 @@ export const page: PageContent = {
         "We open the accounts in your name on day one, so there's nothing to transfer later and nothing to argue about.",
       ],
       list: ["Domain and hosting, billed to you directly", "The full source code", "Google Analytics and Search Console as owner", "Admin login, with a short guide to editing", "A list of every paid plugin and its renewal date"],
-      pic: { scene: "key", name: "Your keys", ground: "marigold" },
+      pic: { scene: "parcel", name: "Your keys", ground: "marigold" },
       dark: true,
     },
     {

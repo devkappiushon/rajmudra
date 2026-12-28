@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Ground, Scene } from "@/components/kit/label";
 
+export type Family = "infra" | "media" | "product" | "company";
 export type Cta = { label: string; href: string };
 export type Pic =
   | { scene: Scene; name: string; ground?: Ground; left?: string; right?: string }
@@ -41,6 +42,8 @@ export type PageContent = {
   meta: { title: string; description: string };
   /** Parent page for the breadcrumb. */
   parent?: { name: string; path: string };
+  /** Sets how blocks look, so each part of the site has its own feel. Worked out from `parent` when left out. */
+  family?: Family;
   hero: {
     kicker?: string;
     title: string;
@@ -48,6 +51,13 @@ export type PageContent = {
     primary: Cta;
     secondary?: Cta;
     pic: Pic;
+    /** How the top of the page looks. "split": framed picture beside words. "band": full colour with the drawing
+        standing on the floor. "reel": a strip of film frames below. "screen": a wide real screenshot below. */
+    look?: "split" | "band" | "reel" | "screen";
+    /** Colour for "band" and "reel". */
+    ground?: Ground;
+    /** Frames for "reel". */
+    frames?: { scene: Scene; ground: Ground }[];
     /** Checkable facts only. */
     facts?: { k: string; v: string }[];
   };

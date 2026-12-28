@@ -15,6 +15,9 @@ export const page: PageContent = {
     primary: { label: "Start a brand brief", href: "#contact" },
     secondary: { label: "How to brief us", href: "#brief" },
     pic: { scene: "signboard", name: "Identity", ground: "teal" },
+    look: "reel",
+    ground: "marigold",
+    frames: [{ scene: "drawing", ground: "sky" }, { scene: "signboard", ground: "teal" }, { scene: "shop", ground: "magenta" }, { scene: "parcel", ground: "indigo" }],
     facts: [
       { k: "Price", v: "quoted after a call" },
       { k: "Every file you'll receive", v: "listed in the quote" },
@@ -69,7 +72,7 @@ export const page: PageContent = {
         "Our quote lists every file you'll receive, including editable originals, and the number of revision rounds included.",
       ],
       list: ["Vector logo (SVG, PDF or AI), which prints at any size", "PNG with a clear background, for screens", "Colour codes: HEX for web, CMYK for print", "Font names and their licences", "The guideline document as a PDF"],
-      pic: { scene: "ledger", name: "Handover", ground: "magenta" },
+      pic: { scene: "parcel", name: "Handover", ground: "magenta" },
       dark: true,
     },
     { kind: "custom", node: <div id="brief" className="scroll-mt-24" /> },

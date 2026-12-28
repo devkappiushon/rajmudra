@@ -46,7 +46,7 @@ export const page: PageContent = {
     lead: "We build software and websites, make media, and run our own products from an office at Mate Square, Nagpur. That's the work you'd join.",
     primary: { label: "See open roles", href: "#open-roles" },
     secondary: { label: "Meet the team", href: "/about#team" },
-    pic: { scene: "clock", name: "Join us", ground: "marigold" },
+    pic: { scene: "desk", name: "Join us", ground: "marigold" },
     facts: [
       { k: "Open roles", v: String(jobs.length) },
       { k: "Teams hiring", v: jobs.map((j) => j.department).join(", ") },
