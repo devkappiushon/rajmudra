@@ -30,11 +30,12 @@ export const productLinks: SiteLink[] = [
   { label: "All ten products", href: "/solutions" },
 ];
 
+// The blog has no posts yet, so nothing links to it. Add { label: "Blog", href: "/blog" }
+// here once the first post is out.
 export const companyLinks: SiteLink[] = [
   { label: "About", href: "/about" },
   { label: "Work", href: "/case-studies" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
@@ -46,7 +47,6 @@ export const moreLinks: SiteLink[] = [
   { label: "Restaurant marketing", href: "/restaurant-marketing" },
   { label: "Partners", href: "/partners" },
   { label: "Newsletter", href: "/newsletter" },
-  { label: "Write for us", href: "/write-for-us" },
   { label: "Leave a review", href: "/review" },
 ];
 

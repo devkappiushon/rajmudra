@@ -27,7 +27,7 @@ const page: PageContent = {
     ...sampleProjects.map((s, i) => ({
       kind: "custom" as const,
       node: (
-        <section id={s.slug} className={`scroll-mt-32 ${i % 2 ? "bg-[var(--desi-cream)]" : ""}`}>
+        <section id={s.slug} className={`scroll-mt-32 ${i % 2 === 0 ? "bg-[var(--desi-cream)]" : ""}`}>
           <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-14 md:grid-cols-[0.85fr_1.15fr] md:gap-14 md:py-16">
             <div>
               <h2 className="k-h2">{s.title}</h2>

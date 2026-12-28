@@ -5,7 +5,7 @@ export const site = {
   demoUrl: "https://rajmudramedia.com/book-a-demo",
   calendlyUrl:
     process.env.NEXT_PUBLIC_CALENDLY_URL ?? "https://rajmudramedia.com/book-a-demo",
-  tagline: "Build on systems you control forever",
+  tagline: "We build the digital infrastructure your business runs on",
   contact: {
     email: "namaskar@rajmudramedia.com",
     phone: "+91 79041 09359",
@@ -22,10 +22,12 @@ export const site = {
     // Machine-readable twin of `hours` for schema.org openingHours. Edit both together.
     openingHours: "Mo-Sa 10:00-19:00",
   },
+  // "#" hides a link everywhere, including structured data. The old LinkedIn and
+  // Instagram pages were Timewheel's; add Rajmudra's own here when they exist.
   social: {
     twitter: "#",
-    linkedin: "https://www.linkedin.com/company/timewheel-internet/",
-    instagram: "https://www.instagram.com/timewheelinternet/",
+    linkedin: "#",
+    instagram: "#",
     youtube: "#",
     google: "https://share.google/kQgyhTXcE8bGbd8Jt",
   },

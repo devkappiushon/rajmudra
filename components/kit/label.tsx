@@ -121,7 +121,7 @@ export const scenes = {
   signboard: (
     <>
       <B x={58} y={28} w={244} h={120} f={C.paper} r={4} /><B x={70} y={40} w={220} h={96} f={C.magenta} r={2} />
-      <text x={180} y={107} textAnchor="middle" fontSize={56} fontWeight={800} fill={C.marigold} style={{ fontFamily: "'Anek Devanagari', sans-serif" }}>नमस्ते</text>
+      <text x={180} y={107} textAnchor="middle" fontSize={56} fontWeight={800} fill={C.marigold} style={{ fontFamily: "'Anek Devanagari', sans-serif" }}>रंगकाम</text>
       <path d="M92 148L70 270M268 148L290 270M80 214H280" fill="none" {...S} strokeWidth={8} />
       <g transform="rotate(38 262 150)"><B x={254} y={116} w={16} h={96} f={C.orange} r={4} /><B x={250} y={94} w={24} h={26} f={C.ink} /><P d="M250 94Q262 60 274 94Z" f={C.marigold} /></g>
       <B x={150} y={230} w={52} h={40} f={C.teal} r={4} /><path d="M150 242H202" stroke={C.ink} strokeWidth={4} />

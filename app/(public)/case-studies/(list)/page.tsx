@@ -47,7 +47,6 @@ const page: PageContent = {
       title: "About these case studies",
       items: [
         { q: "Why don't you publish results like \"200% more traffic\"?", a: "Because you couldn't check them. Those figures sit in our clients' private accounts. On this page we stick to what anyone can open and see. On a call, we'll explain how we would measure results for you." },
-        { q: "Can I speak to one of your clients?", a: "Ask us, and we'll check with a client whose project is close to yours. We don't hand out anyone's number without their permission." },
         { q: "Do your clients own their websites?", a: "Yes. The code, the domain, the content and the accounts belong to the client. If they want to move to another team, they can." },
         { q: "What does a website like these cost?", a: "Websites and stores start from ₹25,000, and custom software from ₹1.5 lakh. You get a fixed quote before work starts." },
       ],

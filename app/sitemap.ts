@@ -69,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...["/academy/projects", "/academy/about", "/academy/faq"].map((p) => entry(p, ACADEMY_UPDATED, 0.5, "monthly")),
     entry("/case-studies", CASE_STUDIES_UPDATED, 0.8, "weekly"),
     ...caseStudies.map((cs) => entry(cs.href, CASE_STUDIES_UPDATED, 0.7, "monthly")),
-    entry("/blog", latestPost, 0.8, "weekly"),
+    ...(posts.length ? [entry("/blog", latestPost, 0.8, "weekly")] : []),
     ...posts.map((p) => entry(`/blog/${p.slug}`, p.updated || p.date || latestPost, 0.7, "monthly")),
     ...tags.map((tag) => entry(`/blog/tag/${slugify(tag)}`, latestPost, 0.3, "weekly")),
     entry("/products/meeticulous", PRODUCTS_UPDATED, 0.8, "monthly"),

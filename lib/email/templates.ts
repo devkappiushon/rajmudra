@@ -112,7 +112,7 @@ export function seoReport(o: {
     hero: { tone: "brand", icon: "check", title: "Your SEO audit is ready", subtitle: o.domain },
     title: `Hi ${first(o.name)},`,
     blocks: [
-      { type: "p", text: `Here's how ${o.domain} scored across SEO, AI search and technical health. Open the full report to see every issue and the exact fix.` },
+      { type: "p", text: `Here's how ${o.domain} scored across SEO, AI search and technical health. Open the report to see the main issues we found.` },
       { type: "scores", items: [{ label: "SEO Health", value: o.scores.overall }, { label: "AI Search", value: o.scores.ai }, { label: "Technical", value: o.scores.seo }] },
       { type: "button", href: o.reportUrl, label: "See all fixes in your full report" },
       { type: "p", text: "Want our team to walk you through the plan? Just reply to this email.", muted: true },
@@ -187,7 +187,7 @@ export function academyInterest(o: { name: string; program: string; programUrl: 
         : `Thanks for registering your interest in ${o.program} at Rajmudra Digital Marketing Academy. We've got your details.`,
       ...(o.enrolling
         ? []
-        : ["The program isn't open for enrollment yet. When the first cohort is ready, we'll email you the dates, format and fees, and you can decide then. Registering doesn't commit you to anything."]),
+        : ["The Academy opens on 1 March 2027. We'll email you the dates, format and fees before then, and you can decide. Registering doesn't commit you to anything."]),
       "Every program includes a Rajmudra certificate, help completing Google, Meta, HubSpot and LinkedIn certifications, and internships at Rajmudra and our sister companies.",
       `The full curriculum and sample projects are here: [${o.programUrl.replace(/^https?:\/\//, "")}](${o.programUrl})`,
       "If you have a question, just reply to this email. A person reads every reply.",

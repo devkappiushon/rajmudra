@@ -200,10 +200,10 @@ function Block({ s, alt }: { s: Section; alt: boolean }) {
             <Heading title={s.title} intro={s.intro} />
             <div className={cn("mt-10 grid gap-4", s.items.length > 1 && "md:grid-cols-2", s.items.length === 3 && "lg:grid-cols-3")}>
               {s.items.map((it) => (
-                <div key={it.name} className="flex flex-col rounded-xl border-[3px] border-[#0f1111] bg-card p-7">
-                  <h3 className="k-h3">{it.name}</h3>
-                  <p className="mt-4"><span className="text-sm text-muted-foreground">from</span> <span className="k-h2">{it.from}</span>{it.unit && <span className="text-muted-foreground"> {it.unit}</span>}</p>
-                  <Ticks items={it.includes} className="mt-6" />
+                <div key={it.name} className={cn("rounded-xl border-[3px] border-[#0f1111] bg-card p-7", s.items.length === 1 ? "grid gap-x-12 md:grid-cols-[0.8fr_1.2fr] md:p-10" : "flex flex-col")}>
+                  <div><h3 className="k-h3">{it.name}</h3>
+                  <p className="mt-4"><span className="text-sm text-muted-foreground">from</span> <span className="k-h2">{it.from}</span>{it.unit && <span className="text-muted-foreground"> {it.unit}</span>}</p></div>
+                  <Ticks items={it.includes} className={s.items.length === 1 ? "mt-6 sm:grid-cols-2 md:mt-1" : "mt-6"} />
                   {it.note && <p className="mt-5 text-sm text-muted-foreground">{it.note}</p>}
                 </div>
               ))}

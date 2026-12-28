@@ -11,7 +11,7 @@ const base: PageContent = {
   path: "/sitemap",
   name: "Sitemap",
   meta: {
-    title: "Sitemap: Every Page on the Rajmudra Website",
+    title: "Sitemap: Every Page on This Website",
     description: "Every page on rajmudramedia.com in one list: infrastructure and media services, products, case studies, Academy programs, open roles, blog posts and legal.",
   },
   hero: {

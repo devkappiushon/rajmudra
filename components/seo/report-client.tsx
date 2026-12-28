@@ -87,7 +87,7 @@ export function SeoReportClient() {
 
         {status === "loading" && (
           <div className={cn(card, "mt-10")}>
-            <h2 className="break-words bg-[#0f1111] px-5 py-4 text-xl font-bold text-[#fffdf7] sm:px-7">{domain}</h2>
+            <h2 className="break-words rounded-none bg-[#0f1111] px-5 py-4 text-xl font-bold text-[#fffdf7] sm:px-7">{domain}</h2>
             <ScoreTiles busy />
             <p role="status" className="flex items-center gap-3 p-5 sm:p-7"><Loader2 className="size-5 shrink-0 animate-spin" aria-hidden /> We&apos;re opening the site&apos;s pages one by one. This can take up to a minute.</p>
           </div>
@@ -102,9 +102,9 @@ export function SeoReportClient() {
 
         {status === "success" && result && (
           <div className={cn(card, "mt-10")}>
-            <div className="flex items-center justify-between gap-5 bg-[#0f1111] px-5 py-5 text-[#fffdf7] sm:px-7">
+            <div className="flex items-center justify-between gap-5 rounded-none bg-[#0f1111] px-5 py-5 text-[#fffdf7] sm:px-7">
               <div className="min-w-0">
-                <h2 className="k-h2 break-words">{domain}</h2>
+                <h2 className="k-h3 break-words sm:text-3xl">{domain}</h2>
                 <p className="mt-2 text-sm text-white/70">{today}{result.pageCount ? `, ${result.pageCount} page${result.pageCount === 1 ? "" : "s"} read` : ""}</p>
               </div>
               <p className="shrink-0 rounded-lg bg-[#ffb703] px-4 py-2 text-center text-[#0f1111]"><span className="block text-sm font-bold">Grade</span><span className="k-h2 block">{grade(result.scores.overall)}</span></p>
@@ -117,7 +117,8 @@ export function SeoReportClient() {
                   <li key={i} className="grid gap-1 border-b-2 border-[#0f1111]/15 py-5 sm:grid-cols-[1fr_auto] sm:gap-x-6">
                     <h4 className="text-lg font-bold leading-snug">{f.title}</h4>
                     <span className="font-bold text-[#c23400]">{SEVERITY[f.severity] ?? f.severity}</span>
-                    <p className="text-foreground/80 sm:col-span-2">{whyItHurts(f.category ?? "")}</p>
+                    {/* One reason per category, so the same sentence doesn't repeat down the list. */}
+                    {result.findings.findIndex((x) => x.category === f.category) === i && <p className="text-foreground/80 sm:col-span-2">{whyItHurts(f.category ?? "")}</p>}
                   </li>
                 ))}
               </ol>

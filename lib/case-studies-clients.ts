@@ -86,7 +86,7 @@ export const clientSiteCaseStudies: CaseStudy[] = [
       { eyebrow: "The change", title: "Before and after", body: "Drag the handle to compare the old home page with the redesign.", comparison: {
         before: { src: "/case-studies/alpha-adventures/before.jpg", alt: "Alpha Adventures home page before the redesign" },
         after: { src: "/case-studies/alpha-adventures/after.png", alt: "Alpha Adventures home page after the redesign" },
-        aspect: "1905/932", caption: "Drag the handle to compare",
+        aspect: "1905/932", caption: "Some pictures had not loaded when we captured the old page.",
       } },
       { eyebrow: "On the site", title: "What to look for on the site", body: "", table: { rows: [
         { key: "Search on the first screen", value: "Visitors pick a trek and a category straight away. A link to ask for a custom trip sits just below." },
@@ -209,7 +209,7 @@ export const clientSiteCaseStudies: CaseStudy[] = [
   }),
   study({
     slug: "everything-powerlifting", name: "Everything Powerlifting", category: "Strength gear, online store", accent: "#c90c69",
-    tagline: "Search and content for a lifting-gear shop",
+    tagline: "SEO and articles for a gear shop",
     description: "SEO and content work for Everything Powerlifting, an Indian store for lifting shoes, mouthpieces and chalk: product pages, guides and links between them.",
     summary: "Everything Powerlifting sells shoes, mouthpieces and chalk to people who lift seriously. We worked on how the store is found in search, through its product pages and its articles.",
     title: "Answer the lifter first, then show the shoe",

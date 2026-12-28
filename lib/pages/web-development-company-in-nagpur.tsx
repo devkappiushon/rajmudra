@@ -82,10 +82,10 @@ export const page: PageContent = {
       title: "One you can inspect today",
       body: [
         "Open linestorystudio.in on your phone. Tap through a few projects and use the filter. We built it, and the credit at the foot of the site links back to this page.",
-        "Then run it through PageSpeed Insights, or through our own free check, and do the same with any other developer's work you're considering.",
+        "Ask every developer you're talking to for two or three live addresses like this, and open them on your own phone and your own connection. A picture of a website in a slide tells you very little.",
       ],
       pic: { src: "/work/linestory-studio.jpg", alt: "Linestory Studio website, built by Rajmudra, showing a grid of architecture projects", width: 1280, height: 800 },
-      cta: { label: "Run the free check", href: "/seo-company-in-nagpur#audit" },
+      cta: { label: "Read the project", href: "/case-studies/linestory-studio" },
       flip: true,
     },
     {

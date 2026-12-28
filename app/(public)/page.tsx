@@ -94,7 +94,7 @@ export default function Home() {
       </section>
 
       <Sections items={[
-        { kind: "work", title: "Work you can open and check", intro: "Every project here links to the real site.", slugs: ["eureka-coworking", "dru-foundation", "rising-sun-electric", "power-consilium", "edulocus", "linestory-studio"] },
+        { kind: "work", title: "Work you can open and check", intro: "These sites are live. Visit them, use them on your phone and judge for yourself.", slugs: ["eureka-coworking", "rising-sun-electric", "alpha-adventures", "edulocus", "linestory-studio", "wecos"] },
         { kind: "rows", title: "Who we build for", items: [
           { title: "Startups and mid-size firms", href: "/custom-software-ai-apps", body: "You've outgrown spreadsheets and five disconnected tools. We build the product or the internal system, and stay to run it if you want." },
           { title: "Institutions and associations", href: "/products/the-parliament", body: "Schools, alumni bodies and member organisations that need directories, fees, events and records in one place that they own." },

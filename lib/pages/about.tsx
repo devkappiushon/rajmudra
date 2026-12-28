@@ -92,7 +92,7 @@ export const page: PageContent = {
       kind: "work",
       title: "Client work you can open",
       intro: "These are real sites. Visit them, use them on your phone, and judge for yourself.",
-      slugs: ["eureka-coworking", "alpha-adventures", "dru-foundation"],
+      slugs: ["eureka-coworking", "alpha-adventures", "rising-sun-electric"],
     },
     {
       kind: "split",

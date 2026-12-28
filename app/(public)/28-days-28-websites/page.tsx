@@ -16,7 +16,7 @@ const page: PageContent = {
   hero: {
     kicker: "February 2027",
     title: "28 days. 28 websites. Is one of them yours?",
-    lead: "This February we're building a website a day for businesses that need one. Tell us what you do and why you need it. We'll choose 28.",
+    lead: "In February we're building a website a day for businesses that need one. Tell us what you do and why you need it. We'll choose 28.",
     primary: { label: "Apply for a website", href: "#contact" },
     secondary: { label: "How it works", href: "#how" },
     pic: { scene: "truck", name: "28 websites", ground: "marigold", right: "Feb 2027" },

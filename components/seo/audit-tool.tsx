@@ -37,7 +37,7 @@ export function ScoreTiles({ scores, busy }: { scores?: Scores; busy?: boolean }
       {MARKS.map(({ key, label, about }, i) => {
         const b = scores && band(scores[key]);
         return (
-          <div key={key} className={cn("flex flex-col p-3.5 sm:p-5", i > 0 && "border-l-[3px] border-[#0f1111]", b ? b.tile : ["bg-[#bfe0dc]", "bg-[#fffdf7]", "bg-[#bfe0dc]"][i])}>
+          <div key={key} className={cn("flex flex-col rounded-none p-3.5 sm:p-5", i > 0 && "border-l-[3px] border-[#0f1111]", b ? b.tile : ["bg-[#bfe0dc]", "bg-[#fffdf7]", "bg-[#bfe0dc]"][i])}>
             <dt className="text-sm font-bold leading-tight">{label}</dt>
             <dd className="mt-auto pt-3">
               <span className={cn("k-h2 block", busy && "motion-safe:animate-pulse")}>{scores ? scores[key] ?? "–" : "?"}</span>
@@ -55,7 +55,7 @@ function ResultCard({ data, onGetFixes }: { data: Result; onGetFixes: () => void
   const shown = data.findings.slice(0, 3);
   return (
     <div className={card}>
-      <p className="truncate bg-[#0f1111] px-5 py-3 font-semibold text-[#fffdf7]">{domain}</p>
+      <p className="truncate rounded-none bg-[#0f1111] px-5 py-3 font-semibold text-[#fffdf7]">{domain}</p>
       <ScoreTiles scores={data.scores} />
       <div className="p-5 sm:p-6">
         <h3 className="k-h3">{data.findingsTotal === 0 ? "No problems found" : `${data.findingsTotal} thing${data.findingsTotal === 1 ? "" : "s"} to fix`}</h3>
@@ -79,7 +79,7 @@ function ResultCard({ data, onGetFixes }: { data: Result; onGetFixes: () => void
 function WaitingCard({ busy }: { busy: boolean }) {
   return (
     <div className={card}>
-      <p className="bg-[#0f1111] px-5 py-3 font-semibold text-[#fffdf7]">{busy ? "Reading your site" : "What we mark, out of 100"}</p>
+      <p className="rounded-none bg-[#0f1111] px-5 py-3 font-semibold text-[#fffdf7]">{busy ? "Reading your site" : "What we mark, out of 100"}</p>
       <ScoreTiles busy={busy} />
       <p className="flex items-center gap-3 p-5 leading-relaxed sm:p-6">
         {busy && <Loader2 className="size-5 shrink-0 animate-spin" aria-hidden />}

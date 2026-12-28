@@ -47,7 +47,7 @@ function programPage(p: Program): PageContent {
       p.assignments.length > 1
         ? { kind: "tiles", title: "Work you'll hand in", intro: "These are sample exercises. None of this is client work.", items: p.assignments.map((a) => ({ title: a.title, body: a.brief })) }
         : { kind: "rows", title: "Work you'll hand in", intro: "A sample exercise. This isn't client work.", items: p.assignments.map((a) => ({ title: a.title, body: a.brief, list: [a.deliverable] })) },
-      { kind: "split", title: "Is it for you?", body: p.audience, list: p.prerequisites, pic: { scene: "school", name: "Academy", ground: "marigold", right: later ? "Later" : "1 March" }, flip: true },
+      { kind: "split", title: "Is it for you?", body: [`Before you start: ${p.prerequisites.map((x) => x.charAt(0).toLowerCase() + x.slice(1)).join("; ")}.`, "We wrote it for:"], list: p.audience, pic: { scene: "school", name: "Academy", ground: "marigold", right: later ? "Later" : "1 March" }, flip: true },
       {
         kind: "faq",
         title: "Before you register",

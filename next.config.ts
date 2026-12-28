@@ -31,6 +31,8 @@ const nextConfig: NextConfig = {
       { source: "/digital-marketing-nagpur", destination: "/digital-marketing-company-in-nagpur", permanent: true },
       { source: "/ai-marketing-automation-company-in-nagpur", destination: "/ai-automation-agency-in-nagpur", permanent: true },
       { source: "/multimedia-agency-in-nagpur", destination: "/multimedia-agency", permanent: true },
+      // Case studies withdrawn because their results could not be backed up (2026-12-28).
+      { source: "/case-studies/:slug(occasion-cakes|khiladi-adda|stone-acres|corart)", destination: "/case-studies", permanent: true },
       // Our community lives on Meeticulous. Temporary, so the old area can come back.
       { source: "/members/community/:path*", destination: "https://meeticulous.com/community", permanent: false },
       { source: "/register", destination: "https://meeticulous.com/community", permanent: false },

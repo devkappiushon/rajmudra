@@ -53,11 +53,11 @@ export function studyPage(cs: CaseStudy): PageContent {
       title: hero.title,
       lead: cs.summary,
       primary: cs.liveUrl ? { label: external ? "Open the live site" : "See the product", href: cs.liveUrl } : cta,
-      secondary: cs.liveUrl ? cta : { label: "All our work", href: "/case-studies" },
+      secondary: cs.liveUrl ? { label: own ? "Book a demo" : "Start a project", href: cta.href } : { label: "All our work", href: "/case-studies" },
       pic: studyPicture(cs),
       facts: [
         { k: own ? "Status" : "Type", v: hero.badge ?? cs.category },
-        ...(cs.meta?.services?.length ? [{ k: "What we did", v: cs.meta.services.join(", ") }] : []),
+        ...(cs.meta?.services?.length ? [{ k: own ? "Our part" : "What we did", v: cs.meta.services.join(", ") }] : []),
       ],
     },
     sections: [

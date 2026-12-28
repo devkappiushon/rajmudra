@@ -16,7 +16,7 @@ const product = (e: Entry): CaseStudy => ({
   slug: e.slug, name: e.name, tagline: e.tagline, category: e.category, summary: e.summary,
   metaDescription: e.description, accent: e.accent, image: null, tags: e.tags,
   href: `/case-studies/${e.slug}`, liveUrl: e.liveUrl,
-  meta: { services: ["Idea", "design", "engineering"] },
+  meta: { services: ["Idea", "design", "code", "support"] },
   content: {
     hero: { title: e.title, summary: e.summary, badge: e.status },
     sections: [
