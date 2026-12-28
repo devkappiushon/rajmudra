@@ -15,11 +15,14 @@ export const page: PageContent = {
     lead: "Type “dentist” and “Dharampeth, Sadar”. Leader searches each area, removes the repeats, checks each business's website and gives you one list with the best prospects on top.",
     primary: { label: "Ask for a demo", href: "#contact" },
     secondary: { label: "Read the source code", href: "https://github.com/sndatarkar/leader-one" },
-    pic: { scene: "map", name: "Leader", ground: "teal" },
+    pic: { src: "/products/leader-leads.jpg", alt: "Leader showing a graded list of businesses, with one open to show what its website is missing", width: 1600, height: 950 },
+    look: "screen",
+    ground: "teal",
     facts: [
       { k: "Runs on", v: "Your Windows, Mac or Linux PC" },
       { k: "Your list is stored", v: "On that PC" },
       { k: "Source code", v: "Public on GitHub" },
+      { k: "On screen", v: "Made-up businesses" },
     ],
   },
   sections: [
@@ -64,7 +67,7 @@ export const page: PageContent = {
         "Stop the first time someone says no",
         "Don't sell the list or use it for bulk messages",
       ],
-      pic: { scene: "postbox", name: "Ask first", ground: "orange" },
+      pic: { scene: "phone", name: "Ask first", ground: "orange" },
     },
     {
       kind: "rows",

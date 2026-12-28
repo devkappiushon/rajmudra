@@ -14,6 +14,9 @@ export const page: PageContent = {
     primary: { label: "Send us your restaurant", href: "#contact" },
     secondary: { label: "Check it yourself first", href: "#checklist" },
     pic: { scene: "cup", name: "Full house", ground: "orange" },
+    look: "reel",
+    ground: "orange",
+    frames: [{ scene: "map", ground: "sky" }, { scene: "cup", ground: "marigold" }, { scene: "phone", ground: "teal" }, { scene: "truck", ground: "magenta" }],
     facts: [
       { k: "Monthly work", v: "from ₹20,000, ad spend separate" },
       { k: "Works for", v: "one outlet or several" },

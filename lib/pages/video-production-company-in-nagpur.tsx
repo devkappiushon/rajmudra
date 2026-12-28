@@ -46,6 +46,9 @@ export const page: PageContent = {
     primary: { label: "Ask for a film quote", href: "#contact" },
     secondary: { label: "What sets the cost", href: "#cost" },
     pic: { scene: "projector", name: "Film", ground: "indigo" },
+    look: "reel",
+    ground: "indigo",
+    frames: [{ scene: "desk", ground: "sky" }, { scene: "projector", ground: "orange" }, { scene: "phone", ground: "marigold" }, { scene: "shop", ground: "teal" }],
     facts: [
       { k: "Quote", v: "after a call, fixed before we shoot" },
       { k: "Reply", v: "within one business day" },
@@ -103,7 +106,7 @@ export const page: PageContent = {
         "Raw footage is large, and agencies treat it differently. We write the terms into the quote: whether you want it, who stores it and for how long.",
       ],
       list: ["Final film in the agreed lengths and shapes", "Captions, because many people watch with the sound off", "Thumbnail or cover image", "Note of the music licence and where you may use it"],
-      pic: { scene: "ticket", name: "Final cut", ground: "orange" },
+      pic: { scene: "phone", name: "Final cut", ground: "orange" },
       cta: { label: "Plan a shoot", href: "#contact" },
     },
     {

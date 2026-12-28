@@ -14,5 +14,5 @@ export const catalog: CatalogItem[] = [
   { slug: "archflow", name: "Archflow", line: "Project workspace for architects", href: "/products/archflow", scene: "drawing", ground: "marigold" },
   { slug: "leader", name: "Leader", line: "Lead lists built from maps", href: "/products/leader", scene: "map", ground: "teal" },
   { slug: "marketing-bug", name: "Marketing Bug", line: "A newsletter on AI in marketing", href: "/products/marketing-bug", scene: "press", ground: "cream" },
-  { slug: "indian-sports-club", name: "Indian Sports Club", line: "Fixtures, fees and grounds for clubs", href: "/products/indian-sports-club", scene: "cricket", ground: "sky" },
+  { slug: "indian-sports-club", name: "Indian Sports Club", line: "Players, fixtures and an XI picker for fans", href: "/products/indian-sports-club", scene: "cricket", ground: "sky" },
 ];

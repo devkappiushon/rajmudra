@@ -17,6 +17,8 @@ export const page: PageContent = {
     primary: { label: "Book a demo", href: "/book-a-demo" },
     secondary: { label: "How verification works", href: "#verification" },
     pic: { scene: "school", name: "Alluminaty", ground: "indigo" },
+    look: "band",
+    ground: "indigo",
     facts: [
       { k: "Made for", v: "schools, colleges, universities" },
       { k: "Status", v: "Built, ask for a demo" },

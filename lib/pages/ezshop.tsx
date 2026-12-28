@@ -18,6 +18,8 @@ export const page: PageContent = {
     primary: { label: "Book a demo", href: "/book-a-demo" },
     secondary: { label: "Compare with Shopify", href: "#compare" },
     pic: { scene: "shop", name: "EZShop", ground: "magenta" },
+    look: "band",
+    ground: "magenta",
     facts: [
       { k: "Commission to us", v: "none on orders" },
       { k: "Sells in", v: "India, in rupees" },
@@ -51,7 +53,7 @@ export const page: PageContent = {
         "You can edit products, menus, policy pages and the home page sections without calling us.",
       ],
       list: ["Coupons with limits you set", "Packing slips", "Orders, customers and products export to CSV"],
-      pic: { scene: "ledger", name: "Orders and stock", ground: "sky" },
+      pic: { scene: "parcel", name: "Orders and stock", ground: "sky" },
       flip: true,
     },
     { kind: "custom", node: <div id="compare" className="scroll-mt-20" /> },

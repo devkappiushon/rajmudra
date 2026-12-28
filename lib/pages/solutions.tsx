@@ -51,7 +51,7 @@ export const page: PageContent = {
       items: [
         { title: "Run your association", body: "The Parliament is a member platform with groups, events and paid registration. It runs nnawca.org, which you can open now.", href: "/products/the-parliament", scene: "fort", ground: "sky" },
         { title: "Find your alumni", body: "Alluminaty gives a school or college an alumni directory it owns, with reunions, fees and fundraising.", href: "/products/alluminaty", scene: "school", ground: "marigold" },
-        { title: "Manage a sports club", body: "Indian Sports Club is for fixtures, season fees and ground slots, which usually fill the coach's phone.", href: "/products/indian-sports-club", scene: "cricket", ground: "cream" },
+        { title: "Follow Indian sport", body: "Indian Sports Club has players, fixtures in Indian time and a playing XI picker. It's in development and open to try.", href: "/products/indian-sports-club", scene: "cricket", ground: "cream" },
         { title: "Sell event seats", body: "Ticket Dino handles tickets, QR codes and gate check-in. It's launching soon, so ask about your date early.", href: "/products/ticket-dino", scene: "ticket", ground: "teal" },
       ],
     },
@@ -80,7 +80,7 @@ export const page: PageContent = {
         ["Coordinate projects", "Archflow", "Architects, builders", "Ask for a demo"],
         ["Build lead lists", "Leader", "Sales teams", "Ask for a demo"],
         ["Accept tips", "Coffee and Toffee", "Creators", "Ask for a demo"],
-        ["Run a sports club", "Indian Sports Club", "Clubs and academies", "Ask for a demo"],
+        ["Follow Team India", "Indian Sports Club", "Fans", "In development, open to try"],
         ["Read about AI marketing", "Marketing Bug", "Marketers, owners", "Ask us"],
       ],
     },

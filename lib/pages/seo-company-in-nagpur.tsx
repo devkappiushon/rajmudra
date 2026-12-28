@@ -17,6 +17,8 @@ export const page: PageContent = {
     primary: { label: "Check my website", href: "#audit" },
     secondary: { label: "Talk to us", href: "#contact" },
     pic: { scene: "lighthouse", name: "Be found", ground: "indigo" },
+    look: "band",
+    ground: "indigo",
     facts: [
       { k: "Monthly work", v: "from ₹20,000 a month" },
       { k: "Website check", v: "free, no sign-up" },

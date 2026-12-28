@@ -98,7 +98,7 @@ export const page: PageContent = {
         "Monthly work is billed by the month. There's no lock-in.",
       ],
       list: ["Every milestone and amount is in the quote", "You see the work before you pay for that stage", "A GST invoice for each payment"],
-      pic: { scene: "drawing", name: "By milestone", ground: "sky" },
+      pic: { scene: "receipt", name: "By milestone", ground: "sky" },
       flip: true,
     },
     {

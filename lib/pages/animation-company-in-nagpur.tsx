@@ -15,6 +15,9 @@ export const page: PageContent = {
     primary: { label: "Explain your idea to us", href: "#contact" },
     secondary: { label: "The limits of AI video", href: "#ai-video" },
     pic: { scene: "bioscope", name: "Motion", ground: "sky" },
+    look: "reel",
+    ground: "sky",
+    frames: [{ scene: "drawing", ground: "marigold" }, { scene: "bioscope", ground: "orange" }, { scene: "chip", ground: "indigo" }, { scene: "phone", ground: "teal" }],
     facts: [
       { k: "Price", v: "quoted after a call" },
       { k: "AI-made scenes", v: "always declared to you" },

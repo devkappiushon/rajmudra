@@ -15,6 +15,8 @@ export const page: PageContent = {
     primary: { label: "Plan your web app", href: "#contact" },
     secondary: { label: "WhatsApp us", href: `https://wa.me/${site.contact.whatsappDigits}` },
     pic: { scene: "laptop", name: "Web apps", ground: "marigold" },
+    look: "band",
+    ground: "marigold",
     facts: [
       { k: "Starts at", v: "₹1.5 lakh" },
       { k: "Office", v: "Eureka Coworking, Mate Square" },
@@ -61,7 +63,7 @@ export const page: PageContent = {
         "By the end of the meeting we should both know who will use the app, what they'll do in it first and whether it's worth building.",
       ],
       list: ["The register, form or Excel sheet in use now", "One real order, admission or job, start to finish", "Names of the people who'll use it, and what each may see", "Any software it must connect to, such as billing or payments"],
-      pic: { scene: "ledger", name: "Bring this", ground: "teal" },
+      pic: { scene: "desk", name: "Bring this", ground: "teal" },
       flip: true,
     },
     {

@@ -16,6 +16,8 @@ export const page: PageContent = {
     primary: { label: "Talk about your store", href: "#contact" },
     secondary: { label: "Compare the three", href: "#compare" },
     pic: { scene: "shop", name: "Open for orders", ground: "sky" },
+    look: "band",
+    ground: "magenta",
     facts: [
       { k: "Store setup", v: "from ₹25,000" },
       { k: "Shopify plan", v: "you pay Shopify directly" },

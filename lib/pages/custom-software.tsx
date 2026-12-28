@@ -13,7 +13,9 @@ export const page: PageContent = {
     lead: "We do custom software development with AI for companies across India. Internal tools, customer portals, dashboards and full products, built when the ready-made option has stopped fitting.",
     primary: { label: "Discuss your project", href: "#contact" },
     secondary: { label: "See starting prices", href: "/pricing" },
-    pic: { scene: "computer", name: "Custom software", ground: "sky" },
+    pic: { scene: "database", name: "Custom software", ground: "sky" },
+    look: "band",
+    ground: "sky",
     facts: [
       { k: "Starts at", v: "₹1.5 lakh" },
       { k: "Quote", v: "fixed, before work starts" },

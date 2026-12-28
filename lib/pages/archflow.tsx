@@ -16,6 +16,8 @@ export const page: PageContent = {
     primary: { label: "Ask for a demo", href: "#contact" },
     secondary: { label: "Ask on WhatsApp", href: "https://wa.me/917904109359" },
     pic: { scene: "drawing", name: "Archflow", ground: "marigold" },
+    look: "band",
+    ground: "marigold",
     facts: [
       { k: "For", v: "Architects, interiors, site teams" },
       { k: "Works in", v: "Any web browser" },

@@ -19,6 +19,8 @@ export const page: PageContent = {
     primary: { label: "Open Meeticulous", href: "https://meeticulous.com" },
     secondary: { label: "Build something like it", href: "/book-a-demo" },
     pic: { src: "/products/meeticulous-home.png", alt: "The home page of meeticulous.com, with the line: For professionals who hate asking for money and sending meeting links", width: 1600, height: 900 },
+    look: "screen",
+    ground: "marigold",
     facts: [
       { k: "Status", v: "Live, open to anyone" },
       { k: "Starter plan", v: "₹0 a month" },

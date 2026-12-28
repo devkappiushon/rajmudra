@@ -15,6 +15,9 @@ export const page: PageContent = {
     primary: { label: "Plan your next month", href: "#contact" },
     secondary: { label: "See all prices", href: "/pricing" },
     pic: { scene: "loudspeaker", name: "Social", ground: "magenta" },
+    look: "reel",
+    ground: "magenta",
+    frames: [{ scene: "phone", ground: "marigold" }, { scene: "loudspeaker", ground: "teal" }, { scene: "cup", ground: "sky" }, { scene: "chart", ground: "indigo" }],
     facts: [
       { k: "Price", v: "from ₹20,000 a month" },
       { k: "Ad spend", v: "separate, paid from your account" },
@@ -69,7 +72,7 @@ export const page: PageContent = {
         "We put enquiries and saves above likes. If a format isn't working, the report says so and the next plan drops it. We never buy followers, and we'd ask you not to either: they make your real numbers unreadable.",
       ],
       list: ["Reach, and how much came from people who don't follow you", "Saves, shares, profile visits and link taps", "Messages and enquiries, with what people asked", "Next month's changes, in plain words"],
-      pic: { scene: "ledger", name: "Report", ground: "marigold" },
+      pic: { scene: "chart", name: "Report", ground: "marigold" },
     },
     {
       kind: "price",

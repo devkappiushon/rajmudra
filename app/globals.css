@@ -1278,3 +1278,22 @@ h2 {
 .k-faq[open] .k-plus { transform: rotate(45deg); }
 @layer base { section, header, footer, main, ol, ul, li, dl, table, thead, tbody, tr, th, td, details, .k-square { border-radius: 0; } }
 main p { text-wrap: pretty; }
+/* Kit motion: data moving along the system map, and the sample reel. */
+@keyframes k-flow { from { stroke-dashoffset: 70; } to { stroke-dashoffset: 0; } }
+.k-flow { stroke-dasharray: 12 58; animation: k-flow 1.8s linear infinite; }
+@keyframes k-shake { 0%, 55%, 100% { transform: rotate(0); } 6%, 18%, 30% { transform: rotate(-7deg); } 12%, 24%, 36% { transform: rotate(7deg); } }
+.k-shake { animation: k-shake 3.4s ease-in-out infinite; }
+@keyframes k-fizz { 0%, 40% { transform: translateY(50px); opacity: 0; } 60% { opacity: 1; } 100% { transform: translateY(-36px); opacity: 0; } }
+.k-fizz { animation: k-fizz 3.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .k-flow, .k-shake, .k-fizz { animation: none; } }
+/* Legal pages: same words, easier to read. */
+.k-legal > div > p:first-child { display: none; }
+.k-legal h1 { font-family: var(--font-display); font-weight: 800; font-stretch: 86%; letter-spacing: -0.035em; font-size: clamp(2.35rem, 1.3rem + 3.9vw, 4.1rem) !important; line-height: 1 !important; }
+.k-legal article { font-size: 1.0313rem; line-height: 1.75; color: color-mix(in srgb, var(--foreground) 82%, transparent); border-top: 3px solid var(--desi-ink); padding-top: 2rem; }
+.k-legal article h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.55rem !important; line-height: 1.2 !important; letter-spacing: -0.02em; }
+/* Payment and login forms: ink outline, larger fields. */
+.k-forms form { color: var(--desi-ink); }
+.k-forms input:not([type="checkbox"]):not([type="hidden"]) { border-width: 2px; background: #fff; min-height: 48px; font-size: 16px; }
+.k-forms input:focus { border-color: var(--desi-ink); }
+.k-forms form.k-card, .k-forms form[class*="rounded-2xl"] { border: 3px solid var(--desi-ink); border-radius: 12px; background: #fffdf7; align-self: start; }
+.k-forms .btn-primary { background: var(--desi-orange); color: var(--desi-ink); min-height: 52px; font-size: 16px; }

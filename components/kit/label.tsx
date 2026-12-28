@@ -284,6 +284,48 @@ export const scenes = {
       <B x={84} y={226} w={24} h={44} f={C.ink} /><B x={252} y={226} w={24} h={44} f={C.ink} />
     </>
   ),
+  desk: (
+    <>
+      <B x={20} y={176} w={320} h={18} f={C.orange} /><path d="M46 194V270M314 194V270" stroke={C.ink} strokeWidth={10} />
+      <B x={104} y={88} w={128} h={78} f={C.ink} r={6} /><B x={114} y={98} w={108} h={58} f={C.sky} /><path d="M126 114H168M126 128H190M126 142H156" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+      <P d="M86 166H250L262 176H74Z" f={C.paper} />
+      <P d="M276 140H308L304 176H280Z" f={C.paper} /><path d="M281 150H303L302 164H282Z" fill={C.rust} /><path d="M286 132q-8-9 0-18M298 132q-8-9 0-18" fill="none" stroke={C.marigold} strokeWidth={6} strokeLinecap="round" />
+      <path d="M52 176V96L82 58" fill="none" {...S} strokeWidth={7} /><P d="M66 40L104 62L82 88Z" f={C.marigold} />
+      <B x={130} y={210} w={84} h={12} f={C.teal} r={4} /><path d="M172 222V256M148 270L172 254L196 270" fill="none" {...S} strokeWidth={8} />
+    </>
+  ),
+  phone: (
+    <>
+      <B x={116} y={16} w={128} h={238} f={C.ink} r={18} /><B x={126} y={34} w={108} h={194} f={C.magenta} r={6} />
+      <circle cx={180} cy={112} r={40} fill={C.marigold} /><P d="M168 92L202 112L168 132Z" f={C.paper} /><path d="M138 190H196M138 206H178" stroke={C.paper} strokeWidth={7} strokeLinecap="round" />
+      <P d="M214 164c-9-13-26 1 0 19c26-18 9-32 0-19Z" f={C.orange} /><circle cx={180} cy={242} r={5} fill={C.paper} />
+      <path d="M92 70Q66 128 92 190M66 50Q28 128 66 208M268 70Q294 128 268 190M294 50Q332 128 294 208" fill="none" stroke={C.orange} strokeWidth={9} strokeLinecap="round" />
+    </>
+  ),
+  parcel: (
+    <>
+      <B x={40} y={150} w={132} h={110} f={C.marigold} /><path d="M40 150H172M94 150V260M118 150V260" stroke={C.ink} strokeWidth={4} /><rect x={96} y={152} width={20} height={106} fill={C.orange} />
+      <B x={188} y={128} w={136} h={132} f={C.paper} /><rect x={246} y={130} width={20} height={128} fill={C.teal} /><path d="M246 128V260M266 128V260" stroke={C.ink} strokeWidth={4} /><path d="M202 226H232M202 238H224" stroke={C.ink} strokeWidth={5} />
+      <B x={106} y={54} w={112} h={74} f={C.orange} /><rect x={152} y={56} width={18} height={70} fill={C.paper} /><path d="M152 54V128M170 54V128" stroke={C.ink} strokeWidth={4} /><P d="M161 54Q132 22 124 42Q124 54 161 54Q198 54 198 42Q190 22 161 54Z" f={C.magenta} />
+      <path d="M96 128H228V150" fill="none" {...S} /><path d="M10 262H350" stroke={C.ink} strokeWidth={6} />
+    </>
+  ),
+  chart: (
+    <>
+      <path d="M96 230L70 270M264 230L290 270M180 230V270" stroke={C.ink} strokeWidth={8} strokeLinecap="round" /><B x={34} y={26} w={292} h={204} f={C.paper} r={6} />
+      <path d="M62 200H300M62 52V200" stroke={C.ink} strokeWidth={5} strokeLinecap="round" />
+      <B x={82} y={150} w={34} h={50} f={C.sky} /><B x={132} y={128} w={34} h={72} f={C.teal} /><B x={182} y={138} w={34} h={62} f={C.marigold} /><B x={232} y={86} w={34} h={114} f={C.orange} />
+      <path d="M84 124L148 96L198 108L284 50" fill="none" stroke={C.magenta} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" /><P d="M296 42L288 70L268 50Z" f={C.magenta} />
+    </>
+  ),
+  receipt: (
+    <>
+      <P d="M98 22H262V250L242 236L222 250L201 236L180 250L159 236L138 250L118 236L98 250Z" f={C.paper} />
+      <text x={180} y={86} textAnchor="middle" fontSize={54} fontWeight={800} fill={C.orange} style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>₹</text>
+      <path d="M122 112H190M122 134H206M122 156H176M222 112H238M222 134H238M222 156H238" stroke={C.ink} strokeWidth={5} strokeLinecap="round" /><path d="M118 176H242" stroke={C.ink} strokeWidth={4} strokeDasharray="8 7" />
+      <g transform="rotate(-14 214 196)"><rect x={156} y={184} width={96} height={34} rx={5} fill="none" stroke={C.tealDark} strokeWidth={6} /><text x={204} y={209} textAnchor="middle" fontSize={22} fontWeight={800} fill={C.tealDark} style={{ fontFamily: "'Bricolage Grotesque', sans-serif" }}>PAID</text></g>
+    </>
+  ),
 } satisfies Record<string, ReactNode>;
 
 export type Scene = keyof typeof scenes;

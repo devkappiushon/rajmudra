@@ -16,7 +16,9 @@ export const page: PageContent = {
     lead: "Membership management software for associations, alumni bodies and institutions. The member list, annual dues, events and notices move out of Excel, UPI screenshots and WhatsApp.",
     primary: { label: "Book a demo", href: "/book-a-demo" },
     secondary: { label: "See nnawca.org", href: "https://nnawca.org" },
-    pic: { scene: "fort", name: "The Parliament", ground: "teal", right: "In use" },
+    pic: { src: "/products/parliament-nnawca.png", alt: "The public home page of nnawca.org, which runs on The Parliament", width: 1600, height: 860 },
+    look: "screen",
+    ground: "teal",
     facts: [
       { k: "Status", v: "Live" },
       { k: "Runs", v: "nnawca.org, Nagpur" },
