@@ -38,17 +38,17 @@ export type Invoice = {
  * Odisha, so Odisha is the home state for GST: Odisha clients get CGST + SGST,
  * everyone else in India gets IGST. The registered office is a home address,
  * so only its locality is ever shown; the Nagpur office is the place of
- * business. Bank/UPI come from env; GSTIN/PAN/CIN fall back to the public
- * registration numbers. */
+ * business. Bank/UPI come from env. GSTIN, PAN and CIN are blank until
+ * the founder confirms them; blank ones are left off the invoice. */
 export const SELLER = {
   name: "Rajmudra Media",
   registeredOffice: "Jajpur Road, Jajpur, Odisha 755019",
   address: "Eureka Coworking, Mate Square, Pratap Nagar, Nagpur, Maharashtra 440022",
   state: "Odisha",
   stateCode: "21",
-  gstin: "21AAMCT8270C1ZF",
-  pan: "AAMCT8270C",
-  cin: "U62012OD2026PTC052654",
+  gstin: "",
+  pan: "",
+  cin: "",
   email: "namaskar@rajmudramedia.com",
   phone: "+91 79041 09359",
   website: "rajmudramedia.com",
