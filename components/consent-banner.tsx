@@ -2,7 +2,8 @@
 
 // Cookie-consent banner (GDPR / India DPDP). Marketing tags (GTM, GA4, Meta Pixel,
 // Clarity) stay off until the visitor accepts here; PostHog (first-party) runs
-// regardless. Shows only while the decision is undecided.
+// regardless. Shows only while the decision is undecided. Sticky, not fixed: it takes
+// its own space at the end of the page, so it never covers the footer links.
 import { useEffect, useState } from "react";
 import { analytics } from "@/lib/analytics";
 
@@ -26,7 +27,7 @@ export function ConsentBanner() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie consent"
-      className="fixed inset-x-0 bottom-0 z-[100] border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80"
+      className="sticky bottom-0 z-[100] border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-relaxed text-muted-foreground">
