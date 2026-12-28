@@ -8,19 +8,12 @@ import { SocialProof } from "@/components/home/social-proof";
 import { Testimonials } from "@/components/home/testimonials";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
-import { WaveDivider } from "@/components/desi";
 import { JsonLd } from "@/components/json-ld";
 import { homeLd, faqLd } from "@/lib/jsonld";
 import { homeFaq } from "@/lib/home-faq";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: site.url } };
-
-// A quiet seam between two sections (never mid-section) — a single wave line
-// with a central flower, in place of the louder festive temple-arch band.
-function Seam() {
-  return <WaveDivider className="mx-auto my-6 w-full max-w-5xl px-6" />;
-}
 
 export default function Home() {
   return (
@@ -30,15 +23,12 @@ export default function Home() {
       <JsonLd data={faqLd(homeFaq.items)} />
       <Hero />
       <ValueProps />
-      <Seam />
       <EcosystemBento />
-      <Seam />
       <TopProducts />
       {/* PoweredBy is a full poster band that frames itself — no seam either side */}
       <PoweredBy />
       {/* <SocialProof /> */}
       <Testimonials />
-      <Seam />
       <Faq />
       <FinalCta />
     </>

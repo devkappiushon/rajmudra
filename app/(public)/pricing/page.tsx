@@ -8,7 +8,6 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/reveal";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbLd } from "@/lib/jsonld";
-import { Jaali, MandalaSeal } from "@/components/desi";
 
 const DESC =
   "Transparent starting prices for every service, website design, development, Shopify, social media, SEO and digital marketing. Limited project slots each month.";
@@ -259,8 +258,6 @@ export default function PricingPage() {
       />
       {/* hero */}
       <div className="relative">
-        <Jaali size={220} opacity={0.1} className="pointer-events-none absolute -right-8 -top-14" color="var(--desi-orange)" />
-        <Jaali size={170} opacity={0.08} className="pointer-events-none absolute -left-8 top-20" color="var(--desi-teal)" />
       <Reveal className="relative text-center">
         <p className="text-sm font-semibold uppercase tracking-wide text-brand-text">
           Pricing
@@ -311,12 +308,6 @@ export default function PricingPage() {
       {/* closing note + CTA — indigo festive poster card */}
       <Reveal className="relative isolate mt-20 overflow-hidden rounded-3xl px-8 py-14 text-center text-white">
         <div aria-hidden className="desi-indigo-panel absolute inset-0" />
-        <div
-          aria-hidden
-          className="desi-halftone pointer-events-none absolute inset-0 opacity-60"
-          style={{ ["--dot" as string]: "rgba(255,255,255,0.1)" }}
-        />
-        <MandalaSeal size={210} color="var(--desi-marigold)" className="pointer-events-none absolute bottom-3 right-3 opacity-90" />
         <div className="relative z-10">
           <h2 className="text-2xl font-extrabold text-white md:text-3xl">
             Not sure where to start?

@@ -10,9 +10,8 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { footerRows, type SiteLink } from "@/lib/site-links";
 import { site } from "@/lib/site";
-import { ScallopBorder, FlowerDivider, CornerLeaf, WarliDancers, WarliVillage, WarliBorder } from "@/components/desi";
 
-// Site-wide footer: compact, festive, folk-art (Warli) framed — sized to fit on
+// Site-wide footer: compact, festive, plain — sized to fit on
 // one screen. Two rows of link columns from lib/site-links.
 
 const social = [
@@ -27,16 +26,10 @@ export function Footer() {
   const [row1, row2] = footerRows;
 
   return (
-    <footer className="mt-auto">
-      {/* scalloped + dotted top edge */}
-      <ScallopBorder color="var(--desi-orange)" radius={12} />
+    <footer className="mt-auto border-t border-border">
       <div className="relative overflow-hidden bg-[var(--desi-cream)]">
-        <div className="mx-auto h-0 w-full max-w-6xl border-t border-dotted border-[var(--desi-orange)]/50" />
-        {/* top-corner flourishes */}
-        <CornerLeaf color="var(--desi-orange)" className="left-3 top-2 -rotate-90" />
-        <CornerLeaf color="var(--desi-orange)" className="right-3 top-2 rotate-180" />
 
-        <div className="relative mx-auto max-w-6xl px-6 pb-11 pt-6">
+        <div className="relative mx-auto max-w-6xl px-6 pb-6 pt-10">
           {/* Row 1: company info + Services, Products, Company */}
           <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             <div>
@@ -78,33 +71,23 @@ export function Footer() {
             ))}
           </div>
 
-          <FlowerDivider className="my-4 max-w-4xl mx-auto" />
 
           {/* Row 2: Initiatives, Community, Others, Legals */}
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 border-t border-border pt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
             {row2.map((g) => (
               <FooterCol key={g.title} title={g.title} links={g.links} />
             ))}
           </div>
 
-          <FlowerDivider className="mt-5 max-w-4xl mx-auto" />
 
           {/* bottom bar — one centered line */}
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11px] text-muted-foreground">
+          <div className="mt-6 border-t border-border pt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[11px] text-muted-foreground">
             <span>© {new Date().getFullYear()} Rajmudra. All rights reserved.</span>
             <span aria-hidden className="text-brand/60">·</span>
             <span>Handcrafted by राजमुद्राची मराठी माणसं</span>
           </div>
         </div>
 
-        {/* Warli folk-art scenes above the border */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-2 mx-auto max-w-6xl px-6">
-          <WarliDancers color="#b0531f" height={44} className="absolute bottom-0 left-6" />
-          <WarliVillage color="#b0531f" height={50} className="absolute bottom-0 right-6" />
-        </div>
-
-        {/* Warli triangle border */}
-        <WarliBorder color="var(--desi-orange)" height={11} className="absolute inset-x-0 bottom-0" />
       </div>
     </footer>
   );

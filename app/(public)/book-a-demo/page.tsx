@@ -18,7 +18,6 @@ import { JsonLd } from "@/components/json-ld";
 import { organizationLd, breadcrumbLd } from "@/lib/jsonld";
 import { site } from "@/lib/site";
 import { InPageAnchor } from "@/components/shared/in-page-anchor";
-import { PageMotif } from "@/components/desi";
 
 const TITLE = "Book a Demo of Our Products and Services | Rajmudra";
 const DESC =
@@ -66,7 +65,6 @@ export default function BookADemoPage() {
   return (
     <div className="relative overflow-x-clip">
       <JsonLd data={jsonLd} />
-      <PageMotif />
 
       {/* Hero */}
       <section className="border-b border-border/60 bg-secondary/40">

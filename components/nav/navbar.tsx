@@ -20,7 +20,6 @@ import type { Icon } from "@phosphor-icons/react";
 import { featuredProducts } from "@/lib/products";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import { FestiveBand, BlockPrint } from "@/components/desi";
 
 // Products come from the shared featured list so the navbar and homepage
 // ecosystem never drift. Order + names live in lib/products.ts.
@@ -122,10 +121,10 @@ export function Navbar() {
     <>
     <header
       className={cn(
-        "sticky top-0 z-50 transition-colors duration-300",
+        "sticky top-0 z-50 border-b transition-colors duration-300",
         light
-          ? "bg-transparent"
-          : "bg-[#fbf4e6]/95 backdrop-blur-sm supports-[backdrop-filter]:bg-[#fbf4e6]/80",
+          ? "border-transparent bg-transparent"
+          : "border-border bg-[#fbf4e6]/95 backdrop-blur-sm supports-[backdrop-filter]:bg-[#fbf4e6]/80",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -176,8 +175,6 @@ export function Navbar() {
               onMouseLeave={scheduleClose}
             >
                 <div className="overflow-hidden rounded-[22px] border-2 border-[var(--desi-orange)]/25 bg-[var(--desi-cream)] shadow-[var(--shadow-festive)]">
-                  {/* festive crown — the poster temple-arch lace */}
-                  <FestiveBand height={10} />
                   <div className="grid grid-cols-[1.55fr_0.85fr]">
                   {/* left: headline + two service columns */}
                   <div className="p-6">
@@ -223,15 +220,10 @@ export function Navbar() {
                     </div>
                   </div>
 
-                  {/* right: festive indigo poster rail with the SaaS products */}
+                  {/* right: indigo rail with the SaaS products */}
                   <div
-                    className="relative overflow-hidden border-l border-[var(--desi-marigold)]/25 p-6 text-white"
-                    style={{
-                      background:
-                        "radial-gradient(90% 80% at 85% 0%, rgba(254,81,0,0.30), transparent 55%), radial-gradient(80% 80% at 0% 100%, rgba(232,15,122,0.24), transparent 55%), linear-gradient(150deg, #3a1420 0%, #57203a 50%, #25101a 100%)",
-                    }}
+                    className="relative overflow-hidden bg-[var(--desi-indigo)] p-6 text-white"
                   >
-                    <BlockPrint color="rgba(255,183,3,0.9)" opacity={0.1} className="absolute inset-0" />
                     <p className="relative text-sm font-bold text-white">Software as a Service</p>
                     <div className="relative mt-3 space-y-1">
                       {navProducts.map((p) => (
@@ -304,9 +296,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* festive band hangs just under the solid bar (the poster seam edge).
-          Hidden while the mobile sheet is open so it never overlaps its content. */}
-      {!light && !mobileOpen && <FestiveBand height={9} className="absolute inset-x-0 top-full" />}
       </header>
 
       {/* mobile menu, full-screen festive sheet with collapsible sections */}
@@ -399,10 +388,6 @@ export function Navbar() {
             Book A Meeting
           </Link>
 
-          {/* festive foot */}
-          <div className="mt-6">
-            <FestiveBand height={12} />
-          </div>
         </div>
       )}
     </>

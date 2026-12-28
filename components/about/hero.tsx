@@ -4,21 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { RevealHeading } from "@/components/anim/reveal-heading";
 import { InPageAnchor } from "@/components/shared/in-page-anchor";
-import { Jaali, MandalaSeal } from "@/components/desi";
 
 // About hero, full-bleed section on the warm festive cream ground. Copy on the
-// left, the team/about photo on the right in a softly framed card, with jaali
-// lattice and a faint Rajmudra mandala in the ambient layer (Desi Digital).
+// left, the team/about photo on the right in a softly framed card.
 
 export function AboutHero() {
   return (
     <section className="desi-ground relative flex min-h-[calc(100svh-4rem)] w-full flex-col justify-center overflow-hidden">
-      {/* ambient festive background */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <Jaali size={300} opacity={0.1} className="absolute -right-12 top-10" color="var(--desi-orange)" />
-        <Jaali size={220} opacity={0.08} className="absolute -left-12 bottom-8" color="var(--desi-teal)" />
-        <MandalaSeal size={360} color="rgba(254,81,0,0.06)" spin="slow" className="absolute -left-24 top-1/4" />
-      </div>
 
       <Reveal className="relative mx-auto grid w-full max-w-6xl flex-1 items-center gap-14 px-6 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         {/* copy */}

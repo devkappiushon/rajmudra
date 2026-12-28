@@ -9,6 +9,12 @@ import { SmoothAnchor } from "@/components/smooth-anchor";
 import { SITE_CARD } from "@/lib/metadata";
 import "./globals.css";
 
+// Loaded with a <link>, not next/font (no Google download at build time) and not
+// a CSS @import (dropped in dev, slower in production). Google silently leaves a
+// family out when an axis range is wrong: Bricolage's optical size is 12..96.
+const FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=Poppins:wght@400;500;600;700;800&display=swap";
+
 const siteUrl = "https://rajmudramedia.com";
 
 export const metadata: Metadata = {
@@ -55,6 +61,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className="h-full antialiased"
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONTS_URL} precedence="default" />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
         <SmoothAnchor />

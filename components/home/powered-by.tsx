@@ -6,14 +6,11 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { RevealHeading } from "@/components/anim/reveal-heading";
-import { MandalaSeal, FestiveBand, Flower } from "@/components/desi";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Full-bleed ORANGE poster moment — a Rajmudra mandala feeds three ownership
-// pillars through festive connectors with coloured pulses. White glass cards on
-// a marigold-flecked orange field, framed by the signature band. (Mirrors the
-// "Growth systems" / "Welcome to the team" posters.)
+// Full-bleed ORANGE poster moment — one foundation feeds three ownership
+// pillars through connectors with coloured pulses, on a plain orange field.
 const pillars: {
   icon: LucideIcon;
   title: string;
@@ -59,8 +56,8 @@ export function PoweredBy() {
         paths.forEach((path, i) => {
           const len = path.getTotalLength();
           gsap.set(path, { strokeDasharray: `28 ${len}`, strokeDashoffset: 0 });
-          // the 28px pulse reaches the endpoint flower near the end of the cycle;
-          // flash the flower's glow halo as it arrives, then let it fade.
+          // the 28px pulse reaches the endpoint near the end of the cycle;
+          // flash its glow halo as it arrives, then let it fade.
           const arrive = 2.6 * Math.max(0, (len - 28) / (len + 28));
           const glow = ref.current?.querySelector(`.pb-node-${i} .pb-glow`);
           const tl = gsap.timeline({ repeat: -1, delay: i * 0.5 });
@@ -89,16 +86,6 @@ export function PoweredBy() {
         className="relative px-6 py-16 md:py-20"
         style={{ background: "radial-gradient(120% 90% at 85% 0%, #ff7a2e 0%, transparent 55%), linear-gradient(145deg, #ff6a14 0%, var(--desi-orange) 55%, #e84800 100%)" }}
       >
-        {/* printed-poster dot texture */}
-        <div
-          aria-hidden
-          className="desi-halftone pointer-events-none absolute inset-0 opacity-50"
-          style={{ ["--dot" as string]: "rgba(255,255,255,0.14)" }}
-        />
-        {/* watermark mandala + scattered flowers */}
-        <MandalaSeal size={300} color="rgba(255,255,255,0.08)" spin="slow" className="pointer-events-none absolute -right-20 -top-16" />
-        <Flower size={26} color="var(--desi-marigold)" className="pointer-events-none absolute left-[7%] top-[26%]" />
-        <Flower size={18} color="#fff" center="var(--desi-marigold)" className="pointer-events-none absolute right-[9%] bottom-[16%]" />
 
         <div className="relative z-10 mx-auto max-w-6xl">
           <RevealHeading as="h2" className="font-display mx-auto max-w-2xl text-center text-3xl font-extrabold tracking-tight text-white md:text-4xl">
@@ -134,16 +121,13 @@ export function PoweredBy() {
                   style={{ filter: `drop-shadow(0 0 6px ${t.color})` }}
                 />
               ))}
-              {/* endpoint flowers — each glows as its pulse lands */}
+              {/* endpoints: each glows as its pulse lands */}
               {[200, 600, 1000].map((x, i) => {
                 const c = traces[i].color;
                 return (
                   <g key={x} className={`pb-node pb-node-${i}`} transform={`translate(${x} 136)`}>
                     <circle className="pb-glow" r={13} fill={c} opacity={0} style={{ filter: "blur(5px)" }} />
-                    {Array.from({ length: 6 }).map((_, p) => (
-                      <ellipse key={p} cx={0} cy={-7} rx={3} ry={5} transform={`rotate(${p * 60})`} fill={c} />
-                    ))}
-                    <circle r={3.4} fill="#fff" stroke={c} strokeWidth={1.6} />
+                    <circle r={7} fill="#fff" stroke={c} strokeWidth={4} />
                   </g>
                 );
               })}
@@ -176,7 +160,6 @@ export function PoweredBy() {
         </div>
       </div>
 
-      <FestiveBand height={20} flip trim />
     </section>
   );
 }

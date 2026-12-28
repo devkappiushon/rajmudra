@@ -6,7 +6,6 @@ import { getAllPosts } from "@/lib/blog";
 import { realCaseStudies } from "@/lib/services";
 import { programPath, programs } from "@/lib/academy";
 import { jobs } from "@/lib/jobs";
-import { PageMotif } from "@/components/desi";
 
 const TITLE = "Sitemap | Rajmudra";
 const DESC =
@@ -36,7 +35,6 @@ export default async function SitemapPage() {
 
   return (
     <div className="relative overflow-x-clip mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <PageMotif />
       <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">Sitemap</p>
       <h1 className="mt-3 text-4xl font-black tracking-tight md:text-5xl">Everything on Rajmudra</h1>
       <p className="mt-4 max-w-xl text-muted-foreground">

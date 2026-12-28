@@ -4,7 +4,6 @@ import { ArrowUpRight, Check, X } from "lucide-react";
 import { social } from "@/lib/metadata";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { getAllPosts } from "@/lib/blog";
-import { PageMotif } from "@/components/desi";
 
 const TITLE = "The Rajmudra Newsletter, Marketing and Web Notes for Builders";
 const DESC =
@@ -44,7 +43,6 @@ export default async function NewsletterPage() {
 
   return (
     <div className="relative overflow-x-clip">
-      <PageMotif />
       {/* Hero */}
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-24 text-center md:pt-32">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">One email per fortnight</p>

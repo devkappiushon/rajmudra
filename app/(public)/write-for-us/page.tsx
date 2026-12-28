@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ArrowRight, Check, X } from "lucide-react";
 import { social } from "@/lib/metadata";
 import { site } from "@/lib/site";
-import { PageMotif } from "@/components/desi";
 
 const TITLE = "Write for Us, Guest Posts on the Rajmudra Blog";
 const DESC =
@@ -43,7 +42,6 @@ export default function WriteForUsPage() {
 
   return (
     <div className="relative overflow-x-clip">
-      <PageMotif />
       <section className="mx-auto max-w-3xl px-6 pb-16 pt-24 text-center md:pt-32">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-text">Write for us</p>
         <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl">Share what you&apos;ve learned</h1>

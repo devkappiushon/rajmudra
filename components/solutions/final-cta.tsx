@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { RevealHeading } from "@/components/anim/reveal-heading";
-import { MandalaSeal, Flower } from "@/components/desi";
 
 export function SolFinalCta() {
   return (
@@ -10,13 +9,6 @@ export function SolFinalCta() {
       {/* indigo festive poster card */}
       <Reveal className="relative isolate overflow-hidden rounded-3xl px-8 py-16 text-center text-white md:py-20">
         <div aria-hidden className="desi-indigo-panel absolute inset-0" />
-        <div
-          aria-hidden
-          className="desi-halftone pointer-events-none absolute inset-0 opacity-60"
-          style={{ ["--dot" as string]: "rgba(255,255,255,0.1)" }}
-        />
-        <MandalaSeal size={230} color="var(--desi-marigold)" className="pointer-events-none absolute bottom-3 right-3 opacity-90" />
-        <Flower size={22} color="var(--desi-magenta)" center="var(--desi-marigold)" className="pointer-events-none absolute left-[10%] top-[18%]" />
         <RevealHeading
           as="h2"
           className="relative z-10 mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white md:text-4xl"

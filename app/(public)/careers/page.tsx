@@ -9,7 +9,6 @@ import { CareersRoles } from "@/components/careers/roles";
 import { breadcrumbLd, organizationLd } from "@/lib/jsonld";
 import { jobs } from "@/lib/jobs";
 import { site } from "@/lib/site";
-import { PageMotif } from "@/components/desi";
 
 const TITLE = "Careers at Rajmudra | Open Roles in Nagpur";
 const DESC = `Open roles at Rajmudra Media in Nagpur: ${jobs
@@ -39,7 +38,6 @@ const jsonLd = {
 export default function CareersPage() {
   return (
     <div className="relative overflow-x-clip">
-      <PageMotif />
       <JsonLd data={jsonLd} />
       <CareersHero />
       <CareersRoles />

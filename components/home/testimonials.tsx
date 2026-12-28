@@ -1,7 +1,6 @@
 import { Star } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { RevealHeading } from "@/components/anim/reveal-heading";
-import { FestiveFrame, Jaali } from "@/components/desi";
 import { site } from "@/lib/site";
 
 const quotes = [
@@ -37,10 +36,6 @@ function Stars() {
 export function Testimonials() {
   return (
     <section className="relative overflow-hidden py-12 md:py-16">
-      {/* jaali lattice corners */}
-      <Jaali size={230} opacity={0.13} className="absolute -left-10 -top-6" color="var(--desi-orange)" />
-      <Jaali size={190} opacity={0.12} className="absolute -right-8 bottom-10" color="var(--desi-teal)" />
-
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <RevealHeading as="h2" className="font-display text-3xl font-extrabold md:text-4xl">
@@ -52,10 +47,9 @@ export function Testimonials() {
           {quotes.map((q) => (
             <figure
               key={q.text}
-              className="relative flex flex-col overflow-hidden rounded-[22px] bg-card p-7 pb-11"
-              style={{ border: `2px solid ${q.accent}`, boxShadow: `0 20px 50px -38px ${q.accent}`, ["--a" as string]: q.accent }}
+              className="relative flex flex-col overflow-hidden rounded-[22px] border border-border bg-card p-7"
+              style={{ ["--a" as string]: q.accent }}
             >
-              <FestiveFrame color={q.accent} />
               <span
                 aria-hidden
                 className="font-display absolute right-5 top-2 text-6xl leading-none"
